@@ -99,7 +99,7 @@ const competitions = {
     }
   },
   cups: {
-    label: {fr: 'Coupes du Québec', en: 'Québec Cups'},
+    label: {fr: 'Coupe du Québec', en: 'Coupe du Québec'},
     scope: {fr: 'Coupe du Québec senior et Coupe des Maîtres', en: 'Coupe du Québec senior and Coupe des Maîtres'},
     intro: {
       fr: 'Gardez l’invitation de Soccer Québec à portée de main. Elle vous aidera à trouver la Coupe du Québec senior ou la Coupe des Maîtres à l’étape 5.',

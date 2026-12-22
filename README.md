@@ -4,12 +4,12 @@
 
 Choisissez votre guide et votre langue. Pour l’inscription, les Ligues 1, 2, 3 et Espoirs partagent un parcours. La Coupe du Québec senior et la Coupe des Maîtres en partagent un autre.
 
-Choose a guide in either language. All LS PRO divisions follow one registration process. Both Québec Cups share a second one.
+Choose a guide in either language. All LS PRO divisions follow one registration process. The Coupe du Québec senior and Coupe des Maîtres share the other.
 
 | Guide | Français | English |
 | --- | --- | --- |
 | Spordle ID · LS PRO | [Inscrire une équipe](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=fr) | [Register a team](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=en) |
-| Spordle ID · Coupes | [Inscrire une équipe en Coupe](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=fr&competition=cups) | [Enter a Québec Cup](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=en&competition=cups) |
+| Spordle ID · Coupe du Québec | [Inscrire une équipe en Coupe](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=fr&competition=cups) | [Register for the Cup](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=en&competition=cups) |
 | Spordle Play | [Confirmer un alignement](https://soccerquebec.github.io/SoccerQuebec/?guide=play&lang=fr) | [Confirm a lineup](https://soccerquebec.github.io/SoccerQuebec/?guide=play&lang=en) |
 | LS PRO | [Préparer le jour de match](https://soccerquebec.github.io/SoccerQuebec/?guide=matchday&lang=fr) | [Plan match day](https://soccerquebec.github.io/SoccerQuebec/?guide=matchday&lang=en) |
 | Sports AI | [Gérer les vidéos dans PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=fr) | [Manage videos in PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=en) |
@@ -39,6 +39,7 @@ Choose a guide in either language. All LS PRO divisions follow one registration 
 - Soccer Québec, consignes d’inscription 2027. Les deux captures des menus proviennent de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025. Le formulaire illustré utilise AS Laval pour montrer le nom à saisir. Les couleurs sont données à titre d’exemple.
 - Guide des opérations de la LS PRO 2027, sections 1.7, 2, 4.1 et 6.5 et annexe 1.
 - Les pages renvoient aux ressources de Spordle, de Sports AI et de Veo. Les démonstrations du cahier d’équipe et de l’alignement utilisent des illustrations sans dossiers de membres.
+- Logos des plateformes / Platform logos · [Spordle ID](https://id.soccer.spordle.com/) · [Sports AI](https://www.sportsai.ca/)
 - Les polices Poppins et Saira Condensed sont fournies avec leurs licences SIL Open Font License dans `assets/fonts/`.
 
 ## Maintenance

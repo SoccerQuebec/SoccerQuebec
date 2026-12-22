@@ -61,9 +61,14 @@ footer a { font-weight:700 }
 .choice .cover { min-height:166px; position:relative; isolation:isolate; padding:23px 32px; background:linear-gradient(115deg,#13205b,#213d8d); color:white; overflow:hidden }
 .choice.video .cover { background:linear-gradient(115deg,#101649,#1b326f) }
 .cover h2 { font:800 48px/1.1 var(--title); letter-spacing:.005em; color:white }
-.cover h2 img { height:52px; width:auto; max-width:100%; margin-left:-13px; object-fit:contain; display:block }
+.choice.team, .choice.video { container-type:inline-size }
+.team .cover > div, .video .cover > div { width:66%; flex:none }
+.team .cover h2, .video .cover h2 { display:flex; align-items:center; height:1.28em; font-size:clamp(28px,9.8cqw,48px) }
+.spordle-brand { gap:.23em }
+.spordle-brand img { flex:none; width:1.06em; height:1.06em }
+.video .cover h2 img { height:100%; width:auto; max-width:100%; margin-left:-.31em; object-fit:contain; object-position:left center }
 .cover p { margin-top:6px; font-size:15px; color:#e1ebff }
-.cover > img { position:absolute; z-index:-1; right:5px; width:40%; max-width:208px; height:auto }
+.cover > img { position:absolute; z-index:-1; right:5px; width:37.5%; max-width:208px; height:auto }
 .entry { text-decoration:none; padding:20px 30px; gap:18px; font-size:clamp(1rem,1.48vw,1.2rem); font-weight:700; line-height:1.35; color:var(--navy); min-height:101px }
 .entry + .entry { border-top:1px solid var(--line) }
 .entry > span { display:grid; flex:none; place-items:center; background:var(--paper); width:45px; height:45px; border-radius:50%; color:var(--blue); font-size:14px; font-weight:700 }
@@ -167,7 +172,6 @@ dialog::backdrop { background:#070c32cf }
   .choice .cover { padding:24px; min-height:148px }
   .cover > img { width:34%; right:2px }
   .cover h2 { font-size:42px }
-  .cover h2 img { height:46px }
   .cover p { font-size:14px }
   .home { gap:20px }
   .entry { padding:16px 20px; gap:15px }
@@ -270,7 +274,6 @@ dialog::backdrop { background:#070c32cf }
   .cover > img { width:30%; right:5px }
   .cover p { font-size:12px }
   .cover h2 { font-size:36px }
-  .cover h2 img { height:40px; margin-left:-10px }
   .entry { padding:12px 17px; gap:12px; font-size:15px; min-height:78px }
   .entry small { font-size:10px }
   .year { font-size:9px; max-width:89px }
@@ -282,7 +285,6 @@ dialog::backdrop { background:#070c32cf }
 @media (max-width:350px) {
   .cover > img { width:26% }
   .cover p { font-size:11px }
-  .cover h2 img { height:34px }
   .entry { padding:11px 13px }
   .entry > span { width:33px; height:33px }
 }

@@ -41,7 +41,7 @@
   function figure([key, text]) {
     const [file, width, height, x, y, w, h] = screenshots[key];
     // The current field example comes from the club-only demonstration.
-    const version = key === 'names' ? '?v=2027.7' : '';
+    const version = key === 'names' ? '?v=2027.9' : '';
     return `<figure class="shot ${key}">
       <button type="button" class="preview" aria-label="${ui.expand} · ${text}" aria-haspopup="dialog">
         <svg role="img" aria-label="${text}" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">
@@ -74,7 +74,7 @@
   }
   function movie(id) {
     const {time:{[lang]:time},demo,[lang]:[title,...cues]} = walkthroughs[id];
-    const version = ['details', 'review'].includes(id) ? '?v=2027.7' : '';
+    const version = ['details', 'review', 'cups'].includes(id) ? '?v=2027.9' : '';
     const src = 'assets/walkthroughs/' + id + '-' + lang + '.mp4' + version;
     return `<figure class="movie" id="video-${id}">
       <div class="movie-frame demo">

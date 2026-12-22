@@ -226,7 +226,7 @@ const walkthroughs = {
     },
     "demo": false,
     "fr": [
-      "Demande pour les Coupes",
+      "Coupe du Québec",
       "Recherchez l’équipe de votre club.",
       "Cliquez sur le numéro bleu sous le nom de l’équipe.",
       "En haut à droite, ouvrez Actions.",
@@ -238,7 +238,7 @@ const walkthroughs = {
       "Soumettez la demande seulement si la bonne Coupe est affichée."
     ],
     "en": [
-      "Québec Cups entry",
+      "Coupe du Québec",
       "Search for your club’s team.",
       "Click the blue number below the team name.",
       "At the top right, open Actions.",
