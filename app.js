@@ -13,6 +13,7 @@
     : topic === 'play' ? playGuide(lang)
     : topic === 'matchday' ? matchGuide(lang)
     : topic === 'faq' ? faqGuide(lang) : spordleGuide(lang, competition);
+  const naming = teamNaming[lang];
   const registration = guide.id === 'spordle';
   const faq = guide.id === 'faq';
   const nextId = {spordle:'play', play:'matchday', matchday:'sportsai', sportsai:'faq', faq:'spordle'}[guide.id];
@@ -39,11 +40,12 @@
   }
   function figure([key, text]) {
     const [file, width, height, x, y, w, h] = screenshots[key];
-    // Only the cropped controls from the annex are included in the site.
+    // The current field example comes from the club-only demonstration.
+    const version = key === 'names' ? '?v=2027.7' : '';
     return `<figure class="shot ${key}">
       <button type="button" class="preview" aria-label="${ui.expand} · ${text}" aria-haspopup="dialog">
         <svg role="img" aria-label="${text}" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">
-          <image width="${width}" height="${height}" href="assets/${file}"/>
+          <image width="${width}" height="${height}" href="assets/${file}${version}"/>
         </svg>
       </button>
       <figcaption><span>${text}</span><button class="enlarge" type="button" aria-haspopup="dialog">${enlarge} ${ui.expand}</button></figcaption>
@@ -72,7 +74,7 @@
   }
   function movie(id) {
     const {time:{[lang]:time},demo,[lang]:[title,...cues]} = walkthroughs[id];
-    const version = ['details', 'review'].includes(id) ? '?v=2027.5' : '';
+    const version = ['details', 'review'].includes(id) ? '?v=2027.7' : '';
     const src = 'assets/walkthroughs/' + id + '-' + lang + '.mp4' + version;
     return `<figure class="movie" id="video-${id}">
       <div class="movie-frame demo">
@@ -149,12 +151,13 @@
       step.access && permissions(step.access),
       step.clock && clockForm(),
       step.qa && step.qa.map(([q,a])=>`<details class="also question"><summary>${q}</summary><p>${a}</p></details>`).join(''),
+      step.figure?.[0] === 'names' && figure(step.figure),
       step.fields && fieldTable(step),
       step.screens && `<div class="screens ${step.screens.length === 2 ? 'pair' : ''}">${step.screens.map(annotated).join('')}</div>`,
       step.paired && `<div class="screens pair">${step.paired.map(annotated).join('')}</div>`,
       jump && `<p class="note"><b>${jump[0]}</b> ${jump[1]} <a href="#step-${jump[3]}">${jump[2]}</a>.</p>`,
       step.movies && step.movies.map(movie).join(''),
-      step.figure && `<details class="also legacy"><summary>${ui.annex}</summary>${figure(step.figure)}</details>`,
+      step.figure && step.figure[0] !== 'names' && `<details class="also legacy"><summary>${ui.annex}</summary>${figure(step.figure)}</details>`,
       step.more && extraViews(step.more),
       step.tip && `<p class="note">${step.tip}</p>`,
       step.action && link(step.action, 'action'),
@@ -208,6 +211,13 @@
     </aside>
     <div class="content">
       <p class="print-scope">${currentCompetition ? currentCompetition + ' · ' : ''}${guide.scope}</p>
+      ${registration ? `<section class="name-rule" aria-labelledby="rule-title">
+        <h2 id="rule-title">${naming.title}</h2>
+        <p>${naming.display}</p>
+        <p><b>${naming.sample}</b></p>
+        <dl>${naming.fields.map(field => `<div><dt>${field}</dt><dd>${teamNaming.example}</dd></div>`).join('')}</dl>
+        <a href="#step-3">${naming.link} ↓</a>
+      </section>` : ''}
       ${guide.deadline ? `<div class="deadline"><strong>${guide.deadline[0]}</strong><div><b>${guide.deadline[1]}</b><p>${guide.deadline[2]}</p><a class="file-jump" href="#download">${ui.shortcut} ↓</a></div></div>` : ''}
       ${guide.steps.map(renderStep).join('')}
       ${faq ? '' : `<p class="finish" role="status" hidden>${guide.finish}</p>`}
@@ -217,6 +227,7 @@
       <section class="resources"><h2>${ui.help}</h2>
         <div>${guide.links.map(k => link(resources[lang][k])).join('')}</div>
         <p>${guide.source}</p>
+        ${registration ? '' : `<p class="naming-reminder">${naming.reminder} <a href="${guideLink('spordle',lang,competition)}#step-3">${naming.link}</a></p>`}
       </section>
       <a class="related" href="${guideLink(nextId, lang)}"><div><small>${ui.related}</small>${guideNames[nextId][lang]}</div>${icon('M4 12h16m-7-7 7 7-7 7', 22)}</a>
     </div>

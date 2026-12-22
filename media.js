@@ -142,9 +142,9 @@ const walkthroughs = {
     "demo": false,
     "fr": [
       "Noms et uniforme",
-      "Indiquez le club, la catégorie, la compétition et le genre.",
-      "Réservez le champ Nom court au nom du club.",
-      "Déroulez le menu Catégorie.",
+      "Dans Nom d’équipe, inscrivez le nom du club seulement.",
+      "Recopiez le nom du club tel quel dans Nom court.",
+      "Choisissez la catégorie dans son propre menu.",
       "Vérifiez le genre avant de choisir la catégorie.",
       "Indiquez les couleurs du chandail, du short et des bas.",
       "Suivez cet ordre pour la tenue à l’étranger.",
@@ -154,9 +154,9 @@ const walkthroughs = {
     ],
     "en": [
       "Names and kit",
-      "Enter the club, category, competition and gender.",
-      "Use the club name alone for Nom court.",
-      "Open Catégorie to see the available options.",
+      "Enter only the club name in Nom d’équipe (Team name).",
+      "Repeat the exact club name in Nom court (Short name).",
+      "Use the separate Catégorie menu for the category.",
       "Check the gender before picking the category.",
       "List the home jersey, shorts and socks in that order.",
       "Repeat for the away colours.",
@@ -175,16 +175,16 @@ const walkthroughs = {
       "Contact et sommaire",
       "Indiquez qui joindre au club.",
       "Contact facultatif ? Utilisez Sauter cette étape.",
-      "Comparez les deux noms avant de créer la fiche.",
-      "Une correction à faire ? Sélectionnez Modifier.",
+      "Les deux champs affichent seulement le nom du club.",
+      "Utilisez Modifier pour retirer tout ajout au nom du club.",
       "Sélectionnez Créer. L’inscription suit à l’étape 5."
     ],
     "en": [
       "Contact and review",
       "Enter the details of your club contact.",
       "If optional, use Sauter cette étape to skip the contact.",
-      "Compare both names before creating the team.",
-      "Need to fix a field? Select Modifier.",
+      "Both fields must show just the club name.",
+      "Use Modifier to remove any extras from either name.",
       "Click Créer. Request entry in step 5."
     ]
   },

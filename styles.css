@@ -502,3 +502,34 @@ html.watching,html.watching body { overflow:hidden; overscroll-behavior:none }
   color:#fff; background:#101534e0; border-radius:50%; border:1px solid #ffffffb3;
 }
 .exit-player:hover,.exit-player:focus-visible { background:var(--blue); outline-color:var(--gold) }
+
+/* One club name is used for both registration fields, including rollovers. */
+.name-rule,.home-rule { border:1px solid var(--line); border-left:5px solid var(--gold); background:white; border-radius:12px; break-inside:avoid }
+.home-rule { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px; padding:16px 24px; font-size:14px }
+.name-rule { padding:20px clamp(18px,3vw,32px) }
+.name-rule h2 { font-size:20px }
+.name-rule p { color:var(--muted); font-size:14px; margin-top:5px }
+.name-rule dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:13px 0 8px }
+.name-rule dl div { padding:10px 16px; background:var(--paper); border-radius:6px }
+.name-rule dt { font-size:13px; color:var(--muted) }
+.name-rule dd { color:var(--navy); font-size:17px; font-weight:700 }
+.name-rule a,.home-rule a,.naming-reminder a { font-weight:700; font-size:14px }
+.resources .naming-reminder { padding-top:14px; margin-top:14px; border-top:1px solid var(--line) }
+.naming-reminder a { font-size:inherit }
+@media(max-width:740px) {
+  .home-rule { grid-template-columns:1fr; gap:10px; padding:14px 16px }
+  .name-rule { padding:16px }
+  .name-rule h2 { font-size:18px }
+  .name-rule dl { gap:6px }
+  .name-rule dl div { padding:8px 10px }
+  .name-rule dt { font-size:12px }
+  .name-rule dd { font-size:16px }
+}
+@media print {
+  .name-rule { padding:6px 10px; border:1pt solid var(--silver) }
+  .name-rule h2 { font-size:12pt }
+  .name-rule p,.name-rule dt,.name-rule dd { font-size:10pt }
+  .name-rule dl { margin:5px 0 }
+  .name-rule dl div { padding:0 }
+  .name-rule a,.naming-reminder a { display:none }
+}

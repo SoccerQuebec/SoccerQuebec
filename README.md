@@ -15,6 +15,19 @@ Choose a guide in either language. All LS PRO divisions follow one registration 
 | Sports AI | [Gérer les vidéos dans PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=fr) | [Manage videos in PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=en) |
 | FAQ | [Foire aux questions](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr) | [Frequently asked questions](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en) |
 
+## Nom des équipes / Team names
+
+| Champ dans Spordle ID | Field in Spordle ID | Exemple / Example |
+| --- | --- | --- |
+| Nom d’équipe (nom long) | Team name (full name) | **AS Laval** |
+| Nom court | Short name | **AS Laval** |
+
+**Le nom du club seulement, dans les deux champs.** Spordle Page affiche le nom long et indique déjà la ligue et la division. N’ajoutez aucun renseignement, y compris le nom ou les initiales d’un entraîneur, même entre parenthèses, la catégorie d’âge (U19, U21), le genre, la division (Division 1), la ligue ou la coupe. Aucun tiret ni trait de soulignement. Cette règle vaut aussi pour le roulement et la création de plusieurs équipes.
+
+**Use only the club name in both fields.** Spordle Page displays the full team name and already shows the league and division. Leave out all extra information, including coaches’ names or initials, even in parentheses, age groups (U19, U21), gender, division (Division 1), league and cup names. Do not use dashes or underscores. This applies to rollovers and bulk creation too.
+
+[Voir les deux champs en français](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=fr#step-3) · [See the example in English](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=en#step-3)
+
 ## Utilisation / Using the guides
 
 - Les coches sont enregistrées dans votre navigateur. Vous pouvez changer de langue sans perdre votre progression. Chaque guide et chaque parcours d’inscription conserve sa propre liste. Effectuez les démarches dans le portail indiqué.
@@ -23,7 +36,7 @@ Choose a guide in either language. All LS PRO divisions follow one registration 
 
 ## Références / References
 
-- Soccer Québec, consignes d’inscription 2027. Les trois extraits d’interface en français proviennent de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025. Les exemples d’uniformes et du FC Exemple sont fictifs.
+- Soccer Québec, consignes d’inscription 2027. Les deux captures des menus proviennent de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025. Le formulaire illustré utilise AS Laval pour montrer le nom à saisir. Les couleurs sont données à titre d’exemple.
 - Guide des opérations de la LS PRO 2027, sections 1.7, 2, 4.1 et 6.5 et annexe 1.
 - Les pages renvoient aux ressources de Spordle, de Sports AI et de Veo. Les démonstrations du cahier d’équipe et de l’alignement utilisent des illustrations sans dossiers de membres.
 - Les polices Poppins et Saira Condensed sont fournies avec leurs licences SIL Open Font License dans `assets/fonts/`.
