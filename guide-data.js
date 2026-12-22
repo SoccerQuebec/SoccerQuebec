@@ -68,19 +68,27 @@ const competitions = {
   lspro: {
     label: {fr: 'LS PRO', en: 'LS PRO'},
     scope: {fr: 'Ligues 1, 2, 3 et Espoirs', en: 'Ligue 1, Ligue 2, Ligue 3 and Espoirs'},
-    example: 'CS Soccer Québec Senior Ligue 1 F',
+    example: 'FC Exemple Senior Ligue 1 F',
+    intro: {
+      fr: 'Pour les Ligues 1, 2, 3 et Espoirs, consultez d’abord la liste des équipes de votre club en 2027. Vous choisirez la division de votre équipe à l’étape 5.',
+      en: 'For Ligue 1, 2, 3 and Espoirs, start with your club’s 2027 team list. You’ll choose your division in step 5.'
+    },
     request: {
-      fr: 'Choisissez <b>Ligue</b>. Dans le premier menu, sélectionnez <b>LS PRO QC</b>. Dans <b>Compétition</b>, choisissez la division et le genre de votre équipe.',
-      en: 'Choose <b>League</b> (Ligue). Select <b>LS PRO QC</b> in the first menu. Under <b>Competition</b> (Compétition), select the division and gender for your team.'
+      fr: 'Sélectionnez <b>Ligue</b> et cherchez <b>LS PRO QC</b>. Dans <b>Compétition</b>, repérez la ligne qui correspond à la division et au genre de votre équipe. La vidéo illustre le choix de la Ligue 1 féminine.',
+      en: 'Choose <b>League</b> (Ligue) and look up <b>LS PRO QC</b>. In <b>Competition</b> (Compétition), match both the division and gender to your team. The video uses the women’s Ligue 1 division as an example.'
     }
   },
   cups: {
     label: {fr: 'Coupes du Québec', en: 'Québec Cups'},
     scope: {fr: 'Coupe du Québec senior et Coupe des Maîtres', en: 'Coupe du Québec senior and Coupe des Maîtres'},
-    example: 'CS Soccer Québec Senior Coupe du Québec F',
+    example: 'FC Exemple Senior Coupe du Québec F',
+    intro: {
+      fr: 'Gardez l’invitation de Soccer Québec à portée de main. Elle vous aidera à trouver la Coupe du Québec senior ou la Coupe des Maîtres à l’étape 5.',
+      en: 'Keep your Soccer Québec invitation handy. You’ll use it in step 5 to find the Coupe du Québec senior or the Coupe des Maîtres.'
+    },
     request: {
-      fr: 'Suivez l’invitation de Soccer Québec pour choisir <b>Ligue</b> ou <b>Tournoi</b>. Recherchez la <b>Coupe du Québec senior</b> ou la <b>Coupe des Maîtres</b> et vérifiez la division. Si la Coupe n’apparaît pas, vérifiez la saison et l’ouverture des inscriptions auprès de Soccer Québec avant de continuer.',
-      en: 'Follow your Soccer Québec invitation to choose <b>League</b> (Ligue) or <b>Tournament</b> (Tournoi). Find <b>Coupe du Québec senior</b> or <b>Coupe des Maîtres</b> and check the division. If your Cup is missing, verify the season and check with Soccer Québec that registration is open before continuing.'
+      fr: 'Selon l’invitation, ouvrez <b>Ligue</b> ou <b>Tournoi</b>. Recherchez la <b>Coupe du Québec senior</b> ou la <b>Coupe des Maîtres</b>. Si la Coupe est absente, vérifiez l’année et confirmez la période d’inscription avec Soccer Québec avant de poursuivre.',
+      en: 'Use the option named in your invitation, <b>League</b> (Ligue) or <b>Tournament</b> (Tournoi). Look for <b>Coupe du Québec senior</b> or <b>Coupe des Maîtres</b>. If your Cup is missing, check the year and confirm the registration window with Soccer Québec before continuing.'
     }
   }
 };
@@ -94,136 +102,140 @@ const screenshots = {
 function spordleGuide(lang, key) {
   const c = competitions[key];
   const fr = lang === 'fr';
+  const cups = key === 'cups';
   const scope = c.scope[lang];
-  const requestClip = key === 'cups' ? 'cups' : 'league';
-  const shortName = 'CS Soccer Québec';
-  const links = ['creation', 'league', ...(key === 'cups' ? ['tournament'] : []), 'roster'];
+  const requestClip = cups ? 'cups' : 'league';
+  const shortName = 'FC Exemple';
+  const links = ['creation', 'league', ...(cups ? ['tournament'] : []), 'roster'];
   const fields = fr ? [
-    ['Nom court', shortName, 'Inscrivez uniquement le nom du club. C’est le nom qui apparaît au calendrier et au classement sur Spordle Page.'],
-    ['Nom d’équipe', c.example, 'Inscrivez le club, la catégorie, la compétition et le genre, dans cet ordre. La vidéo montre où saisir le nom. Pour l’ordre des éléments, suivez cet exemple.'],
-    ['Catégorie', 'Menu déroulant', 'Choisissez la catégorie qui correspond à votre équipe.'],
-    ['Couleur à domicile', 'Bleu-Blanc-Noir', 'Indiquez les couleurs de votre uniforme dans l’ordre chandail, short, bas.'],
-    ['Couleur à l’étranger', 'Rouge-Gris-Noir', 'Respectez le même ordre pour l’uniforme de visite.'],
-    ['Saison d’activité', 'Ligue d’été', 'Vérifiez que vous êtes dans la saison 2027.']
+    ['Nom court', shortName, 'Seul le nom du club est permis. Spordle Page l’affiche au calendrier et au classement. Retirez la catégorie, la compétition, le genre et toute initiale supplémentaire.'],
+    ['Nom d’équipe', c.example, 'Pour distinguer les équipes du club, nous recommandons d’indiquer le club, la catégorie, la compétition et le genre, dans cet ordre.'],
+    ['Catégorie', 'Choix dans le menu', 'Vérifiez la catégorie et le genre indiqués sur la ligne avant de la sélectionner.'],
+    ['Couleur à domicile', 'Marine-Blanc-Marine', 'Dans cet exemple, le chandail et les bas sont bleu marine et le short est blanc. Gardez l’ordre chandail, short, bas.'],
+    ['Couleur à l’étranger', 'Blanc-Marine-Blanc', 'Pour la tenue de visite, indiquez les trois couleurs dans le même ordre.'],
+    ['Saison d’activité', 'Ligue d’été', 'Assurez-vous que la fiche est bien rattachée à 2027.']
   ] : [
-    ['Short name · Nom court', shortName, 'Use the club name only. This is what appears in schedules and standings on Spordle Page.'],
-    ['Team name · Nom d’équipe', c.example, 'Enter the club, category, competition and gender, in that order. The video shows where to type the name. Use the order shown in this example.'],
-    ['Category', 'Drop-down menu', 'Choose your team’s category.'],
-    ['Home colours', 'Blue-White-Black', 'List the colours of the home jersey, shorts and socks, in that order.'],
-    ['Away colours', 'Red-Grey-Black', 'Use the same order for the away kit.'],
-    ['Activity period', 'Summer league', 'Look for “Ligue d’été” in French. Check that the season is 2027.']
+    ['Short name · Nom court', shortName, 'Only the club name is allowed here. Spordle Page uses it on schedules and in the standings. Leave out the category, competition, gender and any extra initials.'],
+    ['Team name · Nom d’équipe', c.example, 'To tell your club’s teams apart, we recommend listing the club, category, competition and gender in that order.'],
+    ['Category · Catégorie', 'Choose from the list', 'Check the category and gender on the same line before you select it.'],
+    ['Home colours', 'Navy-White-Navy', 'The example team wears a navy jersey, white shorts and navy socks. List the three colours in that order.'],
+    ['Away colours', 'White-Navy-White', 'Follow the same order for the kit your team wears away from home.'],
+    ['Activity period', 'Summer league · Ligue d’été', 'Check that the team record is for 2027.']
   ];
   return {
     id: 'spordle', name: 'Spordle ID', links, scope,
     title: fr ? 'Inscrire une équipe' : 'Register a team',
-    intro: fr ? 'Créez votre équipe, soumettez sa demande de participation et complétez le cahier d’équipe.' : 'Create your team, submit its entry request and complete the roster.',
+    intro: c.intro[lang],
     portal: [fr ? 'Ouvrir Spordle ID' : 'Open Spordle ID', portals.spordle],
-    finish: fr ? 'Liste terminée. Consultez le profil de l’équipe dans Spordle ID pour connaître la décision de Soccer Québec.' : 'Checklist complete. Check the team profile in Spordle ID for Soccer Québec’s decision.',
-    source: fr ? 'Guide rapide de Soccer Québec pour 2027. Les premières vidéos montrent des extraits de Spordle ID. Les exemples du cahier d’équipe sont des démonstrations illustrées sans données personnelles. Les images de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025 restent disponibles à titre de référence. Les menus varient selon les droits du club.' : 'Based on Soccer Québec’s 2027 quick guide. The first videos use cropped Spordle ID screens. Roster demonstrations use illustrations without personal information. Cropped French screenshots from Annex 2 of the 2025 LDP and PLSJQ requirements remain available for reference. Menus depend on your club permissions.',
+    finish: fr ? 'Vous avez terminé la liste de vérification. Pour suivre votre inscription, consultez les notifications de Soccer Québec dans la fiche de votre équipe.' : 'Checklist complete. Check your team’s notifications in Spordle ID for Soccer Québec’s decision on your entry.',
+    source: fr ? 'Les vidéos de Spordle ID montrent un club fictif. Des illustrations expliquent comment remplir le cahier d’équipe. Les captures de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025 servent à repérer les champs. Les menus accessibles dépendent de vos droits au club.' : 'The videos use sample data and cropped Spordle ID screens. Roster examples are illustrated. The French screenshots from Annex 2 of the 2025 LDP and PLSJQ requirements show where to find the fields. Your club permissions determine which menus you can see.',
     steps: fr ? [
-      { id: 'teams', movies: ['teams'], title: 'Trouver votre équipe', nav: 'Équipes du club',
+      { id: 'teams', movies: ['teams'], title: 'Votre équipe figure-t-elle déjà dans la liste de 2027 ?', nav: 'Vérifier la saison',
         items: [
-          'Connectez-vous à <b>Spordle ID</b> avec le compte du club. Ouvrez <b>Gestion → Équipes</b>. Si le menu est réduit, ouvrez d’abord <b>Plus</b>.',
-          'Cliquez sur l’année au-dessus du titre <b>Équipes</b> et choisissez <b>2027</b>. Vérifiez l’organisation, puis cherchez votre équipe pour éviter de la créer en double.'
+          'Connectez-vous à <b>Spordle ID</b> et vérifiez que le club affiché est le vôtre. Accédez à <b>Gestion → Équipes</b>. Si vous ne voyez pas <b>Gestion</b>, ouvrez <b>Plus</b>.',
+          'Au-dessus de la liste, sélectionnez l’année <b>2027</b>. Recherchez l’équipe par son nom, puis comparez la catégorie et le genre pour reconnaître la bonne fiche.'
         ],
-        figure: ['teams', 'Dans le menu Gestion, l’option Équipes est encadrée en rouge.'],
-        jump: ['L’équipe existe déjà en 2027 ?', 'Ouvrez sa fiche et vérifiez les renseignements. Si tout est exact, vous pouvez cocher les quatre premières étapes et passer à la', 'demande de participation', 5]
+        figure: ['teams', 'Le cadre rouge indique où trouver Équipes sous Gestion.'],
+        jump: ['Vous avez trouvé la bonne fiche ?', 'Vérifiez les deux noms et les couleurs. Si tout est à jour, passez directement à', 'l’inscription à la compétition', 5]
       },
-      { id: 'add', movies: ['add'], title: 'Ajouter une équipe', nav: 'Ajout de l’équipe',
+      { id: 'add', movies: ['add'], title: 'Choisir comment ajouter l’équipe', nav: 'Créer ou reprendre',
+        intro: 'Si l’équipe est absente de la liste de 2027, ouvrez <b>+ Ajouter équipe</b>. Choisissez l’option qui convient à votre club.',
         items: [
-          'En haut à droite, cliquez sur <b>+ Ajouter équipe</b>, puis sur <b>Créer une équipe</b>.',
-          'Si vous reprenez une équipe de la saison précédente, choisissez <b>Roulement</b>. Pour en créer plusieurs à la fois, choisissez <b>Créer plusieurs équipes</b>.'
+          'Pour ajouter une nouvelle équipe, utilisez <b>Créer une équipe</b>.',
+          'Pour reprendre une équipe de la saison passée, utilisez <b>Roulement</b>.',
+          'Pour traiter plusieurs nouvelles équipes ensemble, utilisez <b>Créer plusieurs équipes</b>.'
         ],
-        figure: ['add', 'Le menu Ajouter équipe propose trois façons de créer une équipe.'],
-        tip: 'Les prochaines étapes illustrent la création d’une seule équipe. Appliquez les mêmes règles de nommage à chaque équipe, quelle que soit la méthode.'
+        figure: ['add', 'Les trois options se trouvent sous le bouton bleu Ajouter équipe.'],
+        tip: 'La vidéo suit la création d’une seule fiche. Si vous utilisez le roulement, vérifiez aussi les noms et les couleurs repris de la saison précédente.'
       },
-      { id: 'details', movies: ['details'], title: 'Remplir les informations générales', nav: 'Nom et uniforme',
-        intro: 'Dans <b>Info générale</b>, remplissez les champs obligatoires marqués d’un astérisque. Voici comment remplir les champs propres à votre équipe.',
-        fields, headings: ['Champ', 'Exemple ou sélection'],
-        figure: ['names', 'Le champ Nom court est encadré en rouge. L’exemple U15 LDP F est tiré d’une ancienne saison.'],
-        tip: 'N’ajoutez ni catégorie, ni ligue, ni genre, ni initiales supplémentaires au nom court. Vérifiez l’adresse, le <b>Type d’adresse</b> et les autres champs obligatoires, puis cliquez sur <b>Suivant</b>.'
+      { id: 'details', movies: ['details'], title: 'Quel nom le public verra-t-il ?', nav: 'Noms et uniformes',
+        intro: 'Dans <b>Info générale</b>, portez attention aux deux champs de nom. Le tableau prend pour exemple un club fictif, le FC Exemple. ' + (cups ? 'La vidéo montre où saisir les renseignements en utilisant une équipe de ligue. Adaptez le nom complet à votre Coupe.' : 'Remplacez les valeurs proposées par celles de votre équipe.'),
+        fields, headings: ['Champ', 'Exemple et consigne'],
+        figure: ['names', 'Le cadre rouge désigne Nom court. La catégorie U15 de cette ancienne capture sert uniquement à situer le champ.'],
+        tip: 'Vérifiez l’adresse et le <b>Type d’adresse</b>. Une fois tous les champs marqués d’un astérisque remplis, sélectionnez <b>Suivant</b>.'
       },
-      { id: 'create', movies: ['review'], title: 'Vérifier et créer l’équipe', nav: 'Contact et sommaire',
+      { id: 'create', movies: ['review'], title: 'Relire la fiche avant de la créer', nav: 'Contact et fiche',
         items: [
-          'À l’étape <b>Contact d’équipe</b>, indiquez les coordonnées du contact et cliquez sur <b>Suivant</b>. Si le contact est facultatif, vous pouvez cliquer sur <b>Sauter cette étape</b>.',
-          'Dans <b>Sommaire</b>, vérifiez les deux noms, la catégorie, les couleurs et la saison. Cliquez sur <b>Modifier</b> au besoin, puis sur <b>Créer</b>.',
-          'Vérifiez que le profil de l’équipe s’ouvre et que l’équipe apparaît dans la liste du club.'
+          'Sous <b>Contacts d’équipe</b>, indiquez la personne à joindre au club et choisissez <b>Suivant</b>. Si le contact est facultatif, <b>Sauter cette étape</b> permet de poursuivre sans l’ajouter.',
+          'Au <b>Sommaire</b>, relisez le nom court comme il paraîtra au classement. Vérifiez ensuite le nom complet, la catégorie, les deux uniformes et la saison. Utilisez <b>Modifier</b> pour corriger un champ.',
+          'Choisissez <b>Créer</b> et retrouvez la nouvelle fiche parmi les équipes du club.'
         ],
-        tip: 'Il reste à soumettre une demande de participation pour la compétition choisie.'
+        tip: 'Le club dispose maintenant d’une fiche pour 2027. Il reste à envoyer la demande à Soccer Québec à l’étape 5.'
       },
-      { id: 'request', movies: [requestClip], title: 'Soumettre la demande de participation', nav: 'Demande de participation',
+      { id: 'request', movies: [requestClip], title: cups ? 'Demander une place dans la Coupe choisie' : 'Inscrire l’équipe à la LS PRO', nav: cups ? 'Inscription en Coupe' : 'Inscription LS PRO',
         items: [
-          'Dans <b>Gestion → Équipes</b>, cliquez sur le numéro bleu de l’équipe pour ouvrir son profil.',
-          'En haut à droite, ouvrez <b>Actions → Participer dans un(e) ligue/tournoi</b>.',
+          'Revenez à <b>Gestion → Équipes</b>. Le numéro bleu sous le nom ouvre la fiche. Si votre demande est déjà en attente pour cette compétition, <a href="#step-6">passez à l’étape 6</a>.',
+          'Dans le menu <b>Actions</b>, choisissez <b>Participer dans un(e) ligue/tournoi</b>.',
           c.request.fr,
-          'Vérifiez l’équipe, la division et la date limite affichée. Ajoutez une note au besoin, puis cliquez sur <b>Soumettre</b>. L’option <b>Soumettre pour approbation</b> du menu Actions concerne le cahier d’équipe.'
+          'Confirmez l’équipe, la compétition, la division et la date limite d’inscription. Ajoutez une note si nécessaire et sélectionnez <b>Soumettre</b>.'
         ],
-        tip: 'Le message de réception confirme l’envoi de la demande. Tant que son statut est en attente, ne la soumettez pas de nouveau. Consultez la notification dans le profil de l’équipe pour connaître la décision de Soccer Québec.'
+        tip: 'Le message de réception confirme l’envoi. Attendez la décision de Soccer Québec dans les notifications de la fiche. Évitez de renvoyer une demande en attente. Le bouton <b>Soumettre pour approbation</b> sert au cahier d’équipe.'
       },
-      { id: 'roster', movies: ['players', 'staff', 'roster'], title: 'Compléter le cahier d’équipe', nav: 'Joueurs et personnel',
-        intro: 'Dans le profil de l’équipe, ouvrez l’onglet <b>Cahier d’équipe</b>.',
+      { id: 'roster', movies: ['players', 'staff', 'roster'], title: 'Qui figurera au cahier d’équipe ?', nav: 'Joueurs et personnel',
+        intro: 'Ouvrez <b>Cahier d’équipe</b> dans la fiche de 2027. Avant chaque ajout, vérifiez l’identité du membre pour éviter de sélectionner un homonyme.',
         items: [
-          'Dépliez <b>Liste de joueurs actifs → + Ajouter Joueur</b>. Saisissez le prénom et le nom, cliquez sur <b>Rechercher</b> et vérifiez l’identité. Sélectionnez le joueur, cliquez sur <b>Suivant</b>, précisez sa position, puis cliquez sur <b>Ajouter</b>.',
-          'Un joueur ne doit figurer que sur une seule liste active du club. Pour une deuxième équipe, utilisez la <b>Liste de joueurs affiliés</b> si les règles de la compétition le permettent.',
-          'Ouvrez <b>Personnel de l’équipe → + Ajouter du personnel</b>. Recherchez et sélectionnez le membre, puis cliquez sur <b>Suivant</b>. Choisissez son rôle (entraîneur, adjoint, gérant ou physio) et cliquez sur <b>Ajouter</b>. Désignez un seul entraîneur-chef.',
-          'Au besoin, ouvrez <b>Actions → Modifier le cahier d’équipe</b> pour vérifier les positions et les numéros de chandail à domicile et à l’étranger. Cliquez sur <b>Enregistrer</b> en bas de page.',
-          'Vérifiez les listes et corrigez les alertes. Si la compétition exige l’approbation du cahier, choisissez <b>Actions → Soumettre pour approbation</b> une fois le cahier complet.'
+          'Sous <b>Liste de joueurs actifs</b>, utilisez <b>+ Ajouter Joueur</b>. Entrez le prénom et le nom, puis lancez <b>Rechercher</b>. Cochez la bonne personne et choisissez <b>Suivant</b>. Précisez sa position et terminez avec <b>Ajouter</b>.',
+          'Si le joueur est déjà actif ailleurs dans votre club, vérifiez les règles d’affiliation. Chaque joueur peut figurer sur une seule liste active au sein du club. Pour une seconde équipe, passez par <b>Liste de joueurs affiliés</b> lorsque le règlement le permet.',
+          'Sous <b>Personnel de l’équipe</b>, ouvrez <b>+ Ajouter du personnel</b>. Recherchez le membre, cochez son nom et sélectionnez <b>Suivant</b>. Choisissez son rôle, par exemple adjoint, gérant ou physio, puis <b>Ajouter</b>. Une équipe peut compter au plus un entraîneur-chef.',
+          'Pour ajuster les positions ou les numéros de chandail à domicile et à l’étranger, ouvrez <b>Actions → Modifier le cahier d’équipe</b>. Validez les changements avec <b>Enregistrer</b> au bas de la page.',
+          'Passez en revue les joueurs et le personnel. Corrigez les problèmes signalés. Si la compétition exige une approbation du cahier, utilisez maintenant <b>Actions → Soumettre pour approbation</b>.'
         ]
       }
     ] : [
-      { id: 'teams', movies: ['teams'], title: 'Find your team', nav: 'Club teams',
+      { id: 'teams', movies: ['teams'], title: 'Is your team already on the 2027 list?', nav: 'Check the season',
         items: [
-          'Sign in to <b>Spordle ID</b> with your club account. Go to <b>Manage → Teams</b> (Gestion → Équipes). If the menu is collapsed, open <b>More</b> (Plus) first.',
-          'Select the year above <b>Teams</b> and choose <b>2027</b>. Check the organization and search for your team to avoid creating a duplicate.'
+          'Sign in to <b>Spordle ID</b> and check that you’re viewing your club. Open <b>Manage → Teams</b> (Gestion → Équipes). If Manage is hidden, look under <b>More</b> (Plus).',
+          'Use the year above the list to switch to <b>2027</b>. Search by team name. Check the category and gender to tell similar entries apart.'
         ],
-        figure: ['teams', 'The red box highlights Équipes (Teams) under Gestion (Manage).'],
-        jump: ['Already have a 2027 team?', 'Open its profile and check the details. If they are correct, you can check off the first four steps and go to the', 'entry request', 5]
+        figure: ['teams', 'The red outline marks Teams (Équipes) in the Manage (Gestion) menu.'],
+        jump: ['Found the right team?', 'Check both names and the kit colours. If everything is current, go straight to', 'competition entry', 5]
       },
-      { id: 'add', movies: ['add'], title: 'Add a team', nav: 'Add a team',
+      { id: 'add', movies: ['add'], title: 'Choose how to add the team', nav: 'Create or roll over',
+        intro: 'If your team is missing from the 2027 list, open <b>+ Add Team</b> (Ajouter équipe). Pick the option that fits your situation.',
         items: [
-          'At the top right, select <b>+ Add Team → Create a Team</b> (Ajouter équipe → Créer une équipe).',
-          'To carry a team over from the previous season, select <b>Rollover</b> (Roulement). To add several at once, select <b>Create Multiple Teams</b>.'
+          'For one new team, use <b>Create a Team</b> (Créer une équipe).',
+          'For a team returning from last season, use <b>Rollover</b> (Roulement).',
+          'For several new teams at once, use <b>Create Multiple Teams</b> (Créer plusieurs équipes).'
         ],
-        figure: ['add', 'The Ajouter équipe menu shows the three ways to add a team.'],
-        tip: 'The next steps show how to create one team. Use the same naming rules for each team, regardless of how you add it.'
+        figure: ['add', 'The blue Ajouter équipe button opens a menu with all three options.'],
+        tip: 'The video walks through one new team. If you roll a team over, double-check the names and colours carried over from last season.'
       },
-      { id: 'details', movies: ['details'], title: 'Enter the team details', nav: 'Name and kit',
-        intro: 'In <b>General information</b>, fill in the fields marked with an asterisk. Use the examples below to complete your team’s details.',
-        fields, headings: ['Field', 'Example or selection'],
-        figure: ['names', 'The red box highlights Nom court (Short name). The U15 LDP F example is from an earlier season.'],
-        tip: 'Leave categories, leagues, gender and extra initials out of the short name. Check the address, <b>Address type</b> (Type d’adresse) and other required fields, then select <b>Next</b> (Suivant).'
+      { id: 'details', movies: ['details'], title: 'Which name will the public see?', nav: 'Names and kit',
+        intro: 'Look for the two name fields under <b>General information</b> (Info générale). The examples use a fictional club called FC Exemple. ' + (cups ? 'The video shows the fields for a league team. Use your Cup in the full name.' : 'Replace the sample details with your team’s information.'),
+        fields, headings: ['Field', 'Example and instructions'],
+        figure: ['names', 'The red outline marks Short name (Nom court). The U15 category in this older screenshot is for illustration only.'],
+        tip: 'Check the address and <b>Address type</b> (Type d’adresse). Complete every field marked with an asterisk, then choose <b>Next</b> (Suivant).'
       },
-      { id: 'create', movies: ['review'], title: 'Review and create the team', nav: 'Contact and summary',
+      { id: 'create', movies: ['review'], title: 'Review the team before you create it', nav: 'Contact and review',
         items: [
-          'Under <b>Team Contacts</b> (Contact d’équipe), enter the contact details and select <b>Next</b>. If a contact is optional, you can select <b>Skip this step</b> (Sauter cette étape).',
-          'On the <b>Summary</b> screen, check both names, category, colours and season. Use <b>Modifier</b> to correct errors, then select <b>Create</b> (Créer).',
-          'Check that the team profile opens and the team appears in the club’s list.'
+          'Under <b>Team Contacts</b> (Contacts d’équipe), enter your club contact’s details and choose <b>Next</b>. If the contact is optional, <b>Skip this step</b> (Sauter cette étape) takes you to the summary.',
+          'On the <b>Summary</b> (Sommaire), read the short name as it will appear in the standings. Then check the full name, category, both kits and season. Use <b>Edit</b> (Modifier) to make corrections.',
+          'Choose <b>Create</b> (Créer) and locate the new team in your club’s list.'
         ],
-        tip: 'You still need to submit an entry request for your chosen competition.'
+        tip: 'Your club now has a 2027 team record. Send Soccer Québec the competition entry in step 5.'
       },
-      { id: 'request', movies: [requestClip], title: 'Submit the entry request', nav: 'Entry request',
+      { id: 'request', movies: [requestClip], title: cups ? 'Enter the Cup named in your invitation' : 'Request entry in LS PRO', nav: cups ? 'Cup entry' : 'LS PRO entry',
         items: [
-          'In <b>Manage → Teams</b>, select the blue team number to open its profile.',
-          'At the top right, open <b>Actions → Participate in a league/tournament</b> (Participer dans un(e) ligue/tournoi).',
+          'Return to <b>Manage → Teams</b>. The blue number under the team name opens its record. If an entry is already pending for this competition, <a href="#step-6">go to step 6</a>.',
+          'Open <b>Actions</b> and choose <b>Participate in a league/tournament</b> (Participer dans un(e) ligue/tournoi).',
           c.request.en,
-          'Check the team, division and registration deadline. Add a note if needed and select <b>Submit</b> (Soumettre). The separate <b>Submit for approval</b> (Soumettre pour approbation) action is for the roster.'
+          'Confirm the team, competition, division and registration deadline. Add a note if needed, then choose <b>Submit</b> (Soumettre).'
         ],
-        tip: 'The confirmation message means your request was received. Avoid submitting it again while it is pending. Check the notification in the team profile for Soccer Québec’s decision.'
+        tip: 'The receipt confirms that your request went through. Wait for Soccer Québec’s decision in the team notifications. Leave pending requests in place. <b>Submit for approval</b> (Soumettre pour approbation) is for the roster.'
       },
-      { id: 'roster', movies: ['players', 'staff', 'roster'], title: 'Complete the team roster', nav: 'Players and staff',
-        intro: 'Open the <b>Roster</b> tab (Cahier d’équipe) in the team profile.',
+      { id: 'roster', movies: ['players', 'staff', 'roster'], title: 'Who goes on the roster?', nav: 'Players and staff',
+        intro: 'Open <b>Roster</b> (Cahier d’équipe) on the 2027 team record. Check each person’s identity before adding them, especially when two members share a name.',
         items: [
-          'Expand the <b>Active player list</b> (Liste de joueurs actifs) and select <b>+ Add player</b> (Ajouter Joueur). Enter the first and last names, click <b>Search</b> (Rechercher) and check the identity. Select the player, choose <b>Next</b> (Suivant), set their position and click <b>Add</b> (Ajouter).',
-          'A player should be on only one active roster at the club. For a second team, use the <b>Affiliated player list</b> if the competition rules allow it.',
-          'Under <b>Team staff</b>, select <b>+ Add staff</b> (Ajouter du personnel). Search for and select the member, then choose <b>Next</b>. Assign a role such as coach, assistant, manager or physio, and select <b>Add</b>. Designate one head coach.',
-          'If needed, open <b>Actions → Edit roster</b> (Modifier le cahier d’équipe). Check positions and home and away jersey numbers. Select <b>Save</b> (Enregistrer) at the bottom.',
-          'Review the lists and resolve any alerts. If your competition requires roster approval, choose <b>Actions → Submit for approval</b> (Soumettre pour approbation) once the roster is complete.'
+          'Under <b>Active player list</b> (Liste de joueurs actifs), choose <b>+ Add player</b> (Ajouter Joueur). Enter the first and last names and select <b>Search</b> (Rechercher). Select the correct name, choose <b>Next</b> (Suivant), set the position and select <b>Add</b> (Ajouter).',
+          'A player can be active on only one roster at your club. If the player already has an active spot, check the competition’s rules before using the <b>Affiliated player list</b> (Liste de joueurs affiliés) for a second team.',
+          'Under <b>Team staff</b> (Personnel de l’équipe), choose <b>+ Add staff</b> (Ajouter du personnel). Find and select the member, then choose <b>Next</b>. Assign their role, such as assistant coach, manager or physio, and select <b>Add</b>. Each team may have at most one head coach.',
+          'To adjust positions or home and away jersey numbers, open <b>Actions → Edit roster</b> (Modifier le cahier d’équipe). Choose <b>Save</b> (Enregistrer) at the bottom of the page.',
+          'Review both lists and resolve any alerts. If your competition requires roster approval, use <b>Actions → Submit for approval</b> (Soumettre pour approbation) once the roster is ready.'
         ]
       }
     ]
   };
 }
-
 
 function sportsGuide(lang) {
   const fr = lang === 'fr';

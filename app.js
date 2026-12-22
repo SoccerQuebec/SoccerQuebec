@@ -72,11 +72,12 @@
   }
   function movie(id) {
     const {time:{[lang]:time},demo,[lang]:[title,...cues]} = walkthroughs[id];
-    const src = 'assets/walkthroughs/' + id + '-' + lang;
+    const version = ['details', 'review'].includes(id) ? '?v=2027.5' : '';
+    const src = 'assets/walkthroughs/' + id + '-' + lang + '.mp4' + version;
     return `<figure class="movie" id="video-${id}">
       <div class="movie-frame demo">
-        <video controls playsinline preload="none" width="1280" height="720" aria-label="${title}" aria-describedby="notes-${id}" src="${src}.mp4">
-          <a href="${src}.mp4">${title}</a>
+        <video controls playsinline preload="none" width="1280" height="720" aria-label="${title}" aria-describedby="notes-${id}" src="${src}">
+          <a href="${src}">${title}</a>
         </video>
         <button type="button" class="play-movie" aria-label="${ui.play} · ${title} · ${time} s">
           <strong><small>${demo ? illustration : 'Spordle ID'}</small>${title}</strong>
@@ -88,8 +89,8 @@
         <button type="button" class="fullscreen" aria-label="${ui.full} · ${title}">${enlarge} ${ui.full}</button>
       </figcaption>
       <details id="notes-${id}"><summary>${ui.textVersion}</summary>
-        <ol>${cues.map(line => `<li>${line}</li>`).join('')}</ol><a class="clip-link" href="${src}.mp4" target="_blank" rel="noopener">${ui.openClip} ${external}</a></details>
-      <div class="movie-error" hidden role="status">${ui.error} <a href="${src}.mp4" target="_blank" rel="noopener">${ui.openClip}</a></div>
+        <ol>${cues.map(line => `<li>${line}</li>`).join('')}</ol><a class="clip-link" href="${src}" target="_blank" rel="noopener">${ui.openClip} ${external}</a></details>
+      <div class="movie-error" hidden role="status">${ui.error} <a href="${src}" target="_blank" rel="noopener">${ui.openClip}</a></div>
     </figure>`;
   }
   function extraViews(groups) {
@@ -151,10 +152,10 @@
       step.fields && fieldTable(step),
       step.screens && `<div class="screens ${step.screens.length === 2 ? 'pair' : ''}">${step.screens.map(annotated).join('')}</div>`,
       step.paired && `<div class="screens pair">${step.paired.map(annotated).join('')}</div>`,
+      jump && `<p class="note"><b>${jump[0]}</b> ${jump[1]} <a href="#step-${jump[3]}">${jump[2]}</a>.</p>`,
       step.movies && step.movies.map(movie).join(''),
       step.figure && `<details class="also legacy"><summary>${ui.annex}</summary>${figure(step.figure)}</details>`,
       step.more && extraViews(step.more),
-      jump && `<p class="note"><b>${jump[0]}</b> ${jump[1]} <a href="#step-${jump[3]}">${jump[2]}</a>.</p>`,
       step.tip && `<p class="note">${step.tip}</p>`,
       step.action && link(step.action, 'action'),
       step.action?.[1] === portals.help && '<a class="mail" href="mailto:info@sportsai.ca">info@sportsai.ca</a>'

@@ -142,27 +142,27 @@ const walkthroughs = {
     "demo": false,
     "fr": [
       "Noms et uniforme",
-      "Indiquez le nom complet de l’équipe.",
-      "Dans Nom court, entrez seulement le nom du club.",
-      "Ouvrez la liste Catégorie.",
-      "Choisissez la catégorie et le genre de votre équipe.",
-      "À domicile, suivez l’ordre chandail, short, bas.",
-      "Gardez le même ordre pour l’uniforme de visite.",
-      "Vérifiez l’adresse et choisissez le type qui convient.",
-      "Sous Saison d’activité, choisissez Ligue d’été.",
-      "Vérifiez les champs obligatoires et cliquez sur Suivant."
+      "Indiquez le club, la catégorie, la compétition et le genre.",
+      "Réservez le champ Nom court au nom du club.",
+      "Déroulez le menu Catégorie.",
+      "Vérifiez le genre avant de choisir la catégorie.",
+      "Indiquez les couleurs du chandail, du short et des bas.",
+      "Suivez cet ordre pour la tenue à l’étranger.",
+      "Confirmez l’adresse et sélectionnez le type.",
+      "Réglez Saison d’activité sur Ligue d’été.",
+      "Remplissez les champs requis et sélectionnez Suivant."
     ],
     "en": [
       "Names and kit",
-      "Enter the full team name.",
-      "In Nom court, use only the club name.",
-      "Open the Catégorie list.",
-      "Select your team’s category and gender.",
-      "Enter the home colours in jersey, shorts, socks order.",
-      "Use the same order for the away kit.",
-      "Check the address and select its type.",
-      "For Saison d’activité, choose Ligue d’été.",
-      "Check the required fields, then click Suivant (Next)."
+      "Enter the club, category, competition and gender.",
+      "Use the club name alone for Nom court.",
+      "Open Catégorie to see the available options.",
+      "Check the gender before picking the category.",
+      "List the home jersey, shorts and socks in that order.",
+      "Repeat for the away colours.",
+      "Choose the type that matches the address.",
+      "Set Saison d’activité to Ligue d’été.",
+      "Complete all required fields and select Suivant."
     ]
   },
   "review": {
@@ -173,19 +173,19 @@ const walkthroughs = {
     "demo": false,
     "fr": [
       "Contact et sommaire",
-      "Ajoutez les coordonnées du contact de l’équipe.",
-      "Si le contact est facultatif, vous pouvez sauter cette étape.",
-      "Vérifiez le nom complet et le nom court.",
-      "Utilisez Modifier pour corriger une erreur.",
-      "Quand tout est exact, cliquez sur Créer."
+      "Indiquez qui joindre au club.",
+      "Contact facultatif ? Utilisez Sauter cette étape.",
+      "Comparez les deux noms avant de créer la fiche.",
+      "Une correction à faire ? Sélectionnez Modifier.",
+      "Sélectionnez Créer. L’inscription suit à l’étape 5."
     ],
     "en": [
       "Contact and review",
-      "Enter the team contact details.",
-      "If the contact is optional, you can skip this step.",
-      "Check the full name and the short name.",
-      "Use Modifier to correct any mistakes.",
-      "When everything is correct, click Créer (Create)."
+      "Enter the details of your club contact.",
+      "If optional, use Sauter cette étape to skip the contact.",
+      "Compare both names before creating the team.",
+      "Need to fix a field? Select Modifier.",
+      "Click Créer. Request entry in step 5."
     ]
   },
   "league": {

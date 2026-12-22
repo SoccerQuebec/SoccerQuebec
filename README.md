@@ -1,32 +1,29 @@
 # LS PRO · Soccer Québec
 
-Guides des clubs / Club guides · 2027
+[Guides des clubs / Club guides · 2027](https://soccerquebec.github.io/SoccerQuebec/)
 
-Dans GitHub, ouvrez **Deployments → github-pages** puis le dernier déploiement réussi. Choisissez votre guide et la langue sur la page d’accueil.
+Choisissez votre guide et votre langue. Pour l’inscription, les Ligues 1, 2, 3 et Espoirs partagent un parcours. La Coupe du Québec senior et la Coupe des Maîtres en partagent un autre.
 
-In GitHub, open **Deployments → github-pages** and select the latest successful deployment. Pick a guide and language on the home page.
-
-Pour un lien direct, ajoutez le suffixe indiqué à l’adresse du site. To link directly, append the listed suffix to the site address.
+Choose a guide in either language. All LS PRO divisions follow one registration process. Both Québec Cups share a second one.
 
 | Guide | Français | English |
 | --- | --- | --- |
-| Spordle ID | Inscrire une équipe · `?guide=spordle&lang=fr` | Register a team · `?guide=spordle&lang=en` |
-| Sports AI | Vidéos de match dans PlayLab · `?guide=sportsai&lang=fr` | Match videos in PlayLab · `?guide=sportsai&lang=en` |
-| Spordle Play | Confirmer un alignement · `?guide=play&lang=fr` | Confirm a lineup · `?guide=play&lang=en` |
-| LS PRO | Jour de match · `?guide=matchday&lang=fr` | Match day · `?guide=matchday&lang=en` |
-| FAQ | Foire aux questions · `?guide=faq&lang=fr` | Frequently asked questions · `?guide=faq&lang=en` |
+| Spordle ID · LS PRO | [Inscrire une équipe](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=fr) | [Register a team](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=en) |
+| Spordle ID · Coupes | [Inscrire une équipe en Coupe](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=fr&competition=cups) | [Enter a Québec Cup](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=en&competition=cups) |
+| Spordle Play | [Confirmer un alignement](https://soccerquebec.github.io/SoccerQuebec/?guide=play&lang=fr) | [Confirm a lineup](https://soccerquebec.github.io/SoccerQuebec/?guide=play&lang=en) |
+| LS PRO | [Préparer le jour de match](https://soccerquebec.github.io/SoccerQuebec/?guide=matchday&lang=fr) | [Plan match day](https://soccerquebec.github.io/SoccerQuebec/?guide=matchday&lang=en) |
+| Sports AI | [Gérer les vidéos dans PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=fr) | [Manage videos in PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=en) |
+| FAQ | [Foire aux questions](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr) | [Frequently asked questions](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en) |
 
-## Utilisation
+## Utilisation / Using the guides
 
-Dans Spordle ID, le sélecteur permet de passer de la LS PRO aux Coupes du Québec. Pour ouvrir les Coupes directement, ajoutez `?guide=spordle&lang=fr&competition=cups` ou `?guide=spordle&lang=en&competition=cups` à l’adresse du site. Soccer Québec valide les demandes de participation.
+- Les coches sont enregistrées dans votre navigateur. Vous pouvez changer de langue sans perdre votre progression. Chaque guide et chaque parcours d’inscription conserve sa propre liste. Effectuez les démarches dans le portail indiqué.
+- Checkmarks stay in this browser and carry over when you switch languages. Each guide and registration path has its own checklist. Complete your submissions in the linked portal.
+- [Télécharger un match dans PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=fr#download) · [Download a game from PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=en#download)
 
-Le guide Sports AI explique comment vérifier la vidéo dans les 48 heures pour les Ligues 1, 2 et 3. Pour accéder directement au téléchargement, ajoutez `?guide=sportsai&lang=fr#download` ou `?guide=sportsai&lang=en#download` à l’adresse du site.
+## Références / References
 
-Le guide Spordle Play présente la signature d’un alignement. Le guide Jour de match calcule les heures d’avant-match en fonction de la ligue et du coup d’envoi officiel. Utilisez le protocole transmis pour la rencontre. Les coches sont conservées dans le navigateur, séparément pour chaque guide et pour chaque parcours d’inscription. Les deux langues partagent la même progression. Effectuez les démarches dans les portails concernés.
-
-## Sources
-
-- Soccer Québec, guide rapide Spordle ID 2027. Les trois extraits de l’interface proviennent de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025.
+- Soccer Québec, consignes d’inscription 2027. Les trois extraits d’interface en français proviennent de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025. Les exemples d’uniformes et du FC Exemple sont fictifs.
 - Guide des opérations de la LS PRO 2027, sections 1.7, 2, 4.1 et 6.5 et annexe 1.
 - Les pages renvoient aux ressources de Spordle, de Sports AI et de Veo. Les démonstrations du cahier d’équipe et de l’alignement utilisent des illustrations sans dossiers de membres.
 - Les polices Poppins et Saira Condensed sont fournies avec leurs licences SIL Open Font License dans `assets/fonts/`.
