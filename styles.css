@@ -327,3 +327,163 @@ dialog::backdrop { background:#070c32cf }
   .entry { min-height:55px; padding:8px 14px }
 }
 
+
+/* Instructional media */
+.media-hint { font-size:13px; color:var(--muted); margin:-3px 0 16px; line-height:1.62 }
+.movie { margin:24px auto 0; break-inside:avoid }
+.movie-frame { position:relative; isolation:isolate; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:var(--navy); aspect-ratio:16/9 }
+.movie video { display:block; width:100%; height:100%; object-fit:contain; background:var(--navy) }
+.movie video:fullscreen { width:100vw; height:100vh; object-fit:contain; background:#000 }
+.movie video:focus-visible,.movie-frame .play-movie:focus-visible { outline-offset:-4px; outline-color:var(--gold) }
+.play-movie { position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:flex-start; padding:0 0 3.2% 3.2%; background:linear-gradient(0deg, #141a554a, transparent 23%); width:100%; height:100% }
+.play-movie span { display:inline-flex; align-items:center; gap:10px; min-height:45px; padding:9px 18px 9px 12px; font-weight:700; font-size:15px; border-radius:100px; background:var(--navy); color:#fff; box-shadow:0 2px 10px #141a5533; border:1px solid #fff6 }
+.play-movie svg { color:var(--gold); fill:currentColor }
+.play-movie small { font-size:13px; font-weight:400; padding-left:11px; border-left:1px solid #ffffff62; color:#fff }
+.play-movie:hover span,.play-movie:focus-visible span { background:var(--blue) }
+.movie figcaption { display:flex; flex-flow:row wrap; align-items:center; gap:2px 14px; min-height:43px; margin:5px 0 0 }
+.movie figcaption b { font-size:15px }
+.fullscreen { display:inline-flex; font-weight:700; align-items:center; min-height:41px; gap:8px; color:var(--blue); font-size:14px }
+.fullscreen:hover, summary:hover { text-decoration:underline; text-underline-offset:3px }
+summary { cursor:pointer; font-size:14px; font-weight:700; line-height:1.55; color:var(--blue); padding:10px 0 }
+summary::marker { color:var(--blue) }
+.movie details { margin:0; border-top:1px solid var(--line) }
+.movie details summary,.legacy summary { font-size:13px; font-weight:400 }
+.movie details ol { margin:4px 0 14px; font-size:14px }
+.movie-error { font-size:14px; color:var(--navy); background:var(--paper); border-left:3px solid var(--gold); padding:9px 13px }
+.also { margin-top:16px; border:1px solid var(--line); border-radius:8px; padding:3px 15px }
+.also[open] { padding-bottom:14px }
+.also + .also { margin-top:10px }
+.also p { margin:1px 0 8px; font-size:14px }
+.also.legacy { margin-top:0; border:none; padding:0; border-top:1px solid var(--line); border-radius:0 }
+.step .also .shot { margin-top:11px }
+.screens { display:grid; align-items:start; gap:16px; margin-top:20px }
+.screens.pair { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+.step .screens .shot { margin:0 }
+.screens.pair .shot figcaption { flex-direction:column; gap:0; align-items:flex-start; margin-top:8px }
+.walkthrough-shot .preview { background:#f1f5fc; display:flex; align-items:center; justify-content:center }
+.walkthrough-shot .preview > svg { width:100%; max-height:330px; margin-inline:auto }
+.screens.pair .preview { height:clamp(185px,16vw,238px) }
+.screens.pair .preview > svg { max-height:100%; width:100%; height:100% }
+.walkthrough-shot figcaption { color:var(--ink); font-size:13px; line-height:1.6; margin-top:10px }
+dialog.narrow { width:min(850px,94vw) }
+.large-shot { background:#f0f4fd }
+.large-shot svg { max-height:73dvh; margin:auto }
+dialog.narrow .large-shot svg { min-width:0 }
+@media (max-width:1040px) and (min-width:861px), (max-width:655px) {
+  .screens.pair { grid-template-columns:minmax(0,1fr) }
+  .screens.pair .preview,.screens.pair .preview > svg { height:auto; max-height:290px }
+}
+@media (max-width:560px) {
+  .movie { margin-top:18px }
+  .movie-frame { border-radius:7px }
+  .play-movie span { min-height:35px; font-size:12px; padding:5px 11px 5px 6px; gap:5px }
+  .play-movie small { font-size:11px; padding-left:7px }
+  .play-movie svg { width:20px; height:20px }
+  .movie figcaption b { font-size:13px }
+  .fullscreen { font-size:12px; gap:6px }
+  .movie figcaption { gap:0 8px }
+  .movie details ol,.also p { font-size:13px }
+  .also { padding-inline:12px }
+  .dialog-top { gap:12px }
+  .dialog-top p { font-size:12px; line-height:1.45 }
+  dialog.narrow .large-shot svg { min-width:0 }
+  .large-shot svg { min-width:0 }
+  .large-shot { scrollbar-width:thin; touch-action:pan-x pan-y pinch-zoom }
+  .walkthrough-shot figcaption { margin-top:8px; font-size:12px }
+}
+@media print {
+  .movie,.media-hint,.legacy summary,.fullscreen { display:none!important }
+  .also { padding:0; border:0; margin-top:6px }
+  .screens,.screens.pair { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; margin-top:7px }
+  .screens.pair { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .step .shot { break-inside:avoid }
+  .step .walkthrough-shot .preview,.step .walkthrough-shot .preview svg { height:112px; max-height:112px; width:100%; border:none; margin:auto }
+  .walkthrough-shot figcaption,.screens.pair .shot figcaption { margin-top:4px; font-size:8pt; line-height:1.45 }
+  .optional .also { break-inside:avoid }
+  .also summary { color:var(--ink); padding-block:3px; font-size:10pt }
+  .also p { font-size:9pt }
+  .legacy { display:none }
+}
+
+/* Guide directory and navigation */
+.brief-group { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px }
+.brief .cover { min-height:95px; padding:15px 21px; gap:10px; background:linear-gradient(112deg,#14205c,#224490) }
+.brief .cover h2 { font-size:32px; text-wrap:balance }
+.brief .cover h2 span { display:block; font-size:21px; color:#d9e7ff }
+.brief .cover svg { flex:none; color:var(--gold) }
+.brief .entry { min-height:91px; font-size:15px; gap:12px; padding:16px 18px }
+.brief .entry > span { width:39px; height:39px; font-size:13px }
+#guide-picker + .small-title { margin-top:15px }
+.step:has(.question) { padding-bottom:26px }
+.question[open] { border-color:#9badce; background:#f8faff }
+.question summary { font-size:15px; padding:13px 0 }
+.question a { font-weight:700 }
+.demo .play-movie { flex-direction:column; justify-content:center; align-items:center; gap:clamp(12px,2vw,26px); padding:10px;
+  background:linear-gradient(131deg,#172562 2%,#1e3d89 70%,#203677) }
+.demo .play-movie strong { font:800 clamp(27px,4vw,54px)/1.15 var(--title); color:white; text-wrap:balance }
+.demo .play-movie strong small { border:0; padding:0; display:block; color:var(--gold); font:700 clamp(10px,1.1vw,13px)/1.4 Poppins,Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; margin-bottom:9px }
+.movie figcaption b small { color:var(--muted); font-weight:400; font-size:12px }
+.times { margin-top:18px; background:var(--paper); padding:16px; border-radius:9px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+.times label { font-weight:700; font-size:14px; color:var(--navy) }
+.times input,.times select { display:block; font:700 16px Poppins,Arial,sans-serif; margin-top:3px; width:100%; min-width:0; max-width:100%; height:48px; border-radius:7px; border:1px solid #a1b2ce; padding:6px 10px; background:white; color:var(--navy) }
+#time-note { grid-column:1/-1; color:var(--muted); font-size:13px }
+.countdown caption { color:var(--navy); font-weight:700; font-size:16px; padding-bottom:9px; text-align:left }
+.countdown thead th:first-child { width:clamp(98px,26%,166px) }
+.countdown tbody th { font-variant-numeric:tabular-nums }
+.countdown td,.countdown th { padding:10px 12px; vertical-align:middle }
+.countdown th small { display:block; color:var(--muted); font-weight:400 }
+.countdown tbody tr:last-child > * { background:#fff3dc; font-weight:700; color:var(--navy) }
+@media screen and (min-width:721px) and (max-width:1020px) {
+  .brief-group { gap:14px }
+  .brief .cover { min-height:88px; padding:12px 16px }
+  .brief .cover h2 { font-size:28px }
+  .brief .entry { font-size:14px; min-height:106px; padding:11px 12px; gap:8px }
+  .brief .entry > span { width:32px; height:32px; font-size:12px }
+  .brief .cover svg { width:32px }
+}
+@media screen and (max-width:720px) {
+  .brief-group { grid-template-columns:1fr; gap:20px }
+  .brief .entry { min-height:78px; padding:12px 17px }
+  .brief .cover { min-height:78px }
+  .brief .cover h2 span { display:inline; font-size:24px }
+  .brief .cover svg { width:36px }
+  .question summary { font-size:14px }
+  .times { padding:12px; gap:10px }
+  .countdown th,.countdown td { padding:8px }
+}
+@media screen and (max-width:480px) {
+  .times { grid-template-columns:minmax(0,1fr) }
+  .demo .play-movie strong { font-size:25px }
+  .demo .play-movie strong small { margin-bottom:4px; font-size:9px }
+  .demo .play-movie { gap:9px }
+  .brief .cover h2 { font-size:28px }
+  .brief .cover h2 span { font-size:21px }
+}
+@media print {
+  .times { display:none }
+  .countdown tr,.question,.brief { break-inside:avoid }
+  .countdown td,.countdown th { padding:3px 6px; font-size:9pt }
+  .countdown caption { font-size:11pt }
+  .countdown th small { display:inline; margin-left:5px }
+  .countdown thead th:first-child { width:29% }
+  .question summary { font-size:10pt; padding:6px 0 }
+  .brief-group { gap:8px }
+  .brief .entry { font-size:10pt; padding:5px; min-height:52px }
+  .brief .cover { padding:8px; min-height:70px }
+  .brief .cover h2 { font-size:16pt }
+}
+
+.clip-link { display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:700; margin-bottom:14px }
+#zoom { display:none; flex-shrink:0; color:var(--blue); font-weight:700; font-size:13px; padding:10px 0; margin-left:auto }
+.dialog-top { z-index:1 }
+@media screen and (max-width:1080px) {
+  #zoom { display:inline-flex }
+  .large-shot { overflow:auto; max-height:68dvh; padding:8px }
+  .large-shot svg { min-width:0 }
+  dialog.magnified .large-shot svg { width:195%; max-height:none }
+}
+@media screen and (max-width:560px) {
+  .dialog-top { padding:9px 12px; flex-wrap:wrap; gap:3px 20px }
+  .dialog-top p { width:100% }
+  .dialog-top #close,.dialog-top #zoom { min-height:35px; padding:4px; font-size:13px }
+}

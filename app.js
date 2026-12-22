@@ -8,7 +8,15 @@
   const ui = interfaceText[lang];
   const video = ['sportsai', 'sports-ai', 'playlab'].includes(params.get('guide'));
   const competition = ['cups', 'senior', 'masters'].includes(params.get('competition')) ? 'cups' : 'lspro';
-  const guide = video ? sportsGuide(lang) : spordleGuide(lang, competition);
+  const topic = params.get('guide');
+  const guide = video ? sportsGuide(lang)
+    : topic === 'play' ? playGuide(lang)
+    : topic === 'matchday' ? matchGuide(lang)
+    : topic === 'faq' ? faqGuide(lang) : spordleGuide(lang, competition);
+  const registration = guide.id === 'spordle';
+  const faq = guide.id === 'faq';
+  const nextId = {spordle:'play', play:'matchday', matchday:'sportsai', sportsai:'faq', faq:'spordle'}[guide.id];
+  const illustration = fr ? 'Démonstration illustrée' : 'Illustrated demonstration';
   const number = n => String(n).padStart(2, '0');
   const $ = selector => document.querySelector(selector);
   const checkboxes = [];
@@ -31,7 +39,7 @@
   }
   function figure([key, text]) {
     const [file, width, height, x, y, w, h] = screenshots[key];
-    // Use an SVG viewport to show just the referenced controls from the original annex.
+    // Only the cropped controls from the annex are included in the site.
     return `<figure class="shot ${key}">
       <button type="button" class="preview" aria-label="${ui.expand} · ${text}" aria-haspopup="dialog">
         <svg role="img" aria-label="${text}" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">
@@ -40,6 +48,53 @@
       </button>
       <figcaption><span>${text}</span><button class="enlarge" type="button" aria-haspopup="dialog">${enlarge} ${ui.expand}</button></figcaption>
     </figure>`;
+  }
+  function annotated(key) {
+    const {size:[width,height], parts, [lang]:caption} = examples[key];
+    // Draw the callouts over the approved crops.
+    const group = parts.map(([stem,w,h,x,y,markers]) => `
+      <g transform="translate(${x},${y})">
+        <rect x="-1" y="-1" width="${w+2}" height="${h+2}" fill="white" stroke="#c5d2de" rx="5"/>
+        <image width="${w}" height="${h}" href="assets/screens/${stem}.jpg"/>
+        ${markers.map(([mx,my,mw,mh])=>`<g fill="none">
+          <rect x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="6" stroke="#141a55" stroke-width="5"/>
+          <rect x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="6" stroke="#ffc453" stroke-width="3"/>
+        </g>`).join('')}
+      </g>`).join('');
+    return `<figure class="shot walkthrough-shot">
+      <button type="button" class="preview" aria-label="${ui.expand} · ${caption}" aria-haspopup="dialog">
+        <svg role="img" aria-label="${caption}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
+          ${group}
+        </svg>
+      </button>
+      <figcaption><span>${caption}</span><button class="enlarge" type="button" aria-haspopup="dialog">${enlarge} ${ui.expand}</button></figcaption>
+    </figure>`;
+  }
+  function movie(id) {
+    const {time:{[lang]:time},demo,[lang]:[title,...cues]} = walkthroughs[id];
+    const src = 'assets/walkthroughs/' + id + '-' + lang;
+    return `<figure class="movie" id="video-${id}">
+      <div class="movie-frame demo">
+        <video controls playsinline preload="none" width="1280" height="720" aria-label="${title}" aria-describedby="notes-${id}" src="${src}.mp4">
+          <a href="${src}.mp4">${title}</a>
+        </video>
+        <button type="button" class="play-movie" aria-label="${ui.play} · ${title} · ${time} s">
+          <strong><small>${demo ? illustration : 'Spordle ID'}</small>${title}</strong>
+          <span>${icon('M8 5v14l11-7z',24)} ${ui.play} <small>${time} s</small></span>
+        </button>
+      </div>
+      <figcaption><b>${title}${demo ? ` <small>· ${illustration}</small>` : ''}</b>
+        <button type="button" class="fullscreen" aria-label="${ui.full} · ${title}">${enlarge} ${ui.full}</button>
+      </figcaption>
+      <details id="notes-${id}"><summary>${ui.textVersion}</summary>
+        <ol>${cues.map(line => `<li>${line}</li>`).join('')}</ol><a class="clip-link" href="${src}.mp4" target="_blank" rel="noopener">${ui.openClip} ${external}</a></details>
+      <div class="movie-error" hidden role="status">${ui.error} <a href="${src}.mp4" target="_blank" rel="noopener">${ui.openClip}</a></div>
+    </figure>`;
+  }
+  function extraViews(groups) {
+    return groups.map(([title,info,...keys])=>`<details class="also">
+      <summary>${title}</summary><p>${info}</p>${keys.map(annotated).join('')}
+    </details>`).join('');
   }
   function fieldTable(step) {
     return `<table><thead><tr>${step.headings.map(t => `<th scope="col">${t}</th>`).join('')}</tr></thead>
@@ -54,14 +109,50 @@
       <div><dt>${access}</dt><dd>${editor}</dd></div>
     </dl>`;
   }
+  function clockForm() {
+    return `<div class="times">
+      <label>${fr?'Ligue':'Division'}<select id="division">${Object.keys(matchTiming).map(k=>`<option>${k}</option>`).join('')}</select></label>
+      <label>${fr?'Coup d’envoi':'Kickoff'}<input id="kickoff" type="time" value="19:00" required></label>
+      <p id="time-note">${fr ? 'Exemple pour un coup d’envoi à 19 h. Modifiez l’heure selon votre horaire.' : 'Example for a 7 pm kickoff. Change the time to match your schedule.'}</p>
+    </div>
+    <table class="countdown"><caption aria-live="polite"></caption>
+      <thead><tr><th scope="col">${fr?'Heure locale':'Local time'}</th><th scope="col">${fr?'Déroulement':'Event'}</th></tr></thead>
+      <tbody></tbody></table>`;
+  }
+  function updateClock() {
+    const value = $('#kickoff').value;
+    const division = $('#division').value;
+    const table = $('.countdown');
+    $('#time-note').textContent = value ? (fr ? 'Heure locale du site de match. Vérifiez le protocole officiel de la rencontre.' : 'Use the local time at the venue. Check the official game protocol.')
+      : (fr ? 'Entrez une heure de coup d’envoi.' : 'Enter a kickoff time.');
+    table.hidden = !value;
+    if (!value) return;
+    const [hh,mm] = value.split(':').map(Number);
+    const date = hh*3600+mm*60;
+    $('table.countdown caption').textContent = division+' · '+(fr?'Coup d’envoi à ':'Kickoff at ')+value;
+    $('table.countdown tbody').innerHTML = matchEvents(division).map(([before,f,e])=>{
+      const seconds = date - before*60;
+      const time = (seconds+86400)%86400;
+      const prev = seconds<0 ? (fr?'la veille':'previous day') : '';
+      const local = number(Math.floor(time/3600))+':'+number(Math.floor(time/60)%60)+(time%60 ? ':30' : '');
+      const offset = before === 0.5 ? '−30 s' : before ? '−'+Math.floor(before)+(before%1 ? ' min 30 s' : ' min') : (fr?'Début':'Start');
+      return `<tr><th scope="row">${local}${prev ? '<small>'+prev+'</small>' : ''}<small>${offset}</small></th><td>${fr?f:e}</td></tr>`;
+    }).join('');
+  }
   function body(step) {
     const jump = step.jump;
     return [
       step.intro && `<p>${step.intro}</p>`,
       step.items && `<ol>${step.items.map(item => `<li>${item}</li>`).join('')}</ol>`,
       step.access && permissions(step.access),
+      step.clock && clockForm(),
+      step.qa && step.qa.map(([q,a])=>`<details class="also question"><summary>${q}</summary><p>${a}</p></details>`).join(''),
       step.fields && fieldTable(step),
-      step.figure && figure(step.figure),
+      step.screens && `<div class="screens ${step.screens.length === 2 ? 'pair' : ''}">${step.screens.map(annotated).join('')}</div>`,
+      step.paired && `<div class="screens pair">${step.paired.map(annotated).join('')}</div>`,
+      step.movies && step.movies.map(movie).join(''),
+      step.figure && `<details class="also legacy"><summary>${ui.annex}</summary>${figure(step.figure)}</details>`,
+      step.more && extraViews(step.more),
       jump && `<p class="note"><b>${jump[0]}</b> ${jump[1]} <a href="#step-${jump[3]}">${jump[2]}</a>.</p>`,
       step.tip && `<p class="note">${step.tip}</p>`,
       step.action && link(step.action, 'action'),
@@ -71,14 +162,15 @@
   function renderStep(step, i) {
     return `<section class="step" id="step-${i+1}" aria-labelledby="title-${step.id}" tabindex="-1">
       <div class="step-heading"><span class="number">${number(i + 1)}</span><h2 id="title-${step.id}">${step.title}</h2></div>
+      ${i === 0 && (registration || video) ? `<p class="media-hint">${video ? ui.screenHelp : ui.videoHelp}</p>` : ''}
       ${body(step)}
-      <label class="check"><input type="checkbox" value="${step.id}" aria-label="${ui.complete} · ${step.title}"><span>${ui.complete}</span></label>
+      ${faq ? '' : `<label class="check"><input type="checkbox" value="${step.id}" aria-label="${ui.complete} · ${step.title}"><span>${ui.complete}</span></label>`}
     </section>`;
   }
   const shortList = guide.steps.map((step, i) => [number(i + 1), step.nav, 'step-' + (i + 1)]);
   if (guide.extra) shortList.push(['↓', ui.download, 'download']);
   const languageLink = guideLink(guide.id, fr ? 'en' : 'fr', competition);
-  const currentCompetition = video ? '' : competitions[competition].label[lang];
+  const currentCompetition = registration ? competitions[competition].label[lang] : '';
 
   document.documentElement.lang = lang + '-CA';
   document.title = [guide.title, guide.name, currentCompetition || 'LS PRO'].join(' | ');
@@ -89,31 +181,34 @@
   $('#intro').innerHTML = `<div>
     <p class="kicker">${guide.name} &nbsp;·&nbsp; ${ui.season}</p>
     <h1>${guide.title}</h1><p class="description">${guide.intro}</p>
-    </div>${link(guide.portal, 'primary')}`;
+    </div>${guide.portal ? link(guide.portal, 'primary') : ''}`;
   $('#main').className = 'wrap layout';
   $('#main').innerHTML = `
     <aside>
-      ${video ? '' : `<label class="small-title" for="competition">${ui.competition}</label>
+      <label class="small-title" for="guide-picker">Guide</label>
+      <select id="guide-picker">${Object.entries(guideNames).map(([id,name])=>
+        `<option value="${id}" ${id===guide.id?'selected':''}>${name[lang]}</option>`).join('')}</select>
+      ${!registration ? '' : `<label class="small-title" for="competition">${ui.competition}</label>
       <select id="competition">${Object.entries(competitions).map(([key, item]) =>
         `<option value="${key}" ${key === competition ? 'selected' : ''}>${item.label[lang]}</option>`).join('')}</select>`}
       <p class="scope">${guide.scope}</p>
       <div class="sidebar-tools">
-        <div class="tracker">
+        ${faq ? '' : `<div class="tracker">
           <div class="tracker-heading"><strong>${ui.yourProgress}</strong><span id="count" aria-live="polite"></span></div>
           <progress id="progress" aria-label="${ui.yourProgress}" max="${guide.steps.length}" value="0"></progress>
-        </div>
+        </div>`}
         <nav aria-label="${ui.nav}">${shortList.map(([n,t,id]) => `<a href="#${id}"><span>${n}</span>${t}</a>`).join('')}</nav>
         <select id="jump" aria-label="${ui.jump}"><option value="">${ui.jump}</option>${shortList.map(([n,t,id]) =>
           `<option value="${id}">${n} · ${t}</option>`).join('')}</select>
-        <div class="tool-row"><button type="button" id="print">${printer} ${ui.print}</button><button type="button" id="reset">${ui.reset}</button></div>
-        <p class="storage">${ui.progress}</p>
+        <div class="tool-row"><button type="button" id="print">${printer} ${ui.print}</button>${faq ? '' : `<button type="button" id="reset">${ui.reset}</button>`}</div>
+        ${faq ? '' : `<p class="storage">${ui.progress}</p>`}
       </div>
     </aside>
     <div class="content">
       <p class="print-scope">${currentCompetition ? currentCompetition + ' · ' : ''}${guide.scope}</p>
       ${guide.deadline ? `<div class="deadline"><strong>${guide.deadline[0]}</strong><div><b>${guide.deadline[1]}</b><p>${guide.deadline[2]}</p><a class="file-jump" href="#download">${ui.shortcut} ↓</a></div></div>` : ''}
       ${guide.steps.map(renderStep).join('')}
-      <p class="finish" role="status" hidden>${guide.finish}</p>
+      ${faq ? '' : `<p class="finish" role="status" hidden>${guide.finish}</p>`}
       ${guide.extra ? `<section class="step optional" id="download" tabindex="-1">
         <p class="kicker">${guide.extra.label}</p><h2>${guide.extra.title}</h2>${body(guide.extra)}
       </section>` : ''}
@@ -121,18 +216,19 @@
         <div>${guide.links.map(k => link(resources[lang][k])).join('')}</div>
         <p>${guide.source}</p>
       </section>
-      <a class="related" href="${guideLink(video ? 'spordle' : 'sportsai', lang)}"><div><small>${ui.related}</small>${video ? ui.switchTeam : ui.switchVideo}</div>${icon('M4 12h16m-7-7 7 7-7 7', 22)}</a>
+      <a class="related" href="${guideLink(nextId, lang)}"><div><small>${ui.related}</small>${guideNames[nextId][lang]}</div>${icon('M4 12h16m-7-7 7 7-7 7', 22)}</a>
     </div>
     <dialog aria-labelledby="image-description"><div class="dialog-top"><p id="image-description"></p>
+    <button type="button" id="zoom" aria-pressed="false">Zoom +</button>
     <button type="button" id="close">${ui.close} ×</button></div><div class="large-shot"></div></dialog>`;
   $('#footer').innerHTML = `<a href="./">${ui.home}</a><strong>LS PRO · Soccer Québec</strong><a href="#intro">${ui.top} ↑</a>`;
 
   // The same checklist works in either language. Separate scopes keep Cup and league progress independent.
-  const key = 'lspro:2027:v1:' + (video ? 'sportsai' : 'spordle:' + competition);
-  const storageError = () => { $('.storage').textContent = ui.failed; };
+  const key = 'lspro:2027:v1:' + (registration ? 'spordle:' + competition : guide.id);
+  const storageError = () => { if ($('.storage')) $('.storage').textContent = ui.failed; };
   let saved = [];
   try {
-    const value = JSON.parse(localStorage.getItem(key) || '[]');
+    const value = faq ? [] : JSON.parse(localStorage.getItem(key) || '[]');
     if (Array.isArray(value)) saved = value;
   } catch { storageError(); }
 
@@ -156,22 +252,52 @@
     checkboxes.push(box);
     box.addEventListener('change', () => progress(true));
   }
-  progress(false);
-  $('#reset').addEventListener('click', () => {
+  if (!faq) progress(false);
+  $('#reset')?.addEventListener('click', () => {
     if (!window.confirm(ui.resetAsk)) return;
     checkboxes.forEach(box => { box.checked = false; });
     progress(true);
   });
   $('#print').addEventListener('click', () => window.print());
 
+  const printDetails = new Set();
+  window.addEventListener('beforeprint', () => {
+    for (const detail of document.querySelectorAll('details.also:not(.legacy):not([open])')) {
+      printDetails.add(detail);
+      detail.open = true;
+    }
+  });
+  window.addEventListener('afterprint', () => {
+    for (const detail of printDetails) detail.open = false;
+    printDetails.clear();
+  });
+  if ($('#kickoff')) {
+    const example = $('#time-note').textContent;
+    updateClock();
+    $('#time-note').textContent = example;
+    $('#kickoff').addEventListener('input', updateClock);
+    $('#division').addEventListener('change', updateClock);
+  }
+  $('#guide-picker').addEventListener('change', e => {
+    location.assign(guideLink(e.target.value,lang));
+  });
   $('#competition')?.addEventListener('change', e => {
-    location.assign(guideLink('spordle', lang, e.target.value));
+    const step = activeSection();
+    location.assign(guideLink('spordle', lang, e.target.value) + step);
   });
   $('#jump').addEventListener('change', e => {
     if (e.target.value) location.hash = e.target.value;
     e.target.value = '';
   });
   const anchors = shortList.map(([, , id]) => '#' + id);
+  function activeSection() {
+    if (window.scrollY <= 120) return anchors.includes(location.hash) ? location.hash : '';
+    const scrollPoint = innerHeight * 0.40;
+    return anchors.find(hash => {
+      const rect = $(hash).getBoundingClientRect();
+      return rect.top < scrollPoint && rect.bottom > 0;
+    }) || (anchors.includes(location.hash) ? location.hash : '');
+  }
   function syncSection() {
     const hash = anchors.includes(location.hash) ? location.hash : '';
     $('#language').href = languageLink + hash;
@@ -189,22 +315,86 @@
     });
   }
   $('#language').addEventListener('click', () => {
-    const visible = anchors.find(hash => {
-      const rect = $(hash).getBoundingClientRect();
-      return rect.top < innerHeight * 0.4 && rect.bottom > 0;
-    });
-    if (window.scrollY > 120 && visible) $('#language').href = languageLink + visible;
+    $('#language').href = languageLink + activeSection();
   });
+
+  // The text title and play target stay available until the user starts a clip.
+  // Every clip can also be played in the native player, including on iOS.
+  const players = [...document.querySelectorAll('.movie video')];
+  for (const player of players) {
+    const box = player.closest('.movie');
+    const start = box.querySelector('.play-movie');
+    const full = box.querySelector('.fullscreen');
+    const report = () => { box.querySelector('.movie-error').hidden = false; };
+    const play = () => {
+      if (player.ended) player.currentTime = 0;
+      player.play().catch(err => {
+        if (err.name !== 'AbortError') report();
+      });
+    };
+    player.controls = false;
+    player.addEventListener('error', report);
+    player.addEventListener('play', () => {
+      players.forEach(other => { if (other !== player) other.pause(); });
+      player.controls = true;
+      start.hidden = true;
+      box.querySelector('.movie-error').hidden = true;
+    });
+    player.addEventListener('ended', () => {
+      if (document.fullscreenElement || player.webkitDisplayingFullscreen) return;
+      player.controls = false;
+      start.hidden = false;
+    });
+    start.addEventListener('click', () => {
+      player.controls = true;
+      play();
+      player.focus({preventScroll:true});
+    });
+    full.addEventListener('click', async () => {
+      player.controls = true;
+      if (player.paused) play();
+      try {
+        if (player.requestFullscreen) await player.requestFullscreen();
+        else if (player.webkitEnterFullscreen) player.webkitEnterFullscreen();
+        else if (player.webkitRequestFullscreen) player.webkitRequestFullscreen();
+        else report();
+      } catch {
+        if (player.webkitEnterFullscreen && player.readyState < 1) {
+          player.addEventListener('loadedmetadata', () => {
+            try { player.webkitEnterFullscreen(); } catch { report(); }
+          }, {once:true});
+        } else report();
+      }
+    });
+  }
 
   const dialog = $('dialog');
   for (const trigger of document.querySelectorAll('.shot button')) {
     trigger.addEventListener('click', () => {
       const shot = trigger.closest('figure');
       $('#image-description').textContent = shot.querySelector('figcaption span').textContent;
-      $('.large-shot').replaceChildren(shot.querySelector('svg').cloneNode(true));
+      const zoomed = shot.querySelector('svg').cloneNode(true);
+      $('.large-shot').replaceChildren(zoomed);
+      dialog.classList.toggle('narrow', zoomed.viewBox.baseVal.width < 560);
+      dialog.classList.remove('magnified');
+      $('#zoom').setAttribute('aria-pressed','false');
+      $('#zoom').textContent = 'Zoom +';
       dialog.showModal();
+      $('.large-shot').scrollTo(0,0);
     });
   }
+  $('#zoom').addEventListener('click', () => {
+    const large = $('.large-shot');
+    const magnified = dialog.classList.toggle('magnified');
+    $('#zoom').setAttribute('aria-pressed',String(magnified));
+    $('#zoom').textContent = magnified ? 'Zoom −' : 'Zoom +';
+    const highlight = large.querySelector('rect[stroke="#ffc453"]');
+    if (magnified && highlight) {
+      const target = highlight.getBoundingClientRect();
+      const view = large.getBoundingClientRect();
+      large.scrollBy(target.left + target.width/2 - view.left - view.width/2, target.top + target.height/2 - view.top - view.height/2);
+    } else large.scrollTo(0,0);
+  });
   $('#close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 
