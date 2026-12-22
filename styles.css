@@ -418,6 +418,7 @@ dialog.narrow .large-shot svg { min-width:0 }
 .question[open] { border-color:#9badce; background:#f8faff }
 .question summary { font-size:15px; padding:13px 0 }
 .question a { font-weight:700 }
+.question a[href^="?guide="] { display:block; width:fit-content; max-width:100%; margin-top:8px; padding-block:4px }
 .demo .play-movie { flex-direction:column; justify-content:center; align-items:center; gap:clamp(12px,2vw,26px); padding:10px;
   background:linear-gradient(131deg,#172562 2%,#1e3d89 70%,#203677) }
 .demo .play-movie strong { font:800 clamp(27px,4vw,54px)/1.15 var(--title); color:white; text-wrap:balance }
@@ -467,6 +468,7 @@ dialog.narrow .large-shot svg { min-width:0 }
   .countdown th small { display:inline; margin-left:5px }
   .countdown thead th:first-child { width:29% }
   .question summary { font-size:10pt; padding:6px 0 }
+  .question a[href^="?guide="] { display:inline; padding:0; margin:0 }
   .brief-group { gap:8px }
   .brief .entry { font-size:10pt; padding:5px; min-height:52px }
   .brief .cover { padding:8px; min-height:70px }
