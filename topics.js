@@ -4,6 +4,7 @@ const guideNames = {
   sportsai:{fr:'Sports AI · PlayLab', en:'Sports AI · PlayLab'},
   play:    {fr:'Spordle Play', en:'Spordle Play'},
   matchday:{fr:'Jour de match', en:'Match day'},
+  discipline:{fr:'Discipline', en:'Discipline'},
   faq:     {fr:'Foire aux questions', en:'FAQ'}
 };
 Object.assign(resources.fr, {
@@ -206,6 +207,92 @@ function matchGuide(lang) {
   };
 }
 
+const statementForm = 'https://form.jotform.com/260494188848271';
+Object.assign(resources.fr, {
+  statement: ['Version des faits du membre', statementForm],
+  clipAccess: ['Vérifier l’accès à la vidéo', veoHelp + 'fr/articles/40035624660113-G%C3%A9rer-les-param%C3%A8tres-de-confidentialit%C3%A9-de-votre-Clubhouse-et-de-vos-enregistrements'],
+  createClip: ['Créer un extrait dans Veo', veoHelp + 'fr/articles/4454306853905-Comment-cr%C3%A9er-des-extraits-marquer-des-joueurs-et-ajouter-des-commentaires-dans-le-Veo-Editor'],
+  saveClip: ['Télécharger un extrait de Veo', veoHelp + 'fr/articles/4520551312017-Comment-t%C3%A9l%C3%A9charger-des-clips-individuels-depuis-tes-enregistrements-Veo']
+});
+Object.assign(resources.en, {
+  statement: ['Member’s statement form (French)', statementForm],
+  clipAccess: ['Check video access', veoHelp + 'en-us/articles/40035624660113-How-to-manage-your-Clubhouse-and-recording-privacy-settings'],
+  createClip: ['Create a Veo clip', veoHelp + 'en-us/articles/4454306853905-How-to-create-clips-tag-players-and-add-comments-in-the-Veo-Editor'],
+  saveClip: ['Download a Veo clip', veoHelp + 'en-us/articles/4520551312017-How-to-download-individual-clips-from-your-Veo-recordings']
+});
+
+function disciplineGuide(lang) {
+  const fr = lang === 'fr';
+  const form = [fr ? 'Ouvrir le formulaire' : 'Open form in French', statementForm];
+  return {
+    id:'discipline', name:'Discipline', links:['statement','createClip','saveClip','clipAccess'],
+    title:fr ? 'Version des faits du membre' : 'Member’s statement',
+    intro:fr ? 'Après un carton rouge direct ou une expulsion pour un deuxième carton jaune, transmettez votre version des faits à votre club. Un dirigeant autorisé signe le formulaire et l’envoie à Soccer Québec.' : 'After a straight red card or a sending-off for a second yellow, give your account to your club. An authorized club official signs the form and submits it to Soccer Québec.',
+    scope:fr ? 'Membre expulsé et dirigeant du club' : 'Sent-off member and club official',
+    portal:form,
+    deadline:fr ? ['24 h', 'après la fin du match', 'Le club a 24 heures pour soumettre le formulaire. Remettez votre récit dès le coup de sifflet final, sans attendre la vidéo.'] : ['24 h', 'after the match ends', 'The club must submit the form within 24 hours. Send your account at the final whistle, even if the video is still pending.'],
+    source:fr ? 'Soccer Québec, Procédures relatives aux suspensions additionnelles, avril 2026, art. 5 et 6.1.2. Le comité examine la version du membre et le rapport de l’arbitre.' : 'Soccer Québec, Procédures relatives aux suspensions additionnelles, April 2026, sections 5 and 6.1.2. The committee reviews the member’s statement alongside the referee’s report.',
+    finish:fr ? 'Vérifiez que le dirigeant a reçu la confirmation d’envoi du formulaire. Les coches de ce guide ne transmettent rien à Soccer Québec.' : 'Check that the official saw the form’s submission confirmation. Ticking these steps does not send anything to Soccer Québec.',
+    steps:fr ? [
+      {id:'account',title:'Décrire l’incident',nav:'Récit du membre',
+        intro:'Le comité évalue si des matchs de suspension doivent s’ajouter. Le carton et la suspension automatique restent en vigueur.',
+        items:[
+          'Précisez la minute de jeu, le lieu et les personnes en cause. Décrivez dans l’ordre ce que vous avez vu, entendu et fait.',
+          'Transmettez en privé au dirigeant votre récit, votre numéro de membre Spordle ID à huit chiffres et vos coordonnées.'
+        ]},
+      {id:'footage',title:'Isoler la séquence vidéo',nav:'Extrait vidéo',
+        intro:'Repérez l’incident dans l’enregistrement de Veo ou d’une autre caméra. Gardez quelques secondes avant et après le geste. Notez le début et la fin de la séquence sur la vidéo du match.',
+        tip:'<b>Exemple</b> · De <b>00:37:12</b> à <b>00:37:34</b> sur la vidéo. Limitez les extraits à l’incident visé par le rapport.',
+        qa:[['Comment créer un extrait dans Veo ?', 'Ouvrez le match et placez le curseur au début de la séquence. Cliquez sur <b>+</b>, puis sur <b>Nouveau clip</b> ou <b>Créer un clip</b>. Choisissez une étiquette, ajustez la durée et la visibilité, puis cliquez sur <b>Enregistrer</b>. Dans <b>Clips</b>, ouvrez le menu <b>⋮</b> de l’extrait et choisissez <b>Télécharger</b>.']],
+        action:['Ouvrir Veo',portals.veo]},
+      {id:'evidence',title:'Remplir le formulaire et joindre la vidéo',nav:'Formulaire et vidéo',
+        items:[
+          'Sélectionnez le club et la compétition, puis la division si elle apparaît. Inscrivez les renseignements du membre, la date, le numéro du match et l’heure du coup d’envoi.',
+          'Dans <b>Version des faits du membre</b>, reproduisez fidèlement le récit du membre.',
+          'Collez le lien de la vidéo Veo ou de l’autre caméra dans <b>Hyperlien de la vidéo</b>. Précisez les temps dans <b>Début - fin de l’événement</b> pour chaque séquence (jusqu’à trois).',
+          'Cliquez sur <b>Parcourir les fichiers</b> pour joindre l’extrait MP4. Attendez la fin du téléversement.'
+        ],
+        tip:'<b>Limite par fichier · 10 854 Ko (environ 10,6 Mo).</b> Au-delà, utilisez le lien et les temps précis. Vérifiez l’accès du comité. Si le match est privé, partagez seulement l’extrait par un lien sécurisé.',
+        action:form},
+      {id:'submit',title:'Signer et soumettre',nav:'Signature et envoi',
+        intro:'L’envoi est réservé à la direction générale, technique ou sportive du club ou à une personne déléguée aux compétitions.',
+        items:[
+          'Relisez les deux déclarations et cochez-les si elles sont exactes. Inscrivez votre nom, votre courriel et votre fonction au club.',
+          'Signez, cliquez sur <b>Soumettre</b> et conservez la confirmation d’envoi.'
+        ],
+        qa:[['Et si le club souhaite faire appel ?', 'L’appel porte sur le nombre de matchs additionnels. Le dirigeant dispose de 48 heures après l’envoi de la décision pour déposer l’appel par courriel auprès du responsable du comité d’appel et acquitter les frais.']]}
+    ] : [
+      {id:'account',title:'Describe the incident',nav:'Member’s account',
+        intro:'The committee decides whether to add games to the suspension. The card and automatic suspension remain in effect.',
+        items:[
+          'Give the match minute, location and people involved. Describe what you saw, heard and did in the order it happened.',
+          'Send your account, eight-digit Spordle ID member number and contact details privately to the club official.'
+        ]},
+      {id:'footage',title:'Clip the incident',nav:'Video clip',
+        intro:'Find the incident in Veo or another camera recording. Include a few seconds before and after the action. Note the start and end times on the original match video.',
+        tip:'<b>Example</b> · From <b>00:37:12</b> to <b>00:37:34</b> on the recording. Include only footage of the incident in the report.',
+        qa:[['How do I create a Veo clip?', 'Open the match and move the playhead to the start of the sequence. Select <b>+</b>, then <b>New Clip</b> or <b>Create Clip</b>. Choose a tag, adjust the duration and visibility, then select <b>Save</b>. In <b>Clips</b>, open the clip’s <b>⋮</b> menu and select <b>Download</b>.']],
+        action:['Open Veo',portals.veo]},
+      {id:'evidence',title:'Complete the form and attach the clip',nav:'Form and footage',
+        items:[
+          'Select the club and competition, then the division if shown. Enter the member’s details, match date, match number and kickoff time.',
+          'In <b lang="fr">Version des faits du membre</b>, enter the member’s own account accurately.',
+          'Paste the link to the Veo or other camera recording in <b lang="fr">Hyperlien de la vidéo</b>. Enter the start and end times for each sequence under <b lang="fr">Début - fin de l’événement</b> (up to three sequences).',
+          'Click <b lang="fr">Parcourir les fichiers</b> to attach the MP4 clip. Wait for the upload to finish.'
+        ],
+        tip:'<b>File limit · 10,854 KB (about 10.6 MB) each.</b> For larger clips, use the link and timestamps. Check that the committee has access. If the match is private, share only the clip through a secure link.',
+        action:form},
+      {id:'submit',title:'Sign and submit',nav:'Signature and submission',
+        intro:'Only the club’s general manager, technical director, sporting director or competitions delegate may submit the form.',
+        items:[
+          'Read both declarations and check them if accurate. Enter your name, email and role at the club.',
+          'Sign, click <b lang="fr">Soumettre</b> and keep the submission confirmation.'
+        ],
+        qa:[['What if the club wants to appeal?', 'An appeal concerns the number of additional games. Within 48 hours of the decision being sent, the club official must email the appeal to the appeals committee contact and pay the fee.']]}
+    ]
+  };
+}
+
 function faqGuide(lang) {
   const fr = lang === 'fr';
   const question = (q,a,id,step,label) => [q, a + ' <a href="?guide=' + id + '&amp;lang=' + lang + step + '">' + label + '</a>'];
@@ -214,7 +301,7 @@ function faqGuide(lang) {
     id:'faq', name:fr ? 'Aide aux clubs' : 'Club support', links:['creation','league','roster','lineup','playlab'],
     title:fr ? 'Foire aux questions' : 'Frequently asked questions',
     intro:fr ? 'Sélectionnez une question pour afficher la réponse et le lien vers l’étape correspondante.' : 'Select a question to see the answer and jump to the relevant step.',
-    scope:fr ? 'Inscription, alignements, jour de match et vidéos.' : 'Registration, lineups, match day and video.',
+    scope:fr ? 'Inscription, alignements, jour de match, vidéos et discipline.' : 'Registration, lineups, match day, video and discipline.',
     source:fr ? 'Consultez les ressources de Spordle et le Guide des opérations de la LS PRO 2027 pour en savoir plus. Si votre question concerne le dossier d’un membre, écrivez en privé au responsable de votre club.' : 'For more detail, see the Spordle resources and the LS PRO 2027 Operations Guide. Contact your club administrator privately about individual membership records.',
     steps:fr ? [
       {id:'registration',title:'Inscription dans Spordle ID',nav:'Inscription',qa:[
@@ -240,6 +327,10 @@ function faqGuide(lang) {
         question('Faut-il téléverser la vidéo manuellement ?', 'Le transfert depuis Veo est automatique une fois les bons droits accordés à Sports AI. Vérifiez l’accès pour chaque équipe et complétez la fiche PlayLab.', 'sportsai','#step-1','Configurer Veo'),
         question('Où se trouve la flèche de téléchargement dans PlayLab ?', 'Dans Library → Full Games, ouvrez la vue de l’équipe. La flèche se trouve en haut de la fiche, à droite de la date. Dans la vue de ligue, regardez au bas de la fiche.', 'sportsai','#download','Voir les captures'),
         question('Le match est absent ou la vidéo est incomplète. Qui joindre ?', 'Avisez immédiatement <a href="mailto:info@sportsai.ca">info@sportsai.ca</a>. Indiquez la date, les équipes et le problème. En Ligues 1, 2 et 3, le club receveur doit vérifier la lecture intégrale dans les 48 heures suivant le coup de sifflet final.', 'sportsai','#step-5','Vérifier la lecture')
+      ]},
+      {id:'discipline',title:'Discipline',nav:'Discipline',qa:[
+        question('Qui transmet la version des faits après une expulsion ?', 'Le membre remet son récit à un dirigeant autorisé du club. Le club a <b>24 heures après la fin du match</b> pour soumettre le formulaire, que l’expulsion découle d’un carton rouge direct ou d’un deuxième carton jaune.', 'discipline','#step-1','Préparer la version des faits'),
+        question('Quel extrait vidéo transmettre ?', 'Isolez l’incident et les secondes qui le précèdent et le suivent. Joignez l’extrait et indiquez les temps de début et de fin de la séquence sur la vidéo du match.', 'discipline','#step-2','Préparer la vidéo')
       ]}
     ] : [
       {id:'registration',title:'Spordle ID registration',nav:'Registration',qa:[
@@ -265,6 +356,10 @@ function faqGuide(lang) {
         question('Do we need to upload the video manually?', 'Veo transfers the recording automatically once Sports AI has the correct permissions. Check access for each team and complete the game details in PlayLab.', 'sportsai','#step-1','Set up Veo'),
         question('Where is the PlayLab download arrow?', 'Under Library → Full Games in the team view, look at the top of the game card to the right of the date. In the league view, look at the bottom of the card.', 'sportsai','#download','See screenshots'),
         question('Who can help with a missing or incomplete video?', 'Contact <a href="mailto:info@sportsai.ca">info@sportsai.ca</a> immediately with the game date, teams and issue. In Ligues 1, 2 and 3, the host must check full playback within 48 hours of the final whistle.', 'sportsai','#step-5','Verify playback')
+      ]},
+      {id:'discipline',title:'Discipline',nav:'Discipline',qa:[
+        question('Who submits the statement after a sending-off?', 'The member gives their account to an authorized club official. The club must submit the form <b>within 24 hours after the match ends</b> for a straight red or a sending-off after a second yellow.', 'discipline','#step-1','Prepare the statement'),
+        question('What video should we provide?', 'Clip the incident with a few seconds before and after it. Attach the clip and give the start and end times on the match recording.', 'discipline','#step-2','Prepare the clip')
       ]}
     ]
   };

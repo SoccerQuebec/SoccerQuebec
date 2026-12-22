@@ -415,6 +415,21 @@ dialog.narrow .large-shot svg { min-width:0 }
 .brief .cover svg { flex:none; color:var(--gold) }
 .brief .entry { min-height:91px; font-size:15px; gap:12px; padding:16px 18px }
 .brief .entry > span { width:39px; height:39px; font-size:13px }
+/* The discipline guide follows the three compact cards in both languages. */
+.discipline-card { grid-column:1/-1 }
+.discipline-card .entry div > span { display:block; margin-top:4px; font-weight:400; font-size:13px; color:var(--muted) }
+@media (min-width:721px) {
+  .discipline-card { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .discipline-card .entry + .entry { border-top:0; border-left:1px solid var(--line) }
+}
+@media screen and (min-width:721px) and (max-width:940px) {
+  .discipline-card { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .discipline-card .cover { grid-column:1/-1; min-height:72px }
+}
+@media print {
+  .discipline-card { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .discipline-card .entry div > span { font-size:8pt }
+}
 #guide-picker + .small-title { margin-top:15px }
 .step:has(.question) { padding-bottom:26px }
 .question[open] { border-color:#9badce; background:#f8faff }

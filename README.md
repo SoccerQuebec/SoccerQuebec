@@ -13,6 +13,7 @@ Choose a guide in either language. All LS PRO divisions follow one registration 
 | Spordle Play | [Confirmer un alignement](https://soccerquebec.github.io/SoccerQuebec/?guide=play&lang=fr) | [Confirm a lineup](https://soccerquebec.github.io/SoccerQuebec/?guide=play&lang=en) |
 | LS PRO | [Préparer le jour de match](https://soccerquebec.github.io/SoccerQuebec/?guide=matchday&lang=fr) | [Plan match day](https://soccerquebec.github.io/SoccerQuebec/?guide=matchday&lang=en) |
 | Sports AI | [Gérer les vidéos dans PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=fr) | [Manage videos in PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=en) |
+| Discipline | [Version des faits du membre](https://soccerquebec.github.io/SoccerQuebec/?guide=discipline&lang=fr) | [Member’s statement](https://soccerquebec.github.io/SoccerQuebec/?guide=discipline&lang=en) |
 | FAQ | [Foire aux questions](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr) | [Frequently asked questions](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en) |
 
 ## Nom des équipes / Team names
@@ -34,7 +35,15 @@ Choose a guide in either language. All LS PRO divisions follow one registration 
 - Checkmarks stay in this browser and carry over when you switch languages. Each guide and registration path has its own checklist. Complete your submissions in the linked portal.
 - [Télécharger un match dans PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=fr#download) · [Download a game from PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=en#download)
 
+## Discipline
+
+Le dirigeant autorisé du club transmet la [version des faits du membre](https://form.jotform.com/260494188848271) dans les **24 heures après la fin du match**. Le guide explique [comment joindre la séquence vidéo](https://soccerquebec.github.io/SoccerQuebec/?guide=discipline&lang=fr#step-2) après une expulsion pour un carton rouge direct ou un deuxième carton jaune.
+
+An authorized club official submits the [member’s statement form (French)](https://form.jotform.com/260494188848271) **within 24 hours after the match ends**. The guide shows [how to attach the incident clip](https://soccerquebec.github.io/SoccerQuebec/?guide=discipline&lang=en#step-2) following a straight red or a second yellow.
+
 ## Références / References
+
+- Soccer Québec, *Procédures relatives aux suspensions additionnelles*, avril 2026, art. 5 et 6.1.2. Les renseignements du membre et les vidéos se transmettent uniquement dans le formulaire officiel.
 
 - Soccer Québec, consignes d’inscription 2027. Les deux captures des menus proviennent de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025. Le formulaire illustré utilise AS Laval pour montrer le nom à saisir. Les couleurs sont données à titre d’exemple.
 - Guide des opérations de la LS PRO 2027, sections 1.7, 2, 4.1 et 6.5 et annexe 1.
@@ -46,4 +55,4 @@ Choose a guide in either language. All LS PRO divisions follow one registration 
 
 Keep step IDs in sync across languages in `guide-data.js` and `topics.js`. The screenshot callouts, localized video titles and transcripts are in `media.js`. Each clip uses a text play button with no poster image. Keep private source recordings, roster information, account details, test files and original documents out of this public repository.
 
-Serve the repository root over HTTP and test all ten guide links, both competition paths, language switching, saved progress, video playback and full screen, screenshots, the countdown, FAQ, mobile layout and printing. Legacy links with just `lang` and `competition` open Spordle ID. Update CSS and JavaScript versions in `index.html` when changing those files. Pushes to `main` deploy the site through the GitHub Pages workflow.
+Serve the repository root over HTTP and test all twelve guide links, both competition paths, language switching, saved progress, video playback and full screen, screenshots, the countdown, FAQ, mobile layout and printing. Legacy links with just `lang` and `competition` open Spordle ID. Update CSS and JavaScript versions in `index.html` when changing those files. Pushes to `main` deploy the site through the GitHub Pages workflow.

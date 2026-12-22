@@ -12,11 +12,12 @@
   const guide = video ? sportsGuide(lang)
     : topic === 'play' ? playGuide(lang)
     : topic === 'matchday' ? matchGuide(lang)
+    : topic === 'discipline' ? disciplineGuide(lang)
     : topic === 'faq' ? faqGuide(lang) : spordleGuide(lang, competition);
   const naming = teamNaming[lang];
   const registration = guide.id === 'spordle';
   const faq = guide.id === 'faq';
-  const nextId = {spordle:'play', play:'matchday', matchday:'sportsai', sportsai:'faq', faq:'spordle'}[guide.id];
+  const nextId = {spordle:'play', play:'matchday', matchday:'sportsai', sportsai:'discipline', discipline:'faq', faq:'spordle'}[guide.id];
   const illustration = fr ? 'Démonstration illustrée' : 'Illustrated demonstration';
   const number = n => String(n).padStart(2, '0');
   const $ = selector => document.querySelector(selector);
@@ -218,7 +219,7 @@
         <dl>${naming.fields.map(field => `<div><dt>${field}</dt><dd>${teamNaming.example}</dd></div>`).join('')}</dl>
         <a href="#step-3">${naming.link} ↓</a>
       </section>` : ''}
-      ${guide.deadline ? `<div class="deadline"><strong>${guide.deadline[0]}</strong><div><b>${guide.deadline[1]}</b><p>${guide.deadline[2]}</p><a class="file-jump" href="#download">${ui.shortcut} ↓</a></div></div>` : ''}
+      ${guide.deadline ? `<div class="deadline"><strong>${guide.deadline[0]}</strong><div><b>${guide.deadline[1]}</b><p>${guide.deadline[2]}</p>${guide.extra ? `<a class="file-jump" href="#download">${ui.shortcut} ↓</a>` : ''}</div></div>` : ''}
       ${guide.steps.map(renderStep).join('')}
       ${faq ? '' : `<p class="finish" role="status" hidden>${guide.finish}</p>`}
       ${guide.extra ? `<section class="step optional" id="download" tabindex="-1">
@@ -227,7 +228,7 @@
       <section class="resources"><h2>${ui.help}</h2>
         <div>${guide.links.map(k => link(resources[lang][k])).join('')}</div>
         <p>${guide.source}</p>
-        ${registration ? '' : `<p class="naming-reminder">${naming.reminder} <a href="${guideLink('spordle',lang,competition)}#step-3">${naming.link}</a></p>`}
+        ${registration || guide.id === 'discipline' ? '' : `<p class="naming-reminder">${naming.reminder} <a href="${guideLink('spordle',lang,competition)}#step-3">${naming.link}</a></p>`}
       </section>
       <a class="related" href="${guideLink(nextId, lang)}"><div><small>${ui.related}</small>${guideNames[nextId][lang]}</div>${icon('M4 12h16m-7-7 7 7-7 7', 22)}</a>
     </div>
