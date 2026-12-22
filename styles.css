@@ -487,3 +487,18 @@ dialog.narrow .large-shot svg { min-width:0 }
   .dialog-top p { width:100% }
   .dialog-top #close,.dialog-top #zoom { min-height:35px; padding:4px; font-size:13px }
 }
+
+/* Preserve the inline position while using the native or full-window player. */
+html.watching,html.watching body { overflow:hidden; overscroll-behavior:none }
+.movie.expanded::before { content:""; display:block; aspect-ratio:16/9 }
+.movie.expanded .movie-frame,.movie-frame:fullscreen {
+  position:fixed; inset:0; width:100vw; height:100vh; height:100dvh;
+  z-index:1000; border:0; border-radius:0; aspect-ratio:auto; background:#000;
+}
+.movie.expanded video { background:black; object-fit:contain }
+.exit-player {
+  position:absolute; z-index:2; top:max(10px,env(safe-area-inset-top)); right:max(10px,env(safe-area-inset-right));
+  display:grid; place-items:center; width:42px; height:42px; font:400 29px/1 Arial,sans-serif;
+  color:#fff; background:#101534e0; border-radius:50%; border:1px solid #ffffffb3;
+}
+.exit-player:hover,.exit-player:focus-visible { background:var(--blue); outline-color:var(--gold) }

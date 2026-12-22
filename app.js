@@ -82,6 +82,7 @@
           <strong><small>${demo ? illustration : 'Spordle ID'}</small>${title}</strong>
           <span>${icon('M8 5v14l11-7z',24)} ${ui.play} <small>${time} s</small></span>
         </button>
+        <button class="exit-player" type="button" hidden aria-label="${fr?'Quitter le plein écran':'Exit full screen'}" title="${fr?'Quitter le plein écran':'Exit full screen'}">×</button>
       </div>
       <figcaption><b>${title}${demo ? ` <small>· ${illustration}</small>` : ''}</b>
         <button type="button" class="fullscreen" aria-label="${ui.full} · ${title}">${enlarge} ${ui.full}</button>
@@ -341,7 +342,7 @@
       box.querySelector('.movie-error').hidden = true;
     });
     player.addEventListener('ended', () => {
-      if (document.fullscreenElement || player.webkitDisplayingFullscreen) return;
+      if (box.classList.contains('expanded') || document.fullscreenElement || player.webkitDisplayingFullscreen) return;
       player.controls = false;
       start.hidden = false;
     });
@@ -350,20 +351,66 @@
       play();
       player.focus({preventScroll:true});
     });
+    const frame = player.closest('.movie-frame');
+    const closePlayer = frame.querySelector('.exit-player');
+    let wasNative = false;
+    function collapse() {
+      if (!box.classList.contains('expanded')) return;
+      box.classList.remove('expanded');
+      document.documentElement.classList.remove('watching');
+      closePlayer.hidden = true;
+      frame.removeAttribute('role');
+      frame.removeAttribute('aria-modal');
+      frame.removeAttribute('aria-label');
+      wasNative = false;
+      if (player.ended) {
+        player.controls = false;
+        start.hidden = false;
+      }
+      full.focus({preventScroll:true});
+    }
+    function leave() {
+      if (document.fullscreenElement === frame && document.exitFullscreen) {
+        document.exitFullscreen().catch(collapse);
+      } else if (document.webkitFullscreenElement === frame && document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+      collapse();
+    }
+    function syncFull() {
+      if (document.fullscreenElement === frame || document.webkitFullscreenElement === frame) wasNative = true;
+      else if (wasNative) collapse();
+    }
+    document.addEventListener('fullscreenchange',syncFull);
+    document.addEventListener('webkitfullscreenchange',syncFull);
+    closePlayer.addEventListener('click',leave);
+    frame.addEventListener('keydown',e=>{
+      if (!box.classList.contains('expanded')) return;
+      if (e.key==='Escape') {
+        e.preventDefault();
+        leave();
+      }
+      if (e.key==='Tab' && ((e.target===closePlayer && !e.shiftKey) || (e.target===player && e.shiftKey))) {
+        e.preventDefault();
+        (e.shiftKey ? closePlayer : player).focus({preventScroll:true});
+      }
+    });
     full.addEventListener('click', async () => {
+      // Keep the same playing element and its current time in embedded browsers.
+      box.classList.add('expanded');
+      document.documentElement.classList.add('watching');
+      frame.setAttribute('role','dialog');
+      frame.setAttribute('aria-modal','true');
+      frame.setAttribute('aria-label',player.getAttribute('aria-label'));
+      closePlayer.hidden = false;
       player.controls = true;
       if (player.paused) play();
+      closePlayer.focus({preventScroll:true});
       try {
-        if (player.requestFullscreen) await player.requestFullscreen();
-        else if (player.webkitEnterFullscreen) player.webkitEnterFullscreen();
-        else if (player.webkitRequestFullscreen) player.webkitRequestFullscreen();
-        else report();
+        if (frame.requestFullscreen && document.fullscreenEnabled) await frame.requestFullscreen();
+        else if (frame.webkitRequestFullscreen && document.webkitFullscreenEnabled) await frame.webkitRequestFullscreen();
       } catch {
-        if (player.webkitEnterFullscreen && player.readyState < 1) {
-          player.addEventListener('loadedmetadata', () => {
-            try { player.webkitEnterFullscreen(); } catch { report(); }
-          }, {once:true});
-        } else report();
+        // The full-window layout remains usable if this browser denies native full screen.
       }
     });
   }
