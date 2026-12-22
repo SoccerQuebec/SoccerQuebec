@@ -500,6 +500,11 @@ html.watching,html.watching body { overflow:hidden; overscroll-behavior:none }
   z-index:1000; border:0; border-radius:0; aspect-ratio:auto; background:#000;
 }
 .movie.expanded video { background:black; object-fit:contain }
+/* Keep the close button clear of the title in the top right of every clip.
+   Portrait playback has enough space above the video for the button. */
+@media (orientation:landscape) {
+  .movie.expanded video { padding-inline:max(0px, 58px - 3vw + env(safe-area-inset-right, 0px), env(safe-area-inset-left, 0px)) }
+}
 .exit-player {
   position:absolute; z-index:2; top:max(10px,env(safe-area-inset-top)); right:max(10px,env(safe-area-inset-right));
   display:grid; place-items:center; width:42px; height:42px; font:400 29px/1 Arial,sans-serif;
