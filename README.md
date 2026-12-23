@@ -10,6 +10,7 @@ Choose a guide in either language. All LS PRO divisions follow one registration 
 | --- | --- | --- |
 | Spordle ID · LS PRO | [Inscrire une équipe](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=fr) | [Register a team](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=en) |
 | Spordle ID · Coupe du Québec | [Inscrire une équipe en Coupe](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=fr&competition=cups) | [Register for the Cup](https://soccerquebec.github.io/SoccerQuebec/?guide=spordle&lang=en&competition=cups) |
+| Spordle ID · Cahier d’équipe | [Soumettre une équipe pour approbation](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=fr) | [Submit a team for approval](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=en) |
 | Spordle Play | [Confirmer un alignement](https://soccerquebec.github.io/SoccerQuebec/?guide=play&lang=fr) | [Confirm a lineup](https://soccerquebec.github.io/SoccerQuebec/?guide=play&lang=en) |
 | LS PRO | [Préparer le jour de match](https://soccerquebec.github.io/SoccerQuebec/?guide=matchday&lang=fr) | [Plan match day](https://soccerquebec.github.io/SoccerQuebec/?guide=matchday&lang=en) |
 | Sports AI | [Gérer les vidéos dans PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=fr) | [Manage videos in PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=en) |
@@ -35,6 +36,12 @@ Choose a guide in either language. All LS PRO divisions follow one registration 
 - Checkmarks stay in this browser and carry over when you switch languages. Each guide and registration path has its own checklist. Complete your submissions in the linked portal.
 - [Télécharger un match dans PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=fr#download) · [Download a game from PlayLab](https://soccerquebec.github.io/SoccerQuebec/?guide=sportsai&lang=en#download)
 
+## Approbation du cahier d’équipe / Team roster approval
+
+La demande d’approbation du cahier est distincte de l’inscription à la compétition. Le guide montre comment [vérifier les avertissements](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=fr#step-2), [suivre le statut de l’équipe](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=fr#step-4) et, au besoin, [annuler la demande](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=fr#cancel).
+
+Requesting roster approval is separate from entering a competition. The guide shows how to [review warnings](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=en#step-2), [check the team’s status](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=en#step-4) and, if needed, [withdraw the request](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=en#cancel).
+
 ## Discipline
 
 Le dirigeant autorisé du club transmet la [version des faits du membre](https://form.jotform.com/260494188848271) dans les **24 heures après la fin du match**. Le guide explique [comment joindre la séquence vidéo](https://soccerquebec.github.io/SoccerQuebec/?guide=discipline&lang=fr#step-2) après une expulsion pour un carton rouge direct ou un deuxième carton jaune.
@@ -43,6 +50,7 @@ An authorized club official submits the [member’s statement form (French)](htt
 
 ## Références / References
 
+- Spordle ID, [Demande d’approbation par l’association](https://spordle.atlassian.net/wiki/spaces/SIDFR/pages/4280123393/Demande%2Bd%2Bapprobation%2Bpar%2Bl%2Bassociation) · [Team approval](https://spordle.atlassian.net/wiki/spaces/SIDEN/pages/3583148033/Team%2Bapproval). Les huit captures de Spordle sont en français. Les noms et les numéros d’identification sont masqués.
 - Soccer Québec, *Procédures relatives aux suspensions additionnelles*, avril 2026, art. 5 et 6.1.2. Les renseignements du membre et les vidéos se transmettent uniquement dans le formulaire officiel.
 
 - Soccer Québec, consignes d’inscription 2027. Les deux captures des menus proviennent de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025. Le formulaire illustré utilise AS Laval pour montrer le nom à saisir. Les couleurs sont données à titre d’exemple.
@@ -55,4 +63,4 @@ An authorized club official submits the [member’s statement form (French)](htt
 
 Keep step IDs in sync across languages in `guide-data.js` and `topics.js`. The screenshot callouts, localized video titles and transcripts are in `media.js`. Each clip uses a text play button with no poster image. Keep private source recordings, roster information, account details, test files and original documents out of this public repository.
 
-Serve the repository root over HTTP and test all twelve guide links, both competition paths, language switching, saved progress, video playback and full screen, screenshots, the countdown, FAQ, mobile layout and printing. Legacy links with just `lang` and `competition` open Spordle ID. Update CSS and JavaScript versions in `index.html` when changing those files. Pushes to `main` deploy the site through the GitHub Pages workflow.
+Serve the repository root over HTTP and test all fourteen guide links, both competition paths, language switching, saved progress, video playback and full screen, screenshots, the countdown, FAQ, mobile layout and printing. Check the optional `#cancel` and `#download` links in both languages. Legacy links with just `lang` and `competition` open Spordle ID. Update CSS and JavaScript versions in `index.html` when changing those files. Pushes to `main` deploy the site through the GitHub Pages workflow.

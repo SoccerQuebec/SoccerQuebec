@@ -1,6 +1,7 @@
 // The public guides have stable IDs shared by the two languages.
 const guideNames = {
   spordle: {fr:'Spordle ID', en:'Spordle ID'},
+  approval:{fr:'Approbation d’équipe', en:'Team approval'},
   sportsai:{fr:'Sports AI · PlayLab', en:'Sports AI · PlayLab'},
   play:    {fr:'Spordle Play', en:'Spordle Play'},
   matchday:{fr:'Jour de match', en:'Match day'},
@@ -8,13 +9,144 @@ const guideNames = {
   faq:     {fr:'Foire aux questions', en:'FAQ'}
 };
 Object.assign(resources.fr, {
+  approval: ['Demande d’approbation par l’association', spordleHelp + 'SIDFR/pages/4280123393/Demande%2Bd%2Bapprobation%2Bpar%2Bl%2Bassociation'],
+  notifications: ['Gestion des notifications', spordleHelp + 'SIDFR/pages/2762735821/Gestion%2Bdes%2Bnotifications'],
   lineup: ['Confirmer un alignement', spordleHelp + 'UGFR/pages/5387649040/Confirmer%2Bl%2Balignement%2Bd%2Bune%2Bquipe%2Bpour%2Bun%2Bmatch%2Bdans%2BSpordle%2BPlay'],
   shortcut: ['Accéder au match depuis Spordle Page', spordleHelp + 'UGFR/pages/5387714570/Acc%2Bder%2Bl%2Balignement%2Bd%2Bun%2Bmatch%2Bdepuis%2BSpordle%2BPage']
 });
 Object.assign(resources.en, {
+  approval: ['Team approval', spordleHelp + 'SIDEN/pages/3583148033/Team%2Bapproval'],
+  notifications: ['Manage notifications', spordleHelp + 'SIDEN/pages/2762748315/Notifications%2Bmanagement'],
   lineup: ['Confirm a lineup', spordleHelp + 'UGEN/pages/5400625178/Confirm%2Ba%2Bteam%2Bs%2Blineup%2Bfor%2Ba%2Bgame%2Bin%2BSpordle%2BPlay'],
   shortcut: ['Find a game on Spordle Page', spordleHelp + 'UGEN/pages/5410160730/Access%2Ba%2Bgame%2Blineup%2Bfrom%2BSpordle%2BPage']
 });
+// These are full-size, flattened screenshots from the Spordle procedure.
+// Both languages use the same images and the same progress keys.
+for (const [name, w, h] of [
+  ['actions',239,252], ['submit',541,421], ['validation',539,892],
+  ['cancel-menu',248,292], ['cancel',614,479], ['email',720,497],
+  ['bell',641,358], ['status',1783,791]
+]) {
+  screenshots['approval-' + name] = ['approval/' + name + '.png',w,h,0,0,w,h];
+}
+function approvalGuide(lang) {
+  const fr = lang === 'fr';
+  return {
+    id:'approval', name:'Spordle ID', links:['approval','notifications','roster'],
+    title:fr ? 'Soumettre une équipe pour approbation' : 'Submit a team for approval',
+    intro:fr ? 'Votre association demande à son organisation régionale d’approuver le cahier d’équipe. Cette démarche est distincte de l’inscription à une compétition.' : 'Your association asks its regional organization to approve the team roster. This is separate from registering the team for a competition.',
+    scope:fr ? 'Association · Approbation du cahier d’équipe' : 'Association · Team roster approval',
+    portal:[fr ? 'Ouvrir Spordle ID' : 'Open Spordle ID',portals.spordle],
+    hint:fr ? 'Les captures de Spordle montrent où cliquer. Sélectionnez une image pour l’agrandir.' : 'Select a screenshot to enlarge it. The French labels below match the original Spordle screens.',
+    finish:fr ? 'Vous avez terminé la vérification. Consultez le statut de l’équipe dans Spordle ID pour connaître la décision.' : 'Checklist complete. Check the team’s status in Spordle ID for the decision.',
+    source:fr ? 'Procédure et captures de Spordle ID, « Demande d’approbation par l’association ». Les noms et les numéros d’identification sont masqués.' : 'Adapted from Spordle ID’s instructions for associations requesting team approval. The original French screenshots have names and identification numbers hidden.',
+    steps:fr ? [
+      {id:'submit', nav:'Soumettre l’équipe', title:'Demander l’approbation du cahier d’équipe',
+        intro:'Lorsque votre association a terminé d’ajouter les <a href="?guide=spordle&amp;lang=fr#step-6">joueurs, officiels d’équipe et joueurs affiliés</a>, elle peut soumettre l’équipe à son organisation régionale.',
+        items:[
+          'Dans le profil de l’équipe concernée, cliquez sur <b>Actions</b>. Vous pouvez aussi ouvrir <b>Gestion → Équipes</b>, cliquer sur la ligne de l’équipe au statut <b>Brouillon</b> pour ouvrir le panneau latéral droit, puis cliquer sur <b>Actions</b>.',
+          'Dans les deux cas, sélectionnez <b>Soumettre pour approbation</b>.',
+          'Dans la fenêtre de confirmation, vérifiez l’équipe. Vous pouvez ajouter un <b>Commentaire</b> à l’intention de votre registraire régional. Cliquez sur <b>Soumettre pour l’approbation</b>.'
+        ],
+        photos:[
+          ['approval-actions','Dans Actions, choisissez Soumettre pour approbation.'],
+          ['approval-submit','Le bouton bleu confirme l’envoi de la demande.']
+        ],
+        tip:'Vous pouvez soumettre une équipe avant d’ajouter les joueurs et le personnel de banc. Son statut reviendra toutefois à <b>Brouillon</b> dès que vous ajouterez des membres au cahier d’équipe.'
+      },
+      {id:'check', nav:'Vérifier l’envoi', title:'Vérifier l’envoi et les renseignements manquants',
+        intro:'Si tous les joueurs et officiels d’équipe sont conformes, aucune autre fenêtre ne s’affiche. La demande est envoyée directement à votre organisation régionale.',
+        items:[
+          'Si une fenêtre signale des données incomplètes, cliquez sur la <b>flèche à droite</b> de chaque avertissement. La liste des membres concernés s’affiche et les renseignements manquants sont indiqués en rouge.',
+          'Si votre fédération le permet, vous pouvez cliquer sur <b>Contourner et Soumettre pour l’approbation</b>. L’organisation provinciale ou la branche peut aussi le faire.',
+          'Les joueurs ou entraîneurs dont le profil est incomplet restent <b>En attente de validation</b>. Ils figurent à la dernière page du cahier d’équipe avec le statut <b>Inactif</b>, mais comptent dans le total des joueurs actifs.'
+        ],
+        photos:[['approval-validation','Ouvrez chaque avertissement avec la flèche à droite.']],
+        tip:'<b>Une fois la demande soumise</b>, le statut de l’équipe passe à <b>En attente d’approbation</b> et celui des membres reste <b>En attente</b>. Si vous avez contourné les validations, <b>soumettez à nouveau l’équipe</b> dès que les renseignements manquants sont ajoutés au profil du membre.'
+      },
+      {id:'notifications', nav:'Suivre la demande', title:'Suivre la demande par courriel et dans Spordle ID',
+        items:[
+          'Lorsque votre organisation provinciale ou régionale approuve, refuse ou annule la demande, vous recevez un courriel de changement de statut selon vos paramètres de notification.',
+          'La notification apparaît aussi en haut de Spordle ID. Cliquez sur la <b>cloche</b>, puis sur <b>Changement de statut d’équipe</b> pour accéder à l’équipe concernée.'
+        ],
+        photos:[
+          ['approval-email','Le courriel vous avise du changement de statut.'],
+          ['approval-bell','La cloche donne accès à la notification de l’équipe.']
+        ],
+        action:resources.fr.notifications
+      },
+      {id:'status', nav:'Filtrer les équipes', title:'Afficher le statut de toutes vos équipes',
+        intro:'Dans le menu <b>Équipes</b>, ouvrez le filtre <b>Statut</b>. Sélectionnez <b>En attente d’approbation</b>, <b>Brouillon</b>, <b>Approuvé</b>, <b>Refusé</b> ou <b>Annulé</b>, puis cliquez sur <b>Rechercher</b>.',
+        photos:[['approval-status','Le filtre Statut et les résultats de la recherche.']],
+        tip:'Le <b>X rouge</b> dans la colonne <b>En attente de validation</b> indique que des renseignements manquent pour certains membres de l’équipe. <a href="#step-2">Revoir les avertissements</a>.'
+      }
+    ] : [
+      {id:'submit', nav:'Submit the team', title:'Request roster approval',
+        intro:'Once your association has added the <a href="?guide=spordle&amp;lang=en#step-6">players, team officials and affiliated players</a>, it can submit the team to its regional organization.',
+        items:[
+          'Open the team profile and click <b>Actions</b>. You can also open <b>Manage → Teams</b> (Gestion → Équipes). Click the row for the team in <b>Draft</b> (Brouillon) to open the right-hand panel, then click <b>Actions</b>.',
+          'In either place, choose <b>Submit for approval</b> (Soumettre pour approbation).',
+          'Check the team in the confirmation window. You can add a <b>Comment</b> (Commentaire) for your regional registrar. Click <b>Submit for approval</b> (Soumettre pour l’approbation).'
+        ],
+        photos:[
+          ['approval-actions','Choose Submit for approval from the Actions menu.'],
+          ['approval-submit','The blue button confirms your request.']
+        ],
+        tip:'You can submit a team before adding players and bench staff. The team will return to <b>Draft</b> (Brouillon) as soon as you add members to the roster.'
+      },
+      {id:'check', nav:'Check the submission', title:'Check the submission and any missing information',
+        intro:'If all players and team officials meet the requirements, no further window appears. Your request goes directly to your regional organization.',
+        items:[
+          'If a warning appears, click the <b>arrow on the right</b> of each alert. Spordle lists the members concerned and shows missing information in red.',
+          'If your federation allows it, you can choose <b>Bypass and submit for approval</b> (Contourner et Soumettre pour l’approbation). The provincial organization or branch can also do this.',
+          'Players or coaches with incomplete profiles remain <b>Pending validation</b> (En attente de validation). They appear as <b>Inactive</b> (Inactif) on the last page of the roster but still count toward the active player total.'
+        ],
+        photos:[['approval-validation','Use the arrow on the right to expand each warning.']],
+        tip:'<b>After submission</b>, the team status changes to <b>Pending approval</b> (En attente d’approbation). Members remain <b>Pending</b> (En attente). If you bypassed the checks, <b>resubmit the team for approval</b> once the missing information is added to the member’s profile.'
+      },
+      {id:'notifications', nav:'Track the request', title:'Follow the request by email and in Spordle ID',
+        items:[
+          'When your provincial or regional organization approves, refuses or cancels the request, you receive an email about the change in team status according to your notification settings.',
+          'The notification also appears at the top of Spordle ID. Click the <b>bell</b>, then <b>Team status change</b> (Changement de statut d’équipe) to open the team.'
+        ],
+        photos:[
+          ['approval-email','The email tells you the team’s status has changed.'],
+          ['approval-bell','The bell opens your team notifications.']
+        ],
+        action:resources.en.notifications
+      },
+      {id:'status', nav:'Filter teams', title:'View the status of all your teams',
+        intro:'In <b>Teams</b> (Équipes), open the <b>Status</b> (Statut) filter. Choose <b>Pending approval</b> (En attente d’approbation), <b>Draft</b> (Brouillon), <b>Approved</b> (Approuvé), <b>Refused</b> (Refusé) or <b>Cancelled</b> (Annulé). Click <b>Search</b> (Rechercher).',
+        photos:[['approval-status','The Status filter and the list of matching teams.']],
+        tip:'A <b>red X</b> in the <b>Pending validation</b> (En attente de validation) column means information is missing for some team members. <a href="#step-2">Review the warnings</a>.'
+      }
+    ],
+    extra:fr ? {
+      anchor:'cancel', nav:'Annuler au besoin', label:'Facultatif', title:'Annuler une demande d’approbation',
+      intro:'Pour retirer une demande déjà envoyée à votre organisation régionale ou provinciale, sélectionnez l’équipe au statut <b>En attente d’approbation</b>.',
+      items:[
+        'Dans le profil de l’équipe ou le panneau latéral de la liste des équipes, cliquez sur <b>Actions</b>, puis sur <b>Annuler l’approbation</b>.',
+        'Dans la fenêtre de confirmation, vous pouvez ajouter un commentaire à l’intention de votre registraire régional. Pour confirmer le retrait, cliquez sur <b>Annuler l’approbation</b>.'
+      ],
+      photos:[
+        ['approval-cancel-menu','Dans Actions, choisissez Annuler l’approbation.'],
+        ['approval-cancel','Le bouton foncé Annuler l’approbation confirme le retrait.']
+      ]
+    } : {
+      anchor:'cancel', nav:'Cancel if needed', label:'Optional', title:'Cancel an approval request',
+      intro:'To withdraw a request sent to your regional or provincial organization, select the team with the status <b>Pending approval</b> (En attente d’approbation).',
+      items:[
+        'In the team profile or the side panel of the team list, click <b>Actions</b> and choose <b>Cancel approval</b> (Annuler l’approbation).',
+        'In the confirmation window, you can add a comment for your regional registrar. To withdraw your request, click <b>Cancel approval</b> (Annuler l’approbation).'
+      ],
+      photos:[
+        ['approval-cancel-menu','Choose Cancel approval from the Actions menu.'],
+        ['approval-cancel','The dark Annuler l’approbation button confirms withdrawal.']
+      ]
+    }
+  };
+}
+
 function playGuide(lang) {
   const fr = lang === 'fr';
   const account = 'https://myaccount.spordle.com/';
@@ -310,7 +442,9 @@ function faqGuide(lang) {
         question('Je retrouve mon équipe en 2027. Quelle est la suite ?', 'Ouvrez la fiche avec le numéro bleu. Retirez tout ajout au nom du club dans les deux champs. Vérifiez la catégorie, les couleurs et le statut de la demande pour la compétition visée.', 'spordle','#step-5','Passer à l’inscription'),
         question('Ma Coupe ne figure pas dans le menu. Où chercher ?', 'La Coupe du Québec senior et la Coupe des Maîtres partagent le même guide. Vérifiez que vous avez choisi 2027 dans Spordle ID et que le menu Ligue ou Tournoi correspond à votre invitation. Si la Coupe reste introuvable, confirmez les dates d’inscription avec Soccer Québec.', 'spordle',cups,'Voir l’inscription en Coupe'),
         question('J’ai reçu un accusé de réception. Mon équipe est-elle acceptée ?', 'L’accusé confirme l’envoi. Tant que la demande est en attente, inutile de la renvoyer. Soccer Québec communique sa décision dans les notifications de la fiche.', 'spordle','#step-5','Vérifier l’envoi'),
-        question('Quand utiliser Soumettre pour approbation ?', 'Cette commande envoie le cahier d’équipe lorsque la compétition exige son approbation. Pour inscrire l’équipe à une compétition, utilisez d’abord Participer dans un(e) ligue/tournoi, puis Soumettre.', 'spordle','#step-6','Revoir le cahier'),
+        question('Quand utiliser Soumettre pour approbation ?', 'Cette commande envoie le cahier d’équipe lorsque la compétition exige son approbation. Pour inscrire l’équipe à une compétition, utilisez d’abord Participer dans un(e) ligue/tournoi, puis Soumettre.', 'approval','#step-1','Soumettre le cahier pour approbation'),
+        question('Pourquoi un X rouge apparaît-il à côté de mon équipe ?', 'Des renseignements manquent au profil de certains membres. Si vous avez contourné les validations, soumettez à nouveau l’équipe une fois les profils complétés.', 'approval','#step-2','Vérifier les avertissements'),
+        question('Comment retirer ma demande d’approbation ?', 'Dans le menu Actions de l’équipe, sélectionnez Annuler l’approbation. Confirmez le retrait dans la fenêtre qui s’ouvre.', 'approval','#cancel','Voir les deux boutons'),
         question('Un joueur de notre club peut-il figurer sur deux listes actives ?', 'Non. Une seule équipe du club peut l’inscrire comme joueur actif. Pour une deuxième équipe, vérifiez si le règlement permet de l’ajouter comme joueur affilié.', 'spordle','#step-6','Vérifier les listes')
       ]},
       {id:'play',title:'Cahier d’équipe et alignement',nav:'Alignement',qa:[
@@ -339,7 +473,9 @@ function faqGuide(lang) {
         question('I found our team in the 2027 list. What comes next?', 'Open the record using the blue team number. Remove any extra text from both name fields. Check the category, kit colours and entry status for your competition.', 'spordle','#step-5','Go to competition entry'),
         question('My Cup is missing from the menu. Where should I look?', 'The Coupe du Québec senior and Coupe des Maîtres share one guide. Select 2027 in Spordle ID, then check whether your invitation points to League or Tournament. If the Cup is still missing, confirm the registration dates with Soccer Québec.', 'spordle',cups,'See the Cup instructions'),
         question('I received a confirmation. Has my team been accepted?', 'A receipt means the entry reached Soccer Québec. Leave a pending request in place and check the team notifications for the decision.', 'spordle','#step-5','Check your entry'),
-        question('When do I use Submit for approval?', 'This sends your roster for review when the competition requires it. To enter the competition itself, choose Participate in a league/tournament and then Submit.', 'spordle','#step-6','Review the roster'),
+        question('When do I use Submit for approval?', 'This sends your roster for review when the competition requires it. To enter the competition itself, choose Participate in a league/tournament and then Submit.', 'approval','#step-1','Submit the roster for approval'),
+        question('Why is there a red X next to my team?', 'Some member profiles are missing information. If you bypassed validation, resubmit your team once the profiles are complete.', 'approval','#step-2','Review the warnings'),
+        question('How do I withdraw an approval request?', 'Open the team’s Actions menu and select Cancel approval. Confirm the withdrawal in the window that opens.', 'approval','#cancel','See both buttons'),
         question('Can a player be on two active rosters at our club?', 'No. Only one team at your club may list the player as active. Check the competition rules to see whether a second team may add that player as an affiliate.', 'spordle','#step-6','Check the lists')
       ]},
       {id:'play',title:'Rosters and lineups',nav:'Lineups',qa:[

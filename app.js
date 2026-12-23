@@ -10,6 +10,7 @@
   const competition = ['cups', 'senior', 'masters'].includes(params.get('competition')) ? 'cups' : 'lspro';
   const topic = params.get('guide');
   const guide = video ? sportsGuide(lang)
+    : topic === 'approval' ? approvalGuide(lang)
     : topic === 'play' ? playGuide(lang)
     : topic === 'matchday' ? matchGuide(lang)
     : topic === 'discipline' ? disciplineGuide(lang)
@@ -17,7 +18,9 @@
   const naming = teamNaming[lang];
   const registration = guide.id === 'spordle';
   const faq = guide.id === 'faq';
-  const nextId = {spordle:'play', play:'matchday', matchday:'sportsai', sportsai:'discipline', discipline:'faq', faq:'spordle'}[guide.id];
+  const nextId = {spordle:'approval', approval:'play', play:'matchday', matchday:'sportsai', sportsai:'discipline', discipline:'faq', faq:'spordle'}[guide.id];
+  const extraId = guide.extra?.anchor || 'download';
+  const introHint = guide.hint || (video ? ui.screenHelp : registration ? ui.videoHelp : '');
   const illustration = fr ? 'Démonstration illustrée' : 'Illustrated demonstration';
   const number = n => String(n).padStart(2, '0');
   const $ = selector => document.querySelector(selector);
@@ -154,6 +157,7 @@
       step.qa && step.qa.map(([q,a])=>`<details class="also question"><summary>${q}</summary><p>${a}</p></details>`).join(''),
       step.figure?.[0] === 'names' && figure(step.figure),
       step.fields && fieldTable(step),
+      step.photos && `<div class="screens originals ${step.photos.length === 2 ? 'pair' : ''}">${step.photos.map(figure).join('')}</div>`,
       step.screens && `<div class="screens ${step.screens.length === 2 ? 'pair' : ''}">${step.screens.map(annotated).join('')}</div>`,
       step.paired && `<div class="screens pair">${step.paired.map(annotated).join('')}</div>`,
       jump && `<p class="note"><b>${jump[0]}</b> ${jump[1]} <a href="#step-${jump[3]}">${jump[2]}</a>.</p>`,
@@ -168,13 +172,13 @@
   function renderStep(step, i) {
     return `<section class="step" id="step-${i+1}" aria-labelledby="title-${step.id}" tabindex="-1">
       <div class="step-heading"><span class="number">${number(i + 1)}</span><h2 id="title-${step.id}">${step.title}</h2></div>
-      ${i === 0 && (registration || video) ? `<p class="media-hint">${video ? ui.screenHelp : ui.videoHelp}</p>` : ''}
+      ${i === 0 && introHint ? `<p class="media-hint">${introHint}</p>` : ''}
       ${body(step)}
       ${faq ? '' : `<label class="check"><input type="checkbox" value="${step.id}" aria-label="${ui.complete} · ${step.title}"><span>${ui.complete}</span></label>`}
     </section>`;
   }
   const shortList = guide.steps.map((step, i) => [number(i + 1), step.nav, 'step-' + (i + 1)]);
-  if (guide.extra) shortList.push(['↓', ui.download, 'download']);
+  if (guide.extra) shortList.push(['↓', guide.extra.nav || ui.download, extraId]);
   const languageLink = guideLink(guide.id, fr ? 'en' : 'fr', competition);
   const currentCompetition = registration ? competitions[competition].label[lang] : '';
 
@@ -222,7 +226,7 @@
       ${guide.deadline ? `<div class="deadline"><strong>${guide.deadline[0]}</strong><div><b>${guide.deadline[1]}</b><p>${guide.deadline[2]}</p>${guide.extra ? `<a class="file-jump" href="#download">${ui.shortcut} ↓</a>` : ''}</div></div>` : ''}
       ${guide.steps.map(renderStep).join('')}
       ${faq ? '' : `<p class="finish" role="status" hidden>${guide.finish}</p>`}
-      ${guide.extra ? `<section class="step optional" id="download" tabindex="-1">
+      ${guide.extra ? `<section class="step optional" id="${extraId}" tabindex="-1">
         <p class="kicker">${guide.extra.label}</p><h2>${guide.extra.title}</h2>${body(guide.extra)}
       </section>` : ''}
       <section class="resources"><h2>${ui.help}</h2>
@@ -436,6 +440,8 @@
       const zoomed = shot.querySelector('svg').cloneNode(true);
       $('.large-shot').replaceChildren(zoomed);
       dialog.classList.toggle('narrow', zoomed.viewBox.baseVal.width < 560);
+      dialog.classList.toggle('original', !!shot.closest('.originals'));
+      dialog.classList.toggle('portrait', shot.classList.contains('approval-validation'));
       dialog.classList.remove('magnified');
       $('#zoom').setAttribute('aria-pressed','false');
       $('#zoom').textContent = 'Zoom +';
@@ -453,6 +459,9 @@
       const target = highlight.getBoundingClientRect();
       const view = large.getBoundingClientRect();
       large.scrollBy(target.left + target.width/2 - view.left - view.width/2, target.top + target.height/2 - view.top - view.height/2);
+    } else if (magnified && dialog.classList.contains('portrait')) {
+      // The first warning starts below the comment box in the tall Spordle capture.
+      large.scrollTo((large.scrollWidth - large.clientWidth) / 2, large.scrollHeight * .34);
     } else large.scrollTo(0,0);
   });
   $('#close').addEventListener('click', () => dialog.close());

@@ -415,20 +415,23 @@ dialog.narrow .large-shot svg { min-width:0 }
 .brief .cover svg { flex:none; color:var(--gold) }
 .brief .entry { min-height:91px; font-size:15px; gap:12px; padding:16px 18px }
 .brief .entry > span { width:39px; height:39px; font-size:13px }
-/* The discipline guide follows the three compact cards in both languages. */
-.discipline-card { grid-column:1/-1 }
+/* The wide guides frame the three compact cards. */
+.wide-card { grid-column:1/-1 }
+.approval-card .cover h2 > span { display:block; font-size:19px }
+.approval-card .cover h2 span[lang] { display:inline; font-size:inherit }
 .discipline-card .entry div > span { display:block; margin-top:4px; font-weight:400; font-size:13px; color:var(--muted) }
 @media (min-width:721px) {
-  .discipline-card { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
-  .discipline-card .entry + .entry { border-top:0; border-left:1px solid var(--line) }
+  .wide-card { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .wide-card .entry + .entry { border-top:0; border-left:1px solid var(--line) }
 }
 @media screen and (min-width:721px) and (max-width:940px) {
-  .discipline-card { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .discipline-card .cover { grid-column:1/-1; min-height:72px }
+  .wide-card { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .wide-card .cover { grid-column:1/-1; min-height:72px }
 }
 @media print {
-  .discipline-card { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .wide-card { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
   .discipline-card .entry div > span { font-size:8pt }
+  .approval-card .cover h2 > span { font-size:11pt }
 }
 #guide-picker + .small-title { margin-top:15px }
 .step:has(.question) { padding-bottom:26px }
@@ -548,6 +551,37 @@ html.watching,html.watching body { overflow:hidden; overscroll-behavior:none }
   .name-rule dl div { padding:8px 10px }
   .name-rule dt { font-size:12px }
   .name-rule dd { font-size:16px }
+}
+
+/* Keep Spordle's menu and confirmation screens at their original proportions. */
+.originals figcaption { color:var(--ink); margin-top:8px; font-size:13px; line-height:1.5 }
+.originals .preview { background:white }
+.originals .preview > svg { margin:auto }
+@media screen {
+  .originals.pair:has(.approval-actions,.approval-cancel-menu) { grid-template-columns:minmax(0,2fr) minmax(0,3fr) }
+  .originals.pair .preview { height:clamp(234px,23vw,310px) }
+  .originals .approval-validation { max-width:415px; width:100%; justify-self:center }
+  .originals .approval-validation figcaption { align-items:flex-start; flex-direction:column; gap:0 }
+  dialog.original #zoom { display:inline-flex }
+  dialog.original .large-shot { max-height:72dvh; overflow:auto; padding:10px }
+  dialog.original .large-shot svg { max-height:calc(72dvh - 20px) }
+  dialog.original.magnified .large-shot svg { width:200%; max-height:none }
+  dialog.original.portrait.magnified .large-shot svg { width:min(200%,810px) }
+}
+@media screen and (max-width:655px), screen and (min-width:861px) and (max-width:1040px) {
+  .originals.pair:has(.approval-actions,.approval-cancel-menu) { grid-template-columns:minmax(0,1fr) }
+  .originals.pair .preview,.originals.pair .preview > svg { height:auto; max-height:390px }
+  .originals .approval-actions .preview > svg,.originals .approval-cancel-menu .preview > svg { max-height:270px }
+}
+@media print {
+  .step .originals .shot .preview,.step .originals .shot .preview > svg { height:166px; max-height:166px }
+  .originals figcaption { font-size:8pt; line-height:1.4 }
+  .step .originals .approval-validation .preview,.step .originals .approval-validation .preview > svg { height:320px; max-height:none }
+  .step .originals .approval-status .preview,.step .originals .approval-status .preview > svg { height:230px; max-height:none }
+  .step:has(.approval-validation) { display:grid; grid-template-columns:1fr 204px; gap:4px 16px; align-items:start }
+  .step:has(.approval-validation) .step-heading,.step:has(.approval-validation) .note { grid-column:1/-1 }
+  .step:has(.approval-validation) .originals { grid-column:2; grid-row:2/4; margin:0 }
+  .step:has(.approval-validation) ol { margin-top:0 }
 }
 @media print {
   .name-rule { padding:6px 10px; border:1pt solid var(--silver) }

@@ -198,7 +198,7 @@ function spordleGuide(lang, key) {
           'Chaque joueur peut figurer sur une seule liste active au sein du club. Pour l’ajouter à une deuxième équipe, utilisez <b>Liste de joueurs affiliés</b> si le règlement de la compétition le permet.',
           'Sous <b>Personnel de l’équipe</b>, ouvrez <b>+ Ajouter du personnel</b>. Recherchez le membre, cochez son nom et sélectionnez <b>Suivant</b>. Choisissez son rôle, par exemple adjoint, gérant ou physio, puis <b>Ajouter</b>. Une équipe peut compter au plus un entraîneur-chef.',
           'Pour ajuster les positions ou les numéros de chandail à domicile et à l’étranger, ouvrez <b>Actions → Modifier le cahier d’équipe</b>. Validez les changements avec <b>Enregistrer</b> au bas de la page.',
-          'Passez en revue les joueurs et le personnel. Corrigez les problèmes signalés. Si la compétition exige une approbation du cahier, utilisez maintenant <b>Actions → Soumettre pour approbation</b>.'
+          'Passez en revue les joueurs et le personnel. Corrigez les problèmes signalés. Si la compétition exige une approbation du cahier, utilisez <b>Actions → Soumettre pour approbation</b>. <a href="?guide=approval&amp;lang=fr">Voir la demande d’approbation et le suivi en images</a>.'
         ]
       }
     ] : [
@@ -250,7 +250,7 @@ function spordleGuide(lang, key) {
           'A player can be active on only one roster at your club. If the player already has an active spot, check the competition’s rules before using the <b>Affiliated player list</b> (Liste de joueurs affiliés) for a second team.',
           'Under <b>Team staff</b> (Personnel de l’équipe), choose <b>+ Add staff</b> (Ajouter du personnel). Find and select the member, then choose <b>Next</b>. Assign their role, such as assistant coach, manager or physio, and select <b>Add</b>. Each team may have at most one head coach.',
           'To adjust positions or home and away jersey numbers, open <b>Actions → Edit roster</b> (Modifier le cahier d’équipe). Choose <b>Save</b> (Enregistrer) at the bottom of the page.',
-          'Review both lists and resolve any alerts. If your competition requires roster approval, use <b>Actions → Submit for approval</b> (Soumettre pour approbation) once the roster is ready.'
+          'Review both lists and resolve any alerts. If your competition requires roster approval, use <b>Actions → Submit for approval</b> (Soumettre pour approbation) once the roster is ready. <a href="?guide=approval&amp;lang=en">See how to submit and track the request with screenshots</a>.'
         ]
       }
     ]
