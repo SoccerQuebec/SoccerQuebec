@@ -55,7 +55,8 @@ An authorized club official submits the [member’s statement form (French)](htt
 
 - Soccer Québec, consignes d’inscription 2027. Les deux captures des menus proviennent de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025. Le formulaire illustré utilise AS Laval pour montrer le nom à saisir. Les couleurs sont données à titre d’exemple.
 - Guide des opérations de la LS PRO 2027, sections 1.7, 2, 4.1 et 6.5 et annexe 1.
-- Les pages renvoient aux ressources de Spordle, de Sports AI et de Veo. Les démonstrations du cahier d’équipe et de l’alignement utilisent des illustrations sans dossiers de membres.
+- Les vidéos de l’étape 6 montrent les écrans de Spordle ID, avec des extraits du [guide des joueurs et du personnel](https://spordle.atlassian.net/wiki/spaces/SIDFR/pages/2762741386/Enregistrement%2Bdes%2Bmembres%2Bet%2Bdu%2Bpersonnel), de la [formation de Spordle Académie](https://www.youtube.com/watch?v=8pG045mwwJY) et de la procédure d’approbation. Les renseignements personnels sont masqués.
+- Step 6 uses Spordle ID screens with personal details hidden. See Spordle’s [player and staff instructions](https://spordle.atlassian.net/wiki/spaces/SIDEN/pages/2762753553/Rostering%2BTeams%2Bplayers%2Band%2Bstaff). The separate Spordle Play lineup video remains an illustrated example.
 - Logos des plateformes / Platform logos · [Spordle ID](https://id.soccer.spordle.com/) · [Sports AI](https://www.sportsai.ca/)
 - Les polices Poppins et Saira Condensed sont fournies avec leurs licences SIL Open Font License dans `assets/fonts/`.
 

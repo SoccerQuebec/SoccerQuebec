@@ -78,7 +78,8 @@
   }
   function movie(id) {
     const {time:{[lang]:time},demo,[lang]:[title,...cues]} = walkthroughs[id];
-    const version = ['details', 'review', 'cups'].includes(id) ? '?v=2027.9' : '';
+    const version = ['players', 'staff', 'roster'].includes(id) ? '?v=2027.14'
+      : ['details', 'review', 'cups'].includes(id) ? '?v=2027.9' : '';
     const src = 'assets/walkthroughs/' + id + '-' + lang + '.mp4' + version;
     return `<figure class="movie" id="video-${id}">
       <div class="movie-frame demo">

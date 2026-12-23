@@ -14,6 +14,7 @@ const resources = {
     league: ['Inscrire une équipe en ligue', spordleHelp + 'SIDFR/pages/3580985345/Organisations%2B-%2BInscrire%2Bune%2Bquipe%2Ben%2Bligue'],
     tournament: ['Inscrire une équipe à un tournoi', spordleHelp + 'SIDFR/pages/2876934453/Organisations%2B-%2BInscrire%2Bune%2Bquipe'],
     roster: ['Consulter le cahier d’équipe', spordleHelp + 'SIDFR/pages/2762741226/Profil%2Bde%2Bl%2Bquipe'],
+    members: ['Ajouter les joueurs et le personnel', spordleHelp + 'SIDFR/pages/2762741386/Enregistrement%2Bdes%2Bmembres%2Bet%2Bdu%2Bpersonnel'],
     invite: ['Gérer les membres dans Veo', veoHelp + 'fr/articles/4464816878481'],
     file: ['Télécharger un match depuis Veo', veoHelp + 'fr/articles/4451733961361-Comment-t%C3%A9l%C3%A9charger-vos-matchs-Veo'],
     playlab: ['Découvrir PlayLab', 'https://www.sportsai.ca/fr/playlab']
@@ -126,7 +127,7 @@ function spordleGuide(lang, key) {
   const requestClip = cups ? 'cups' : 'league';
   const club = teamNaming.example;
   const naming = teamNaming[lang];
-  const links = ['creation', 'league', ...(cups ? ['tournament'] : []), 'roster'];
+  const links = ['creation', 'league', ...(cups ? ['tournament'] : []), 'roster', ...(fr ? ['members'] : [])];
   const fields = fr ? [
     ['Nom d’équipe (nom long)', club, 'Utilisez le nom du club tel quel. Si Spordle suggère un nom plus long, gardez seulement le nom du club.'],
     ['Nom court', club, 'Recopiez exactement le même nom, sans ajout ni abréviation supplémentaire.'],
@@ -148,7 +149,7 @@ function spordleGuide(lang, key) {
     intro: c.intro[lang],
     portal: [fr ? 'Ouvrir Spordle ID' : 'Open Spordle ID', portals.spordle],
     finish: fr ? 'Vous avez terminé la liste de vérification. Pour suivre votre inscription, consultez les notifications de Soccer Québec dans la fiche de votre équipe.' : 'Checklist complete. Check your team’s notifications in Spordle ID for Soccer Québec’s decision on your entry.',
-    source: fr ? 'Les vidéos de Spordle ID utilisent AS Laval comme exemple. Les deux captures de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025 servent à repérer les menus. Des illustrations expliquent comment remplir le cahier d’équipe. Les menus accessibles dépendent de vos droits au club.' : 'The videos use AS Laval as a naming example. Two French screenshots from Annex 2 of the 2025 LDP and PLSJQ requirements show the menus. Roster examples are illustrated. Your club permissions determine which menus you can see.',
+    source: fr ? 'AS Laval sert d’exemple pour les deux champs de nom. Deux captures de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025 montrent les menus. Les vidéos du cahier d’équipe combinent des captures de Spordle ID et des extraits de la documentation et de la formation de Spordle. Les renseignements personnels sont masqués. Les menus varient selon vos droits au club.' : 'AS Laval is the example for both name fields. Two screenshots from Annex 2 of the 2025 LDP and PLSJQ requirements show the menus. The roster videos use Spordle ID screens and excerpts from Spordle’s help and training materials. Personal details are hidden. Available menus depend on your club permissions.',
     steps: fr ? [
       { id: 'teams', movies: ['teams'], title: 'Votre équipe a-t-elle déjà une fiche pour 2027 ?', nav: 'Vérifier la saison',
         items: [
@@ -194,11 +195,11 @@ function spordleGuide(lang, key) {
       { id: 'roster', movies: ['players', 'staff', 'roster'], title: 'Qui figurera au cahier d’équipe ?', nav: 'Joueurs et personnel',
         intro: 'Ouvrez <b>Cahier d’équipe</b> dans la fiche de 2027. Avant chaque ajout, vérifiez l’identité du membre pour éviter de sélectionner un homonyme.',
         items: [
-          'Sous <b>Liste de joueurs actifs</b>, utilisez <b>+ Ajouter Joueur</b>. Entrez le prénom et le nom, puis lancez <b>Rechercher</b>. Cochez la bonne personne et choisissez <b>Suivant</b>. Précisez sa position et terminez avec <b>Ajouter</b>.',
+          'Sous <b>Liste de joueurs actifs</b>, cliquez sur <b>+ Ajouter Joueur</b>. Dans <b>Rechercher par nom</b>, entrez le prénom et le nom, puis cliquez sur <b>Rechercher</b>. Cochez la case à gauche de la bonne personne. Vérifiez le nombre de membres sélectionnés et cliquez sur <b>Suivant</b>. Vérifiez la position <b>Joueur</b> et cliquez sur <b>Ajouter</b>. Quand Spordle confirme l’ajout, cliquez sur <b>J’ai compris!</b>',
           'Chaque joueur peut figurer sur une seule liste active au sein du club. Pour l’ajouter à une deuxième équipe, utilisez <b>Liste de joueurs affiliés</b> si le règlement de la compétition le permet.',
           'Sous <b>Personnel de l’équipe</b>, ouvrez <b>+ Ajouter du personnel</b>. Recherchez le membre, cochez son nom et sélectionnez <b>Suivant</b>. Choisissez son rôle, par exemple adjoint, gérant ou physio, puis <b>Ajouter</b>. Une équipe peut compter au plus un entraîneur-chef.',
-          'Pour ajuster les positions ou les numéros de chandail à domicile et à l’étranger, ouvrez <b>Actions → Modifier le cahier d’équipe</b>. Validez les changements avec <b>Enregistrer</b> au bas de la page.',
-          'Passez en revue les joueurs et le personnel. Corrigez les problèmes signalés. Si la compétition exige une approbation du cahier, utilisez <b>Actions → Soumettre pour approbation</b>. <a href="?guide=approval&amp;lang=fr">Voir la demande d’approbation et le suivi en images</a>.'
+          'Ouvrez <b>Actions → Modifier le cahier d’équipe</b>. Dans la liste des joueurs actifs, vérifiez la <b>Position</b> et les numéros de chandail <b># Domicile</b> et <b># Visiteur</b>. Cliquez sur <b>Enregistrer</b> au bas de la page.',
+          'Dans <b>Cahier d’équipe</b>, revérifiez les joueurs et le personnel. Si la compétition exige une approbation, ouvrez <b>Actions → Soumettre pour approbation</b>. Vérifiez l’équipe, puis cliquez sur <b>Soumettre pour l’approbation</b>. Si une alerte apparaît, cliquez sur la flèche à droite pour voir les renseignements à corriger. <a href="?guide=approval&amp;lang=fr">Voir la demande d’approbation et le suivi en images</a>.'
         ]
       }
     ] : [
@@ -246,11 +247,11 @@ function spordleGuide(lang, key) {
       { id: 'roster', movies: ['players', 'staff', 'roster'], title: 'Who goes on the roster?', nav: 'Players and staff',
         intro: 'Open <b>Roster</b> (Cahier d’équipe) on the 2027 team record. Check each person’s identity before adding them, especially when two members share a name.',
         items: [
-          'Under <b>Active player list</b> (Liste de joueurs actifs), choose <b>+ Add player</b> (Ajouter Joueur). Enter the first and last names and select <b>Search</b> (Rechercher). Select the correct name, choose <b>Next</b> (Suivant), set the position and select <b>Add</b> (Ajouter).',
+          'Under <b>Active players</b> (Liste de joueurs actifs), choose <b>+ Add player</b> (Ajouter Joueur). In <b>Search by name</b> (Rechercher par nom), enter the player’s first and last names and click <b>Search</b> (Rechercher). Tick the box to the left of the correct name. Check the number of selected members and choose <b>Next</b> (Suivant). Check that the position is <b>Player</b> (Joueur) and click <b>Add</b> (Ajouter). When Spordle confirms the addition, click <b>J’ai compris!</b> (Got it).',
           'A player can be active on only one roster at your club. If the player already has an active spot, check the competition’s rules before using the <b>Affiliated player list</b> (Liste de joueurs affiliés) for a second team.',
           'Under <b>Team staff</b> (Personnel de l’équipe), choose <b>+ Add staff</b> (Ajouter du personnel). Find and select the member, then choose <b>Next</b>. Assign their role, such as assistant coach, manager or physio, and select <b>Add</b>. Each team may have at most one head coach.',
-          'To adjust positions or home and away jersey numbers, open <b>Actions → Edit roster</b> (Modifier le cahier d’équipe). Choose <b>Save</b> (Enregistrer) at the bottom of the page.',
-          'Review both lists and resolve any alerts. If your competition requires roster approval, use <b>Actions → Submit for approval</b> (Soumettre pour approbation) once the roster is ready. <a href="?guide=approval&amp;lang=en">See how to submit and track the request with screenshots</a>.'
+          'Open <b>Actions → Edit roster</b> (Modifier le cahier d’équipe). In the active player list, check each player’s <b>Position</b> and jersey numbers for home games (<b># Domicile</b>) and away games (<b># Visiteur</b>). Click <b>Save</b> (Enregistrer) at the bottom of the page.',
+          'Return to <b>Roster</b> (Cahier d’équipe) and review both lists. If your competition requires roster approval, choose <b>Actions → Submit for approval</b> (Soumettre pour approbation). Check the team and confirm with <b>Soumettre pour l’approbation</b>. If a warning appears, click the arrow on the right to see what needs correcting. <a href="?guide=approval&amp;lang=en">See how to submit and track the request with screenshots</a>.'
         ]
       }
     ]

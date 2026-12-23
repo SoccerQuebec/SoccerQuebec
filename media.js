@@ -252,75 +252,117 @@ const walkthroughs = {
   },
   "players": {
     "time": {
-      "fr": 20,
-      "en": 19
+      "fr": 37,
+      "en": 37
     },
-    "demo": true,
+    "demo": false,
     "fr": [
       "Ajouter un joueur",
-      "Ouvrez le cahier de votre équipe.",
-      "Dépliez la liste des joueurs actifs.",
-      "Cliquez sur Ajouter Joueur.",
-      "Saisissez le prénom et le nom, puis lancez la recherche.",
-      "Vérifiez l’identité, cochez le membre et cliquez sur Suivant.",
-      "Choisissez la position, puis cliquez sur Ajouter."
+      "Dans la fiche de l’équipe, ouvrez Cahier d’équipe.",
+      "Dépliez la section Liste de joueurs actifs.",
+      "Cliquez sur + Ajouter Joueur.",
+      "Dans Rechercher par nom, repérez le champ Prénom.",
+      "Entrez le prénom et le nom du joueur.",
+      "Cliquez sur Rechercher.",
+      "Vérifiez l’identité du membre. Cochez la case à gauche.",
+      "Vérifiez le nombre de membres sélectionnés.",
+      "Au bas de la fenêtre, cliquez sur Suivant.",
+      "Pour chaque membre, vérifiez la position Joueur.",
+      "Cliquez sur Ajouter.",
+      "Une fois l’ajout confirmé, cliquez sur J’ai compris!"
     ],
     "en": [
       "Add a player",
-      "Open your team’s roster.",
-      "Expand the active player list.",
-      "Click Add player.",
-      "Enter the first and last name, then run the search.",
-      "Check the identity, select the member and click Next.",
-      "Choose the position and click Add."
+      "In the team profile, open Cahier d’équipe (Roster).",
+      "Expand Liste de joueurs actifs (Active players).",
+      "Click + Ajouter Joueur (Add player).",
+      "In Rechercher par nom (Search by name), find Prénom.",
+      "Enter the player’s first and last names.",
+      "Click Rechercher (Search).",
+      "Check the member’s identity. Tick the box on the left.",
+      "Check the number of selected members.",
+      "Click Suivant (Next) at the bottom of the window.",
+      "Check that each player’s position is Joueur (Player).",
+      "Click Ajouter (Add).",
+      "When Spordle confirms the addition, click J’ai compris! (Got it)."
     ]
   },
   "staff": {
     "time": {
-      "fr": 19,
-      "en": 19
+      "fr": 40,
+      "en": 40
     },
-    "demo": true,
+    "demo": false,
     "fr": [
       "Ajouter du personnel",
-      "Ouvrez le cahier de votre équipe.",
-      "Dépliez la section du personnel.",
-      "Cliquez sur Ajouter du personnel.",
-      "Saisissez le prénom et le nom, puis lancez la recherche.",
-      "Vérifiez l’identité, cochez le membre et cliquez sur Suivant.",
-      "Choisissez le rôle, puis cliquez sur Ajouter."
+      "Dans la fiche de l’équipe, ouvrez Cahier d’équipe.",
+      "Dépliez la section Personnel de l’équipe.",
+      "Cliquez sur + Ajouter du personnel.",
+      "Dans Rechercher par nom, repérez le champ Prénom.",
+      "Entrez le prénom et le nom de la personne.",
+      "Cliquez sur Rechercher.",
+      "Vérifiez l’identité du membre. Cochez la case à gauche.",
+      "Vérifiez le nombre de membres sélectionnés.",
+      "Au bas de la fenêtre, cliquez sur Suivant.",
+      "Ouvrez le menu de la position.",
+      "Choisissez le rôle du membre, ici Entraîneur Adjoint.",
+      "Vérifiez le rôle de chaque personne.",
+      "Cliquez sur Ajouter pour inscrire le personnel."
     ],
     "en": [
       "Add team staff",
-      "Open your team’s roster.",
-      "Expand the team staff section.",
-      "Click Add staff.",
-      "Enter the first and last name, then run the search.",
-      "Check the identity, select the member and click Next.",
-      "Choose the role, then click Add."
+      "In the team profile, open Cahier d’équipe (Roster).",
+      "Expand Personnel de l’équipe (Team staff).",
+      "Click + Ajouter du personnel (Add staff).",
+      "In Rechercher par nom (Search by name), find Prénom.",
+      "Enter the staff member’s first and last names.",
+      "Click Rechercher (Search).",
+      "Check the member’s identity. Tick the box on the left.",
+      "Check the number of selected members.",
+      "Click Suivant (Next) at the bottom of the window.",
+      "Open the position menu.",
+      "Choose a role, here Entraîneur Adjoint (Assistant coach).",
+      "Check each person’s role.",
+      "Click Ajouter (Add) to add the staff to the roster."
     ]
   },
   "roster": {
     "time": {
-      "fr": 17,
-      "en": 16
+      "fr": 42,
+      "en": 42
     },
-    "demo": true,
+    "demo": false,
     "fr": [
       "Vérifier le cahier",
-      "Après les ajouts, ouvrez Actions dans la fiche.",
-      "Pour changer les numéros, ouvrez le cahier en mode édition.",
-      "Vérifiez les positions et les deux numéros de chandail.",
-      "En bas de la page, enregistrez vos changements.",
-      "Si la compétition l’exige, soumettez le cahier complet."
+      "Dans la fiche de l’équipe, ouvrez Actions.",
+      "Cliquez sur Modifier le cahier d’équipe.",
+      "Repérez la Liste de joueurs actifs dans cet onglet.",
+      "Vérifiez la position de chaque joueur.",
+      "Dans # Domicile, inscrivez le numéro de chandail.",
+      "Dans # Visiteur, inscrivez le numéro du chandail de visite.",
+      "Au bas de la page, cliquez sur Enregistrer.",
+      "Dans Cahier d’équipe, revérifiez les deux listes.",
+      "Si le cahier doit être approuvé, rouvrez Actions.",
+      "Choisissez Soumettre pour approbation.",
+      "Vérifiez l’équipe avant d’envoyer la demande.",
+      "Confirmez avec Soumettre pour l’approbation.",
+      "Si une alerte s’affiche, ouvrez-la avec la flèche."
     ],
     "en": [
       "Review the roster",
-      "Open Actions in the team profile after adding members.",
-      "To change jersey numbers, choose Edit roster.",
-      "Check positions and both jersey numbers.",
-      "Save your changes at the bottom of the page.",
-      "If required, submit the completed roster for approval."
+      "In the team profile, open Actions.",
+      "Select Modifier le cahier d’équipe (Edit roster).",
+      "Find Liste de joueurs actifs (Active players) in this tab.",
+      "Check each player’s position.",
+      "Under # Domicile, enter the home jersey number.",
+      "Under # Visiteur, enter the away jersey number.",
+      "Click Enregistrer (Save) at the bottom of the page.",
+      "Return to Cahier d’équipe and review both lists.",
+      "If roster approval is required, reopen Actions.",
+      "Select Soumettre pour approbation (Submit for approval).",
+      "Check the team before sending the request.",
+      "Confirm with Soumettre pour l’approbation.",
+      "If a warning appears, click its arrow to see the details."
     ]
   },
   "lineup": {
