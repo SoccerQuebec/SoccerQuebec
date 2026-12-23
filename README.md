@@ -42,6 +42,19 @@ La demande d’approbation du cahier est distincte de l’inscription à la comp
 
 Requesting roster approval is separate from entering a competition. The guide shows how to [review warnings](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=en#step-2), [check the team’s status](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=en#step-4) and, if needed, [withdraw the request](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=en#cancel).
 
+## Dépannage Spordle / Spordle troubleshooting
+
+Dans la [FAQ](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr), recherchez un mot ou ouvrez directement une réponse. Le bouton **Copier le lien** permet de partager cette réponse. La recherche reste sur votre appareil. Gardez les renseignements personnels dans Spordle.
+
+Use the [FAQ](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en) to find a topic, then use **Copy link** to share the answer. Search stays on your device. Keep personal information in Spordle.
+
+| Français | English |
+| --- | --- |
+| [Membre introuvable dans ID](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr#issue-member) | [Missing member in ID](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en#issue-member) |
+| [Cahier revenu à Brouillon](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr#issue-draft) | [Roster back in Draft](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en#issue-draft) |
+| [Accès à Spordle Play](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr#issue-play-access) | [Spordle Play access](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en#issue-play-access) |
+| [Bouton Signer grisé](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr#issue-sign) | [Sign button disabled](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en#issue-sign) |
+
 ## Discipline
 
 Le dirigeant autorisé du club transmet la [version des faits du membre](https://form.jotform.com/260494188848271) dans les **24 heures après la fin du match**. Le guide explique [comment joindre la séquence vidéo](https://soccerquebec.github.io/SoccerQuebec/?guide=discipline&lang=fr#step-2) après une expulsion pour un carton rouge direct ou un deuxième carton jaune.
@@ -62,6 +75,6 @@ An authorized club official submits the [member’s statement form (French)](htt
 
 ## Maintenance
 
-Keep step IDs in sync across languages in `guide-data.js` and `topics.js`. The screenshot callouts, localized video titles and transcripts are in `media.js`. Each clip uses a text play button with no poster image. Keep private source recordings, roster information, account details, test files and original documents out of this public repository.
+Keep question keys and step IDs in sync across languages in `guide-data.js` and `topics.js`. The screenshot callouts, localized video titles and transcripts are in `media.js`. Each clip uses a text play button with no poster image. Keep private source recordings, roster information, account details, test files and original documents out of this public repository.
 
 Serve the repository root over HTTP and test all fourteen guide links, both competition paths, language switching, saved progress, video playback and full screen, screenshots, the countdown, FAQ, mobile layout and printing. Check the optional `#cancel` and `#download` links in both languages. Legacy links with just `lang` and `competition` open Spordle ID. Update CSS and JavaScript versions in `index.html` when changing those files. Pushes to `main` deploy the site through the GitHub Pages workflow.

@@ -14,7 +14,7 @@
     : topic === 'play' ? playGuide(lang)
     : topic === 'matchday' ? matchGuide(lang)
     : topic === 'discipline' ? disciplineGuide(lang)
-    : topic === 'faq' ? faqGuide(lang) : spordleGuide(lang, competition);
+    : topic === 'faq' ? faqGuide(lang,competition) : spordleGuide(lang, competition);
   const naming = teamNaming[lang];
   const registration = guide.id === 'spordle';
   const faq = guide.id === 'faq';
@@ -34,7 +34,7 @@
   // No URL values or storage content are interpolated into HTML. Editorial markup lives in guide-data.js.
   function guideLink(id, language, key) {
     const dest = new URLSearchParams({guide: id, lang: language});
-    if (id === 'spordle' && key) dest.set('competition', key);
+    if ((id === 'spordle' && key) || (id === 'faq' && key === 'cups')) dest.set('competition', key);
     return '?' + dest.toString();
   }
   function link([label, href], classes = '') {
@@ -148,6 +148,46 @@
       return `<tr><th scope="row">${local}${prev ? '<small>'+prev+'</small>' : ''}<small>${offset}</small></th><td>${fr?f:e}</td></tr>`;
     }).join('');
   }
+  const helpTitle = fr ? 'Dépannage Spordle' : 'Spordle troubleshooting';
+  const helpLabel = key => helpLabels[key][fr ? 0 : 1];
+  function helpLinks(keys, path = '') {
+    return keys.map(key => `<a href="${path}#issue-${key}">${helpLabel(key)}</a>`).join('');
+  }
+  function helpSearch() {
+    const searchIcon = icon('M17 17l4 4M19 10.5A8.5 8.5 0 1 1 2 10.5a8.5 8.5 0 0 1 17 0',21);
+    return `<section class="help-search" role="search" aria-labelledby="help-label">
+      <div class="search-top"><h2><label id="help-label" for="search">${fr?'Rechercher dans la FAQ':'Search the FAQ'}</label></h2>
+      <span id="results" role="status" aria-atomic="true"></span></div>
+      <div class="search-bar">${searchIcon}
+        <input type="search" id="search" placeholder="${fr?'Joueur, signature…':'Player, signature…'}" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="privacy">
+        <button type="button" id="clear-search" hidden>${fr?'Effacer':'Clear'}</button>
+      </div>
+      <p id="privacy">${fr?'Recherche sur cet appareil. Évitez les noms et les numéros de membre.':'Search stays on this device. Leave out names and member numbers.'}</p>
+      <div class="shortcuts"><h3>${helpTitle}</h3>
+        <div>${helpLinks(['member','roster-lock','play-access','sign'])}</div>
+      </div>
+      <p id="no-results" hidden>${fr?'Essayez un seul mot, comme « chandail » ou « gardien », ou effacez la recherche pour voir toutes les questions.':'Try a single word like “jersey” or “goalkeeper”, or clear the search to see all questions.'}</p>
+    </section>`;
+  }
+  function question([q,a,key,source,screen]) {
+    if (!faq) return `<details class="also question"><summary>${q}</summary><p>${a}</p></details>`;
+    const article = source && resources[lang][source];
+    return `<details class="also question" id="issue-${key}"><summary>${q}</summary>
+      <p>${a}</p>
+      ${screen ? annotated(screen) : ''}
+      <div class="answer-tools">
+        ${article ? link(['Spordle · '+article[0],article[1]]) : ''}
+        <button type="button" class="copy-answer">${copy}<span aria-live="polite">${fr?'Copier le lien':'Copy link'}</span></button>
+      </div>
+    </details>`;
+  }
+  function supportInfo() {
+    return `<section class="help-contact" aria-labelledby="help-contact">
+      <h2 id="help-contact">${fr?'Le problème persiste ?':'Still stuck?'}</h2>
+      <p>${fr?'Pour un dossier de membre ou un droit d’accès, communiquez en privé avec votre club. Pour un problème technique, écrivez à':'For member records or permissions, contact your club privately. For a technical issue, email'} <a href="mailto:support@spordle.com">support@spordle.com</a>.</p>
+      <p>${fr?'Indiquez le club, la saison, le numéro du match si pertinent, l’étape et le message d’erreur. Masquez les renseignements personnels sur toute capture. Ne transmettez jamais de mot de passe ni de code de vérification.':'Include your club, season, game number if relevant, the step and the error message. Hide personal details in any screenshot. Never share passwords or verification codes.'}</p>
+    </section>`;
+  }
   function body(step) {
     const jump = step.jump;
     return [
@@ -155,7 +195,8 @@
       step.items && `<ol>${step.items.map(item => `<li>${item}</li>`).join('')}</ol>`,
       step.access && permissions(step.access),
       step.clock && clockForm(),
-      step.qa && step.qa.map(([q,a])=>`<details class="also question"><summary>${q}</summary><p>${a}</p></details>`).join(''),
+      step.qa && step.qa.map(question).join(''),
+      step.help && `<div class="step-help"><strong>${helpTitle}</strong>${helpLinks(step.help,guideLink('faq',lang,competition))}</div>`,
       step.figure?.[0] === 'names' && figure(step.figure),
       step.fields && fieldTable(step),
       step.photos && `<div class="screens originals ${step.photos.length === 2 ? 'pair' : ''}">${step.photos.map(figure).join('')}</div>`,
@@ -225,7 +266,9 @@
         <a href="#step-3">${naming.link} ↓</a>
       </section>` : ''}
       ${guide.deadline ? `<div class="deadline"><strong>${guide.deadline[0]}</strong><div><b>${guide.deadline[1]}</b><p>${guide.deadline[2]}</p>${guide.extra ? `<a class="file-jump" href="#download">${ui.shortcut} ↓</a>` : ''}</div></div>` : ''}
+      ${faq ? helpSearch() : ''}
       ${guide.steps.map(renderStep).join('')}
+      ${faq ? supportInfo() : ''}
       ${faq ? '' : `<p class="finish" role="status" hidden>${guide.finish}</p>`}
       ${guide.extra ? `<section class="step optional" id="${extraId}" tabindex="-1">
         <p class="kicker">${guide.extra.label}</p><h2>${guide.extra.title}</h2>${body(guide.extra)}
@@ -309,7 +352,11 @@
     e.target.value = '';
   });
   const anchors = shortList.map(([, , id]) => '#' + id);
+  const questions = [...document.querySelectorAll('.question[id]')];
+  const currentQuestion = () => questions.find(item => '#' + item.id === location.hash);
   function activeSection() {
+    const issue = currentQuestion();
+    if (issue?.open && !issue.hidden) return location.hash;
     if (window.scrollY <= 120) return anchors.includes(location.hash) ? location.hash : '';
     const scrollPoint = innerHeight * 0.40;
     return anchors.find(hash => {
@@ -318,21 +365,138 @@
     }) || (anchors.includes(location.hash) ? location.hash : '');
   }
   function syncSection() {
-    const hash = anchors.includes(location.hash) ? location.hash : '';
-    $('#language').href = languageLink + hash;
+    const issue = currentQuestion();
+    const hash = issue ? '#' + issue.closest('.step').id : anchors.includes(location.hash) ? location.hash : '';
+    $('#language').href = languageLink + (issue ? location.hash : hash);
     for (const anchor of document.querySelectorAll('nav a')) {
       if (anchor.hash === hash) anchor.setAttribute('aria-current', 'location');
       else anchor.removeAttribute('aria-current');
     }
   }
-  syncSection();
-  window.addEventListener('hashchange', syncSection);
-  if (anchors.includes(location.hash)) {
-    const section = $(location.hash);
-    document.fonts.ready.then(() => {
-      if ('#' + section.id === location.hash) section.scrollIntoView({behavior: 'instant'});
+  function revealSection() {
+    const issue = currentQuestion();
+    const section = issue || (anchors.includes(location.hash) && $(location.hash));
+    if (section && faq) {
+      resetFilter();
+      if (issue) issue.open = true;
+    }
+    syncSection();
+    if (section) document.fonts.ready.then(() => {
+      if ('#' + section.id !== location.hash) return;
+      if (issue) issue.querySelector('summary').focus({preventScroll:true});
+      section.scrollIntoView({behavior:'instant'});
     });
   }
+  function normalizeText(text) {
+    return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim();
+  }
+  let resetFilter;
+  if (faq) {
+    const input = $('#search');
+    const clear = $('#clear-search');
+    const sections = [...document.querySelectorAll('.step')];
+    const entries = guide.steps.flatMap(s => s.qa);
+    const index = questions.map((item,i) => {
+      const key = entries[i][2];
+      const section = item.closest('.step').querySelector('h2');
+      const heading = section.id === 'title-registration' ? 'Spordle ID'
+        : section.id === 'title-play' ? 'Spordle Play' : section.textContent;
+      const label = helpLabels[key]?.[fr ? 0 : 1] || '';
+      const topics = normalizeText([heading,item.querySelector('summary').textContent,label,entries[i][5]].join(' '));
+      const title = topics.split(' ');
+      return [title, title.concat(normalizeText(item.querySelector('p').textContent).split(' '))];
+    });
+    const fillers = new Set((fr ? 'a au aux d de des du l la le les un une en est je mon ma et dans pour pas ne plus par que qui sur ou il y'
+      : 'a am an and at do for how i in is it my of on or our the to what why').split(' '));
+    function filter(value) {
+      const query = normalizeText(value).split(' ').filter(Boolean);
+      const terms = query.filter(w => !fillers.has(w));
+      const words = terms.length ? terms : query;
+      const matches = tokens => words.every(word => tokens.some(term => term.startsWith(word) ||
+        (word.length > 4 && word.endsWith('s') && term === word.slice(0,-1))));
+      const titlesMatch = index.some(([title]) => matches(title));
+      let total = 0;
+      questions.forEach((item,i) => {
+        item.hidden = !matches(index[i][titlesMatch ? 0 : 1]);
+        if (!item.hidden) total++;
+      });
+      for (const section of sections) section.hidden = !section.querySelector('.question:not([hidden])');
+      clear.hidden = !value;
+      $('#results').textContent = total + (total === 1 ? ' question' : ' questions');
+      $('#no-results').hidden = total > 0;
+      $('.shortcuts').hidden = words.length > 0;
+    }
+    resetFilter = () => {
+      input.value = '';
+      filter('');
+    };
+    // The location contains only a guide topic, never the visitor's search.
+    function remember(hash) {
+      if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
+      syncSection();
+    }
+    input.addEventListener('input', () => {
+      if (location.hash) remember('');
+      filter(input.value);
+    });
+    clear.addEventListener('click', () => {
+      resetFilter();
+      input.focus();
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && input.value) {
+        e.preventDefault();
+        resetFilter();
+      }
+    });
+    // Print the entire FAQ, even when the on-screen list is filtered.
+    window.addEventListener('beforeprint', () => filter(''));
+    window.addEventListener('afterprint', () => filter(input.value));
+    for (const item of questions) {
+      const hash = '#' + item.id;
+      const summary = item.querySelector('summary');
+      summary.addEventListener('click', () => {
+        if (!item.open) remember(hash);
+        else if (currentQuestion() === item) remember('');
+      });
+      const button = item.querySelector('.copy-answer');
+      const label = button.querySelector('span');
+      const original = label.textContent;
+      let timer;
+      button.addEventListener('click', async () => {
+        const url = new URL(guideLink('faq',lang,competition) + hash, location.href);
+        try {
+          await navigator.clipboard.writeText(url.href);
+          label.textContent = ui.copied;
+          clearTimeout(timer);
+          timer = setTimeout(() => { label.textContent = original; }, 2200);
+        } catch {
+          let address = item.querySelector('.answer-url');
+          if (!address) {
+            address = document.createElement('input');
+            address.className = 'answer-url';
+            address.readOnly = true;
+            address.setAttribute('aria-label',ui.copyFail);
+            address.value = url.href;
+            item.append(address);
+          }
+          label.textContent = ui.copyFail;
+          address.focus();
+          address.select();
+        }
+      });
+    }
+    for (const jump of document.querySelectorAll('.shortcuts a, nav a')) {
+      jump.addEventListener('click', () => {
+        if (jump.hash === location.hash) revealSection();
+        else resetFilter();
+      });
+    }
+    filter(input.value);
+  }
+  revealSection();
+  window.addEventListener('hashchange', revealSection);
   $('#language').addEventListener('click', () => {
     $('#language').href = languageLink + activeSection();
   });

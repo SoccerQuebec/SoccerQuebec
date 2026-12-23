@@ -151,7 +151,7 @@ function spordleGuide(lang, key) {
     finish: fr ? 'Vous avez terminé la liste de vérification. Pour suivre votre inscription, consultez les notifications de Soccer Québec dans la fiche de votre équipe.' : 'Checklist complete. Check your team’s notifications in Spordle ID for Soccer Québec’s decision on your entry.',
     source: fr ? 'AS Laval sert d’exemple pour les deux champs de nom. Deux captures de l’annexe 2 du cahier des charges LDP et PLSJQ de 2025 montrent les menus. Les vidéos du cahier d’équipe combinent des captures de Spordle ID et des extraits de la documentation et de la formation de Spordle. Les renseignements personnels sont masqués. Les menus varient selon vos droits au club.' : 'AS Laval is the example for both name fields. Two screenshots from Annex 2 of the 2025 LDP and PLSJQ requirements show the menus. The roster videos use Spordle ID screens and excerpts from Spordle’s help and training materials. Personal details are hidden. Available menus depend on your club permissions.',
     steps: fr ? [
-      { id: 'teams', movies: ['teams'], title: 'Votre équipe a-t-elle déjà une fiche pour 2027 ?', nav: 'Vérifier la saison',
+      { id: 'teams', help: ['password','id-access'], movies: ['teams'], title: 'Votre équipe a-t-elle déjà une fiche pour 2027 ?', nav: 'Vérifier la saison',
         items: [
           'Connectez-vous à <b>Spordle ID</b> et vérifiez que le club affiché est le vôtre. Accédez à <b>Gestion → Équipes</b>. Si vous ne voyez pas <b>Gestion</b>, ouvrez <b>Plus</b>.',
           'Au-dessus de la liste, sélectionnez l’année <b>2027</b>. Recherchez le nom du club. Lorsque plusieurs équipes portent ce nom, utilisez la catégorie, le genre et le numéro d’équipe pour repérer la bonne fiche.'
@@ -183,7 +183,7 @@ function spordleGuide(lang, key) {
         ],
         tip: 'La fiche de 2027 est créée. À l’étape 5, vous enverrez votre demande à Soccer Québec.'
       },
-      { id: 'request', movies: [requestClip], title: cups ? 'Demander une place dans la Coupe choisie' : 'Inscrire l’équipe à la LS PRO', nav: cups ? 'Inscription en Coupe' : 'Inscription LS PRO',
+      { id: 'request', help: cups ? ['cup','receipt'] : ['receipt','submit'], movies: [requestClip], title: cups ? 'Demander une place dans la Coupe choisie' : 'Inscrire l’équipe à la LS PRO', nav: cups ? 'Inscription en Coupe' : 'Inscription LS PRO',
         items: [
           'Revenez à <b>Gestion → Équipes</b>. Le numéro bleu sous le nom ouvre la fiche. Si votre demande est déjà en attente pour cette compétition, <a href="#step-6">passez à l’étape 6</a>.',
           'Dans le menu <b>Actions</b>, choisissez <b>Participer dans un(e) ligue/tournoi</b>.',
@@ -192,7 +192,7 @@ function spordleGuide(lang, key) {
         ],
         tip: 'Le message de réception confirme l’envoi. Attendez la décision de Soccer Québec dans les notifications de la fiche. Évitez de renvoyer une demande en attente. Le bouton <b>Soumettre pour approbation</b> sert au cahier d’équipe.'
       },
-      { id: 'roster', movies: ['players', 'staff', 'roster'], title: 'Qui figurera au cahier d’équipe ?', nav: 'Joueurs et personnel',
+      { id: 'roster', help: ['member','filter','draft'], movies: ['players', 'staff', 'roster'], title: 'Qui figurera au cahier d’équipe ?', nav: 'Joueurs et personnel',
         intro: 'Ouvrez <b>Cahier d’équipe</b> dans la fiche de 2027. Avant chaque ajout, vérifiez l’identité du membre pour éviter de sélectionner un homonyme.',
         items: [
           'Sous <b>Liste de joueurs actifs</b>, cliquez sur <b>+ Ajouter Joueur</b>. Dans <b>Rechercher par nom</b>, entrez le prénom et le nom, puis cliquez sur <b>Rechercher</b>. Cochez la case à gauche de la bonne personne. Vérifiez le nombre de membres sélectionnés et cliquez sur <b>Suivant</b>. Vérifiez la position <b>Joueur</b> et cliquez sur <b>Ajouter</b>. Quand Spordle confirme l’ajout, cliquez sur <b>J’ai compris!</b>',
@@ -203,7 +203,7 @@ function spordleGuide(lang, key) {
         ]
       }
     ] : [
-      { id: 'teams', movies: ['teams'], title: 'Is your team already on the 2027 list?', nav: 'Check the season',
+      { id: 'teams', help: ['password','id-access'], movies: ['teams'], title: 'Is your team already on the 2027 list?', nav: 'Check the season',
         items: [
           'Sign in to <b>Spordle ID</b> and check that you’re viewing your club. Open <b>Manage → Teams</b> (Gestion → Équipes). If Manage is hidden, look under <b>More</b> (Plus).',
           'Use the year above the list to switch to <b>2027</b>. Search by club name. If several teams share that name, use the category, gender and team number to find the right record.'
@@ -235,7 +235,7 @@ function spordleGuide(lang, key) {
         ],
         tip: 'Your club now has a 2027 team record. Send Soccer Québec the competition entry in step 5.'
       },
-      { id: 'request', movies: [requestClip], title: cups ? 'Enter the Cup named in your invitation' : 'Request entry in LS PRO', nav: cups ? 'Cup entry' : 'LS PRO entry',
+      { id: 'request', help: cups ? ['cup','receipt'] : ['receipt','submit'], movies: [requestClip], title: cups ? 'Enter the Cup named in your invitation' : 'Request entry in LS PRO', nav: cups ? 'Cup entry' : 'LS PRO entry',
         items: [
           'Return to <b>Manage → Teams</b>. The blue number under the team name opens its record. If an entry is already pending for this competition, <a href="#step-6">go to step 6</a>.',
           'Open <b>Actions</b> and choose <b>Participate in a league/tournament</b> (Participer dans un(e) ligue/tournoi).',
@@ -244,7 +244,7 @@ function spordleGuide(lang, key) {
         ],
         tip: 'The receipt confirms that your request went through. Wait for Soccer Québec’s decision in the team notifications. Leave pending requests in place. <b>Submit for approval</b> (Soumettre pour approbation) is for the roster.'
       },
-      { id: 'roster', movies: ['players', 'staff', 'roster'], title: 'Who goes on the roster?', nav: 'Players and staff',
+      { id: 'roster', help: ['member','filter','draft'], movies: ['players', 'staff', 'roster'], title: 'Who goes on the roster?', nav: 'Players and staff',
         intro: 'Open <b>Roster</b> (Cahier d’équipe) on the 2027 team record. Check each person’s identity before adding them, especially when two members share a name.',
         items: [
           'Under <b>Active players</b> (Liste de joueurs actifs), choose <b>+ Add player</b> (Ajouter Joueur). In <b>Search by name</b> (Rechercher par nom), enter the player’s first and last names and click <b>Search</b> (Rechercher). Tick the box to the left of the correct name. Check the number of selected members and choose <b>Next</b> (Suivant). Check that the position is <b>Player</b> (Joueur) and click <b>Add</b> (Ajouter). When Spordle confirms the addition, click <b>J’ai compris!</b> (Got it).',

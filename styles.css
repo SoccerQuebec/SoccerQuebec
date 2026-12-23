@@ -629,3 +629,68 @@ html.watching,html.watching body { overflow:hidden; overscroll-behavior:none }
   .name-rule dl div { padding:0 }
   .name-rule a,.naming-reminder a { display:none }
 }
+
+/* Search and troubleshooting links for clubs */
+.help-search,.help-contact { padding:22px clamp(18px,3vw,32px); background:white; border:1px solid var(--line); border-radius:12px; box-shadow:0 3px 12px #14215206 }
+.help-search { border-top:4px solid var(--gold) }
+.search-top,.search-bar,.answer-tools,.step-help,.shortcuts div { display:flex; align-items:center; gap:8px 14px }
+.search-top,.answer-tools { flex-wrap:wrap; justify-content:space-between }
+.help-search h2,.help-contact h2 { font-size:20px }
+.search-top label { cursor:text }
+#results,#privacy { color:var(--muted); font-size:13px }
+#results { font-weight:700 }
+.search-bar { border:1px solid #8b9dbd; border-radius:7px; padding:0 12px; margin:12px 0 6px; gap:9px }
+.search-bar:focus-within { outline:3px solid var(--blue); outline-offset:2px }
+.search-bar svg { color:var(--blue); flex:none }
+#search { width:100%; padding:10px 0; outline:0; min-width:0; height:48px; font-size:16px; border:0; background:transparent; appearance:none; cursor:text }
+#search::-webkit-search-cancel-button { display:none }
+#search::placeholder { color:#586681; opacity:1 }
+#clear-search,.copy-answer { color:var(--blue); font-size:13px; font-weight:700; min-height:44px }
+#clear-search:hover,.copy-answer:hover { text-decoration:underline }
+.shortcuts { margin-top:17px }
+.shortcuts h3,.step-help strong { color:var(--navy); font-size:14px; margin:0 }
+.shortcuts div,.step-help { gap:6px 12px; flex-wrap:wrap }
+.shortcuts div { margin-top:7px; gap:7px }
+.shortcuts a { padding:8px 11px; background:var(--paper); border-radius:7px; text-decoration:none; line-height:1.5 }
+.shortcuts a,.step-help a { font-size:13px; font-weight:700; color:#204caa }
+.shortcuts a:hover { color:white; background:var(--blue) }
+.step-help { background:#f3f6fd; border-radius:6px; padding:10px 15px; margin-top:18px }
+.step-help a { padding-block:4px }
+#no-results { border-left:3px solid var(--gold); margin-top:15px; padding-left:13px; color:var(--muted); font-size:14px }
+.help-contact p { font-size:14px; margin-top:8px; overflow-wrap:anywhere }
+.question[id][open] { box-shadow:inset 4px 0 var(--gold); padding-bottom:6px }
+.question[id] summary { overflow-wrap:anywhere }
+.question[id] .shot { max-width:100% }
+#issue-member .shot { width:min(100%,350px) }
+.question[id] .shot figcaption { flex-wrap:wrap; gap:3px 10px }
+.question[id] .shot figcaption span { flex:1 1 220px }
+.answer-tools { border-top:1px solid var(--line); margin-top:11px; gap:0 12px }
+.answer-tools a { font-size:13px; min-height:44px; padding-block:8px; text-align:left }
+.copy-answer { display:inline-flex; align-items:center; gap:7px; margin-left:auto }
+.answer-url { font-size:14px; width:100%; border:1px solid var(--silver); border-radius:4px; padding:9px; margin-bottom:6px; cursor:text }
+@media screen and (max-width:560px) {
+  .help-search,.help-contact { padding:16px }
+  .search-top { gap:3px 10px }
+  .help-search h2,.help-contact h2 { font-size:18px }
+  .search-bar { padding:0 9px; margin-top:9px }
+  .shortcuts div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .shortcuts a { display:flex; align-items:center; padding:8px; min-height:44px; overflow-wrap:anywhere }
+  .step-help { padding:11px 13px; gap:2px 14px }
+  .step-help strong { width:100% }
+  .step-help a { padding-block:6px }
+  .answer-tools .copy-answer { margin-left:0 }
+  .question[id] .shot figcaption span { flex:auto }
+  .question[id] summary { padding-block:12px }
+}
+@media (max-width:365px) {
+  .shortcuts div { grid-template-columns:1fr }
+}
+@media print {
+  .help-search,.answer-tools,.step-help,.answer-url { display:none!important }
+  .help-contact { border:none; padding:7px 0; break-inside:avoid; box-shadow:none }
+  .help-contact h2 { font-size:12pt }
+  .help-contact p { font-size:9pt }
+  .step:has(.question[id]) { break-inside:auto; padding-bottom:6pt }
+  .step:has(.question[id]) .step-heading { break-after:avoid }
+  .question[id][open] { box-shadow:none; padding-bottom:0 }
+}

@@ -1,6 +1,18 @@
 // Screen captures come from the club workflow. Coordinates frame the visible controls.
 // [file stem, width, height, x, y, [gold outline rectangles in screenshot coordinates]]
 const examples = {
+  validateMember: {
+    size: [348, 366],
+    parts: [['id-validate',324,342,12,12,[[216,18,93,42],[39,193,145,42]]]],
+    fr: 'Dans la fiche d’équipe, ouvrez Actions et choisissez Valider un membre.',
+    en: 'On the team record, open Actions and select Validate a member (Valider un membre).'
+  },
+  searchFilter: {
+    size: [1165, 301],
+    parts: [['id-search',1141,277,12,12,[[9,214,352,38],[575,222,550,38]]]],
+    fr: 'Décochez le filtre en bas à gauche, puis cliquez sur Rechercher.',
+    en: 'Clear the checkbox at the bottom left, then click Search (Rechercher).'
+  },
   invitation: {
     size: [786, 326],
     parts: [
