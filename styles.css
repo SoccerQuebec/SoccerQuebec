@@ -415,23 +415,34 @@ dialog.narrow .large-shot svg { min-width:0 }
 .brief .cover svg { flex:none; color:var(--gold) }
 .brief .entry { min-height:91px; font-size:15px; gap:12px; padding:16px 18px }
 .brief .entry > span { width:39px; height:39px; font-size:13px }
-/* The wide guides frame the three compact cards. */
-.wide-card { grid-column:1/-1 }
+.brief { display:grid; grid-template-rows:auto 1fr 1fr }
 .approval-card .cover h2 > span { display:block; font-size:19px }
 .approval-card .cover h2 span[lang] { display:inline; font-size:inherit }
 .discipline-card .entry div > span { display:block; margin-top:4px; font-weight:400; font-size:13px; color:var(--muted) }
-@media (min-width:721px) {
-  .wide-card { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
-  .wide-card .entry + .entry { border-top:0; border-left:1px solid var(--line) }
+.league-mark {
+  position:relative;
+  background:linear-gradient(145deg,#fff 20%,#f5f8ff 72%,#e9effa);
+  box-shadow:inset 0 1px 2px #fff,0 7px 25px #111a5010;
 }
-@media screen and (min-width:721px) and (max-width:940px) {
-  .wide-card { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .wide-card .cover { grid-column:1/-1; min-height:72px }
+.league-mark img {
+  position:absolute; inset:0; margin:auto; width:84%; height:76%; object-fit:contain;
+  filter:drop-shadow(0 1px 0 #0d1f594d) drop-shadow(1px 3px 2px #10256726) drop-shadow(3px 9px 7px #13286421);
+}
+@supports (grid-template-rows:subgrid) {
+  @media screen and (min-width:721px) {
+    .brief,.league-mark { grid-row:span 3 }
+    .brief { grid-template-rows:subgrid; row-gap:0 }
+  }
+}
+@media screen and (max-width:720px) {
+  .brief { display:block }
+  .league-mark { height:clamp(174px,50vw,224px) }
 }
 @media print {
-  .wide-card { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
   .discipline-card .entry div > span { font-size:8pt }
   .approval-card .cover h2 > span { font-size:11pt }
+  .league-mark { break-inside:avoid }
+  .league-mark img { filter:none }
 }
 #guide-picker + .small-title { margin-top:15px }
 .step:has(.question) { padding-bottom:26px }
@@ -461,6 +472,7 @@ dialog.narrow .large-shot svg { min-width:0 }
   .brief .entry { font-size:14px; min-height:106px; padding:11px 12px; gap:8px }
   .brief .entry > span { width:32px; height:32px; font-size:12px }
   .brief .cover svg { width:32px }
+  .approval-card .cover h2 > span { font-size:17px }
 }
 @media screen and (max-width:720px) {
   .brief-group { grid-template-columns:1fr; gap:20px }
