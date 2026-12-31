@@ -13,6 +13,21 @@ html { scroll-padding-top:1.25rem; background:var(--paper) }
 body { margin:0; color:var(--ink); font:400 15px/1.65 Poppins,Arial,sans-serif; -webkit-text-size-adjust:100% }
 h1,h2,p,figure,dl,dd { margin:0 }
 h1,h2,b,strong { color:var(--navy) }
+/* Justify running text without stretching short paragraphs or their final lines. */
+p, .step li, .shot figcaption > span, .step td span, .countdown td {
+  text-align:justify;
+  text-align-last:start;
+  text-justify:inter-word;
+  text-wrap:pretty;
+  -webkit-hyphens:auto;
+  hyphens:auto;
+  hyphenate-limit-chars:10 4 4;
+  overflow-wrap:anywhere;
+}
+@media screen and (max-width:620px) {
+  p, .step li, .shot figcaption > span, .step td span, .countdown td { hyphenate-limit-chars:7 3 3 }
+}
+p b, li b, a { -webkit-hyphens:manual; hyphens:manual }
 h1 { font:800 clamp(2.65rem,5.1vw,4.25rem)/1.06 var(--title); text-transform:uppercase; color:white; letter-spacing:.005em; text-wrap:balance }
 h2 { font-size:clamp(1.25rem,2.2vw,1.53rem); line-height:1.35; letter-spacing:-.025em; text-wrap:pretty }
 a { color:var(--blue); text-underline-offset:.2em; text-decoration-thickness:1px }
@@ -106,8 +121,8 @@ nav a.done span::before { content:"✓"; font:700 13px Arial }
 .content > * + * { margin-top:24px }
 .print-scope + * { margin-top:0 }
 .file-jump { display:inline-block; margin-top:6px; font-weight:700; font-size:13px }
-.step,.deadline,.resources,.finish { padding:clamp(22px,3vw,34px); background:white; border-radius:12px; border:1px solid var(--line); overflow-wrap:anywhere }
-.step,.deadline,.resources { box-shadow:0 3px 12px #14215206 }
+.step,.deadline,.finish { padding:clamp(22px,3vw,34px); background:white; border-radius:12px; border:1px solid var(--line); overflow-wrap:anywhere }
+.step,.deadline { box-shadow:0 3px 12px #14215206 }
 .step { padding-bottom:15px }
 .step-heading { gap:16px; margin-bottom:18px }
 .number { display:grid; place-items:center; flex-shrink:0; font:800 25px/1 var(--title); background:var(--paper); color:var(--blue); width:47px; height:47px; border-radius:50% }
@@ -118,7 +133,7 @@ nav a.done span::before { content:"✓"; font:700 13px Arial }
 .step li + li { margin-top:10px }
 .step .action,.step .note,.step .shot,.step table,.step .access { margin-top:21px }
 .note,.finish { background:#f4f7fd; border-left:4px solid var(--gold); padding:14px 16px; font-size:14px }
-.note a,.mail { font-weight:700 }
+.mail { font-weight:700 }
 .finish { background:var(--navy); color:white; padding:22px }
 .mail { font-size:14px; margin-left:16px }
 .check { display:flex; width:100%; align-items:center; gap:9px; border-top:1px solid var(--line); margin-top:22px; padding:15px 0 4px; font-weight:700; font-size:14px; color:var(--blue); cursor:pointer }
@@ -158,10 +173,6 @@ dialog::backdrop { background:#070c32cf }
 #close { flex-shrink:0 }
 .large-shot { overflow:auto; padding:16px }
 .large-shot svg { min-width:540px; max-height:72dvh }
-.resources h2 { font-size:21px }
-.resources>div { display:flex; flex-wrap:wrap; gap:12px 20px; margin:18px 0 }
-.resources .out { font-size:13px }
-.resources p { font-size:12px; color:var(--muted) }
 .related { gap:20px; color:white; background:var(--navy); border-radius:10px; font-weight:700; padding:18px 28px; text-decoration:none }
 .related:hover { background:var(--blue) }
 .related small { color:var(--gold); display:block; margin-bottom:4px }
@@ -225,7 +236,6 @@ dialog::backdrop { background:#070c32cf }
   .deadline strong { font-size:45px }
   .deadline b { font-size:15px }
   .deadline p { font-size:13px }
-  .resources>div { flex-direction:column; align-items:start }
   .tool-row button { font-size:13px }
   .step .action { font-size:14px }
   .check { padding-bottom:5px }
@@ -292,7 +302,7 @@ dialog::backdrop { background:#070c32cf }
   @page { size:letter; margin:14mm }
   html,body,.masthead { background:white; color:var(--ink); font-size:10pt }
   .wrap { width:100%; margin:0 }
-  .topbar,.masthead::after,.skip,aside,.check,.finish,footer,.related,.enlarge,#copy,dialog,.file-jump,.resources>div,.resources h2 { display:none!important }
+  .topbar,.masthead::after,.skip,aside,.check,.finish,footer,.related,.enlarge,#copy,dialog,.file-jump { display:none!important }
   h1 { color:var(--navy); font-size:25pt }
   .hero { padding:0 0 10px; display:block }
   .primary { margin-top:5px; padding:0; color:var(--navy); background:none; font-size:10pt; min-height:auto }
@@ -301,16 +311,16 @@ dialog::backdrop { background:#070c32cf }
   .hero .kicker,.hero .description,.optional .kicker,.print-scope { color:var(--navy); font-size:10pt }
   .hero .description { max-width:none; margin-top:5px }
   .layout,.print-scope { display:block; padding:0 }
-  .print-scope { font-weight:700; padding-bottom:8px }
-  h2,.step-heading h2,.resources h2 { font-size:14pt }
-  .step,.deadline,.resources,.step.optional { padding:12px 0; border:none; box-shadow:none; break-inside:avoid; border-top:1pt solid var(--silver); border-radius:0 }
+  .print-scope { padding-bottom:8px }
+  h2,.step-heading h2 { font-size:14pt }
+  .step,.deadline,.step.optional { padding:12px 0; border:none; box-shadow:none; break-inside:avoid; border-top:1pt solid var(--silver); border-radius:0 }
   .step-heading { margin-bottom:6px; gap:10px }
   .number,.done .number { background:none; color:var(--blue); font-size:18pt; width:auto; height:auto }
   .content > * + *,.step ol,.step li + li,.step .note,.step .shot,.step .access,.step table,.step .action { margin-top:7px }
   .preview { border:none }
   .shot .preview svg { height:112px; max-width:100%; margin:auto }
   .shot.names .preview svg { height:91px }
-  figcaption,.resources p,td span { font-size:8.5pt }
+  figcaption,td span { font-size:8.5pt }
   figcaption { justify-content:center }
   table,th,td,.note,.mail,.deadline p,.access dd,.out,.step .action { font-size:9pt }
   th,td,.note,.access { padding:5px 9px }
@@ -448,7 +458,7 @@ dialog.narrow .large-shot svg { min-width:0 }
 .step:has(.question) { padding-bottom:26px }
 .question[open] { border-color:#9badce; background:#f8faff }
 .question summary { font-size:15px; padding:13px 0 }
-.question a { font-weight:700 }
+.question .answer-tools a { font-weight:700 }
 .question a[href^="?guide="] { display:block; width:fit-content; max-width:100%; margin-top:8px; padding-block:4px }
 .demo .play-movie { flex-direction:column; justify-content:center; align-items:center; gap:clamp(12px,2vw,26px); padding:10px;
   background:linear-gradient(131deg,#172562 2%,#1e3d89 70%,#203677) }
@@ -552,7 +562,7 @@ html.watching,html.watching body { overflow:hidden; overscroll-behavior:none }
 .name-rule dl div { padding:10px 16px; background:var(--paper); border-radius:6px }
 .name-rule dt { font-size:13px; color:var(--muted) }
 .name-rule dd { color:var(--navy); font-size:17px; font-weight:700 }
-.name-rule a,.home-rule a,.naming-reminder a { font-weight:700; font-size:14px }
+.name-rule a,.home-rule a { font-size:14px }
 
 /* Bilingual directory. Keep the original row height, badges and full link targets. */
 .hero h1:has(.divider) span[lang="en"] { font-size:.76em }
@@ -579,8 +589,6 @@ html.watching,html.watching body { overflow:hidden; overscroll-behavior:none }
 @media print {
   .discipline-card .entry[hreflang="en"] div > span { font-size:7.5pt; line-height:1.45 }
 }
-.resources .naming-reminder { padding-top:14px; margin-top:14px; border-top:1px solid var(--line) }
-.naming-reminder a { font-size:inherit }
 @media(max-width:740px) {
   .home-rule { grid-template-columns:1fr; gap:10px; padding:14px 16px }
   .name-rule { padding:16px }
@@ -627,7 +635,7 @@ html.watching,html.watching body { overflow:hidden; overscroll-behavior:none }
   .name-rule p,.name-rule dt,.name-rule dd { font-size:10pt }
   .name-rule dl { margin:5px 0 }
   .name-rule dl div { padding:0 }
-  .name-rule a,.naming-reminder a { display:none }
+  .name-rule a { display:none }
 }
 
 /* Search and troubleshooting links for clubs */
@@ -652,10 +660,11 @@ html.watching,html.watching body { overflow:hidden; overscroll-behavior:none }
 .shortcuts div,.step-help { gap:6px 12px; flex-wrap:wrap }
 .shortcuts div { margin-top:7px; gap:7px }
 .shortcuts a { padding:8px 11px; background:var(--paper); border-radius:7px; text-decoration:none; line-height:1.5 }
-.shortcuts a,.step-help a { font-size:13px; font-weight:700; color:#204caa }
+.shortcuts a,.step-help a { font-size:13px; color:#204caa }
+.shortcuts a { font-weight:700 }
 .shortcuts a:hover { color:white; background:var(--blue) }
 .step-help { background:#f3f6fd; border-radius:6px; padding:10px 15px; margin-top:18px }
-.step-help a { padding-block:4px }
+.step-help a { padding-block:4px; text-underline-offset:.22em }
 #no-results { border-left:3px solid var(--gold); margin-top:15px; padding-left:13px; color:var(--muted); font-size:14px }
 .help-contact p { font-size:14px; margin-top:8px; overflow-wrap:anywhere }
 .question[id][open] { box-shadow:inset 4px 0 var(--gold); padding-bottom:6px }

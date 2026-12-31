@@ -14,7 +14,6 @@ Object.assign(resources.fr, {
   idRoles: ['Accès des utilisateurs', spordleHelp + 'SIDFR/pages/2800418838'],
   playRoles: ['Rôles et accès dans Play', spordleHelp + 'DPLAY/pages/5228625921/Comprendre%2Bet%2Battribuer%2Bles%2Br%2Bles-syst%2Bme%2Bdans%2BSpordle%2BPlay'],
   rosterStatus: ['Restrictions d’équipe et approbation', spordleHelp + 'SIDFR/pages/4168810497/Restrictions%2Bd%2Bquipes-%2BSoccer%2BQu%2Bbec'],
-  approval: ['Demande d’approbation par l’association', spordleHelp + 'SIDFR/pages/4280123393/Demande%2Bd%2Bapprobation%2Bpar%2Bl%2Bassociation'],
   notifications: ['Gestion des notifications', spordleHelp + 'SIDFR/pages/2762735821/Gestion%2Bdes%2Bnotifications'],
   lineup: ['Confirmer un alignement', spordleHelp + 'UGFR/pages/5387649040/Confirmer%2Bl%2Balignement%2Bd%2Bune%2Bquipe%2Bpour%2Bun%2Bmatch%2Bdans%2BSpordle%2BPlay'],
   shortcut: ['Accéder au match depuis Spordle Page', spordleHelp + 'UGFR/pages/5387714570/Acc%2Bder%2Bl%2Balignement%2Bd%2Bun%2Bmatch%2Bdepuis%2BSpordle%2BPage']
@@ -41,21 +40,20 @@ for (const [name, w, h] of [
 function approvalGuide(lang) {
   const fr = lang === 'fr';
   return {
-    id:'approval', name:'Spordle ID', links:['approval','notifications','roster'],
+    id:'approval', name:'Spordle ID',
     title:fr ? 'Soumettre une équipe pour approbation' : 'Submit a team for approval',
     intro:fr ? 'Votre association demande à son organisation régionale d’approuver le cahier d’équipe. Cette démarche est distincte de l’inscription à une compétition.' : 'Your association asks its regional organization to approve the team roster. This is separate from registering the team for a competition.',
     scope:fr ? 'Association · Approbation du cahier d’équipe' : 'Association · Team roster approval',
     portal:[fr ? 'Ouvrir Spordle ID' : 'Open Spordle ID',portals.spordle],
     hint:fr ? 'Les captures de Spordle montrent où cliquer. Sélectionnez une image pour l’agrandir.' : 'Select a screenshot to enlarge it. The French labels below match the original Spordle screens.',
     finish:fr ? 'Vous avez terminé la vérification. Consultez le statut de l’équipe dans Spordle ID pour connaître la décision.' : 'Checklist complete. Check the team’s status in Spordle ID for the decision.',
-    source:fr ? 'Procédure et captures de Spordle ID, « Demande d’approbation par l’association ». Les noms et les numéros d’identification sont masqués.' : 'Adapted from Spordle ID’s instructions for associations requesting team approval. The original French screenshots have names and identification numbers hidden.',
     steps:fr ? [
       {id:'submit', help:['draft','roster-lock','submit'], nav:'Soumettre l’équipe', title:'Demander l’approbation du cahier d’équipe',
         intro:'Lorsque votre association a terminé d’ajouter les <a href="?guide=spordle&amp;lang=fr#step-6">joueurs, officiels d’équipe et joueurs affiliés</a>, elle peut soumettre l’équipe à son organisation régionale.',
         items:[
-          'Dans le profil de l’équipe concernée, cliquez sur <b>Actions</b>. Vous pouvez aussi ouvrir <b>Gestion → Équipes</b>, cliquer sur la ligne de l’équipe au statut <b>Brouillon</b> pour ouvrir le panneau latéral droit, puis cliquer sur <b>Actions</b>.',
+          'Dans le profil de l’équipe concernée, cliquez sur Actions. Vous pouvez aussi ouvrir Gestion → Équipes, cliquer sur la ligne de l’équipe au statut Brouillon pour ouvrir le panneau latéral droit, puis cliquer sur Actions.',
           'Dans les deux cas, sélectionnez <b>Soumettre pour approbation</b>.',
-          'Dans la fenêtre de confirmation, vérifiez l’équipe. Vous pouvez ajouter un <b>Commentaire</b> à l’intention de votre registraire régional. Cliquez sur <b>Soumettre pour l’approbation</b>.'
+          'Dans la fenêtre de confirmation, vérifiez l’équipe. Vous pouvez ajouter un Commentaire à l’intention de votre registraire régional. Cliquez sur Soumettre pour l’approbation.'
         ],
         photos:[
           ['approval-actions','Dans Actions, choisissez Soumettre pour approbation.'],
@@ -66,17 +64,17 @@ function approvalGuide(lang) {
       {id:'check', help:['validation','inactive'], nav:'Vérifier l’envoi', title:'Vérifier l’envoi et les renseignements manquants',
         intro:'Si tous les joueurs et officiels d’équipe sont conformes, aucune autre fenêtre ne s’affiche. La demande est envoyée directement à votre organisation régionale.',
         items:[
-          'Si une fenêtre signale des données incomplètes, cliquez sur la <b>flèche à droite</b> de chaque avertissement. La liste des membres concernés s’affiche et les renseignements manquants sont indiqués en rouge.',
-          'Si votre fédération le permet, vous pouvez cliquer sur <b>Contourner et Soumettre pour l’approbation</b>. L’organisation provinciale ou la branche peut aussi le faire.',
-          'Les joueurs ou entraîneurs dont le profil est incomplet restent <b>En attente de validation</b>. Ils figurent à la dernière page du cahier d’équipe avec le statut <b>Inactif</b>, mais comptent dans le total des joueurs actifs.'
+          'Si une fenêtre signale des données incomplètes, cliquez sur la flèche à droite de chaque avertissement. La liste des membres concernés s’affiche et les renseignements manquants sont indiqués en rouge.',
+          'Si votre fédération le permet, vous pouvez cliquer sur Contourner et Soumettre pour l’approbation. L’organisation provinciale ou la branche peut aussi le faire.',
+          'Les joueurs ou entraîneurs dont le profil est incomplet restent En attente de validation. Ils figurent à la dernière page du cahier d’équipe avec le statut <b>Inactif</b>, mais comptent dans le total des joueurs actifs.'
         ],
         photos:[['approval-validation','Ouvrez chaque avertissement avec la flèche à droite.']],
-        tip:'<b>Une fois la demande soumise</b>, le statut de l’équipe passe à <b>En attente d’approbation</b> et celui des membres reste <b>En attente</b>. Si vous avez contourné les validations, <b>soumettez à nouveau l’équipe</b> dès que les renseignements manquants sont ajoutés au profil du membre.'
+        tip:'Une fois la demande soumise, le statut de l’équipe passe à En attente d’approbation et celui des membres reste En attente. Si vous avez contourné les validations, <b>soumettez à nouveau l’équipe</b> dès que les renseignements manquants sont ajoutés au profil du membre.'
       },
       {id:'notifications', nav:'Suivre la demande', title:'Suivre la demande par courriel et dans Spordle ID',
         items:[
           'Lorsque votre organisation provinciale ou régionale approuve, refuse ou annule la demande, vous recevez un courriel de changement de statut selon vos paramètres de notification.',
-          'La notification apparaît aussi en haut de Spordle ID. Cliquez sur la <b>cloche</b>, puis sur <b>Changement de statut d’équipe</b> pour accéder à l’équipe concernée.'
+          'La notification apparaît aussi en haut de Spordle ID. Cliquez sur la cloche, puis sur <b>Changement de statut d’équipe</b> pour accéder à l’équipe concernée.'
         ],
         photos:[
           ['approval-email','Le courriel vous avise du changement de statut.'],
@@ -85,17 +83,17 @@ function approvalGuide(lang) {
         action:resources.fr.notifications
       },
       {id:'status', nav:'Filtrer les équipes', title:'Afficher le statut de toutes vos équipes',
-        intro:'Dans le menu <b>Équipes</b>, ouvrez le filtre <b>Statut</b>. Sélectionnez <b>En attente d’approbation</b>, <b>Brouillon</b>, <b>Approuvé</b>, <b>Refusé</b> ou <b>Annulé</b>, puis cliquez sur <b>Rechercher</b>.',
+        intro:'Dans le menu Équipes, ouvrez le filtre <b>Statut</b>. Sélectionnez En attente d’approbation, Brouillon, Approuvé, Refusé ou Annulé, puis cliquez sur Rechercher.',
         photos:[['approval-status','Le filtre Statut et les résultats de la recherche.']],
-        tip:'Le <b>X rouge</b> dans la colonne <b>En attente de validation</b> indique que des renseignements manquent pour certains membres de l’équipe. <a href="#step-2">Revoir les avertissements</a>.'
+        tip:'Le <b>X rouge</b> dans la colonne En attente de validation indique que des renseignements manquent pour certains membres de l’équipe. <a href="#step-2">Revoir les avertissements</a>.'
       }
     ] : [
       {id:'submit', help:['draft','roster-lock','submit'], nav:'Submit the team', title:'Request roster approval',
         intro:'Once your association has added the <a href="?guide=spordle&amp;lang=en#step-6">players, team officials and affiliated players</a>, it can submit the team to its regional organization.',
         items:[
-          'Open the team profile and click <b>Actions</b>. You can also open <b>Manage → Teams</b> (Gestion → Équipes). Click the row for the team in <b>Draft</b> (Brouillon) to open the right-hand panel, then click <b>Actions</b>.',
+          'Open the team profile and click Actions. You can also open Manage → Teams (Gestion → Équipes). Click the row for the team in Draft (Brouillon) to open the right-hand panel, then click Actions.',
           'In either place, choose <b>Submit for approval</b> (Soumettre pour approbation).',
-          'Check the team in the confirmation window. You can add a <b>Comment</b> (Commentaire) for your regional registrar. Click <b>Submit for approval</b> (Soumettre pour l’approbation).'
+          'Check the team in the confirmation window. You can add a Comment (Commentaire) for your regional registrar. Click Submit for approval (Soumettre pour l’approbation).'
         ],
         photos:[
           ['approval-actions','Choose Submit for approval from the Actions menu.'],
@@ -106,17 +104,17 @@ function approvalGuide(lang) {
       {id:'check', help:['validation','inactive'], nav:'Check the submission', title:'Check the submission and any missing information',
         intro:'If all players and team officials meet the requirements, no further window appears. Your request goes directly to your regional organization.',
         items:[
-          'If a warning appears, click the <b>arrow on the right</b> of each alert. Spordle lists the members concerned and shows missing information in red.',
-          'If your federation allows it, you can choose <b>Bypass and submit for approval</b> (Contourner et Soumettre pour l’approbation). The provincial organization or branch can also do this.',
-          'Players or coaches with incomplete profiles remain <b>Pending validation</b> (En attente de validation). They appear as <b>Inactive</b> (Inactif) on the last page of the roster but still count toward the active player total.'
+          'If a warning appears, click the arrow on the right of each alert. Spordle lists the members concerned and shows missing information in red.',
+          'If your federation allows it, you can choose Bypass and submit for approval (Contourner et Soumettre pour l’approbation). The provincial organization or branch can also do this.',
+          'Players or coaches with incomplete profiles remain Pending validation (En attente de validation). They appear as <b>Inactive</b> (Inactif) on the last page of the roster but still count toward the active player total.'
         ],
         photos:[['approval-validation','Use the arrow on the right to expand each warning.']],
-        tip:'<b>After submission</b>, the team status changes to <b>Pending approval</b> (En attente d’approbation). Members remain <b>Pending</b> (En attente). If you bypassed the checks, <b>resubmit the team for approval</b> once the missing information is added to the member’s profile.'
+        tip:'After submission, the team status changes to Pending approval (En attente d’approbation). Members remain Pending (En attente). If you bypassed the checks, <b>resubmit the team for approval</b> once the missing information is added to the member’s profile.'
       },
       {id:'notifications', nav:'Track the request', title:'Follow the request by email and in Spordle ID',
         items:[
           'When your provincial or regional organization approves, refuses or cancels the request, you receive an email about the change in team status according to your notification settings.',
-          'The notification also appears at the top of Spordle ID. Click the <b>bell</b>, then <b>Team status change</b> (Changement de statut d’équipe) to open the team.'
+          'The notification also appears at the top of Spordle ID. Click the bell, then <b>Team status change</b> (Changement de statut d’équipe) to open the team.'
         ],
         photos:[
           ['approval-email','The email tells you the team’s status has changed.'],
@@ -125,17 +123,17 @@ function approvalGuide(lang) {
         action:resources.en.notifications
       },
       {id:'status', nav:'Filter teams', title:'View the status of all your teams',
-        intro:'In <b>Teams</b> (Équipes), open the <b>Status</b> (Statut) filter. Choose <b>Pending approval</b> (En attente d’approbation), <b>Draft</b> (Brouillon), <b>Approved</b> (Approuvé), <b>Refused</b> (Refusé) or <b>Cancelled</b> (Annulé). Click <b>Search</b> (Rechercher).',
+        intro:'In Teams (Équipes), open the <b>Status</b> (Statut) filter. Choose Pending approval (En attente d’approbation), Draft (Brouillon), Approved (Approuvé), Refused (Refusé) or Cancelled (Annulé). Click Search (Rechercher).',
         photos:[['approval-status','The Status filter and the list of matching teams.']],
-        tip:'A <b>red X</b> in the <b>Pending validation</b> (En attente de validation) column means information is missing for some team members. <a href="#step-2">Review the warnings</a>.'
+        tip:'A <b>red X</b> in the Pending validation (En attente de validation) column means information is missing for some team members. <a href="#step-2">Review the warnings</a>.'
       }
     ],
     extra:fr ? {
       anchor:'cancel', nav:'Annuler au besoin', label:'Facultatif', title:'Annuler une demande d’approbation',
-      intro:'Pour retirer une demande déjà envoyée à votre organisation régionale ou provinciale, sélectionnez l’équipe au statut <b>En attente d’approbation</b>.',
+      intro:'Pour retirer une demande déjà envoyée à votre organisation régionale ou provinciale, sélectionnez l’équipe au statut En attente d’approbation.',
       items:[
-        'Dans le profil de l’équipe ou le panneau latéral de la liste des équipes, cliquez sur <b>Actions</b>, puis sur <b>Annuler l’approbation</b>.',
-        'Dans la fenêtre de confirmation, vous pouvez ajouter un commentaire à l’intention de votre registraire régional. Pour confirmer le retrait, cliquez sur <b>Annuler l’approbation</b>.'
+        'Dans le profil de l’équipe ou le panneau latéral de la liste des équipes, cliquez sur Actions, puis sur <b>Annuler l’approbation</b>.',
+        'Dans la fenêtre de confirmation, vous pouvez ajouter un commentaire à l’intention de votre registraire régional. Pour confirmer le retrait, cliquez sur Annuler l’approbation.'
       ],
       photos:[
         ['approval-cancel-menu','Dans Actions, choisissez Annuler l’approbation.'],
@@ -143,10 +141,10 @@ function approvalGuide(lang) {
       ]
     } : {
       anchor:'cancel', nav:'Cancel if needed', label:'Optional', title:'Cancel an approval request',
-      intro:'To withdraw a request sent to your regional or provincial organization, select the team with the status <b>Pending approval</b> (En attente d’approbation).',
+      intro:'To withdraw a request sent to your regional or provincial organization, select the team with the status Pending approval (En attente d’approbation).',
       items:[
-        'In the team profile or the side panel of the team list, click <b>Actions</b> and choose <b>Cancel approval</b> (Annuler l’approbation).',
-        'In the confirmation window, you can add a comment for your regional registrar. To withdraw your request, click <b>Cancel approval</b> (Annuler l’approbation).'
+        'In the team profile or the side panel of the team list, click Actions and choose <b>Cancel approval</b> (Annuler l’approbation).',
+        'In the confirmation window, you can add a comment for your regional registrar. To withdraw your request, click Cancel approval (Annuler l’approbation).'
       ],
       photos:[
         ['approval-cancel-menu','Choose Cancel approval from the Actions menu.'],
@@ -161,78 +159,77 @@ function playGuide(lang) {
   const account = 'https://myaccount.spordle.com/';
   const page = 'https://page.spordle.com/';
   return {
-    id:'play', name:'Spordle Play', links:['lineup','shortcut','roster'],
+    id:'play', name:'Spordle Play',
     title:fr ? 'Confirmer un alignement' : 'Confirm a lineup',
     intro:fr ? 'Retrouvez votre match, choisissez les personnes qui y participent et signez la feuille dans Spordle Play.' : 'Find your game, select the players and bench staff taking part, then sign your lineup in Spordle Play.',
     scope:fr ? 'Pour les entraîneurs et le personnel de banc autorisé.' : 'For coaches and authorized bench staff.',
     portal:[fr ? 'Mon compte Spordle' : 'My Spordle Account',account],
-    source:fr ? 'D’après les guides de Spordle sur la confirmation des alignements et l’accès depuis Spordle Page. La démonstration illustre les commandes sans afficher de données de membres.' : 'Based on Spordle’s guides to lineup confirmation and access from Spordle Page. The demonstration illustrates the controls without showing member records.',
     finish:fr ? 'Dernière vérification dans Spordle Play – votre côté de la feuille doit indiquer « Signé » pour ce match.' : 'One last check in Spordle Play — your side of the scoresheet should show “Signed” for this game.',
     steps: fr ? [
       {id:'access', help:['play-access','password'], title:'Accéder à Spordle Play',nav:'Accès et rôle',
         items:[
-          'Connectez-vous à <b>Mon compte Spordle</b> avec le compte lié à votre équipe.',
-          'Dans la section <b>Admin</b>, repérez <b>Spordle Play</b> et cliquez sur <b>Gérer</b>. Choisissez le soccer et la saison de la rencontre.',
+          'Connectez-vous à Mon compte Spordle avec le compte lié à votre équipe.',
+          'Dans la section Admin, repérez Spordle Play et cliquez sur <b>Gérer</b>. Choisissez le soccer et la saison de la rencontre.',
           'Si le bouton manque ou si vous ne voyez pas votre équipe, demandez au club de vérifier votre rôle pour cette saison.'
         ],
         movies:['lineup']
       },
       {id:'game', help:['game'], title:'Ouvrir la bonne feuille de match',nav:'Match et feuille',
         items:[
-          'Ouvrez <b>Matchs</b>. Filtrez la liste par date, équipe ou numéro de match. Vérifiez l’adversaire, le terrain et l’heure.',
-          'Cliquez sur le match. Dans <b>Sommaire</b>, sélectionnez <b>Alignements d’équipe</b> à droite pour ouvrir <b>Feuille de match</b>.',
-          'Repérez votre équipe du côté <b>Local</b> ou <b>Visiteur</b>.'
+          'Ouvrez Matchs. Filtrez la liste par date, équipe ou numéro de match. Vérifiez l’adversaire, le terrain et l’heure.',
+          'Cliquez sur le match. Dans Sommaire, sélectionnez <b>Alignements d’équipe</b> à droite pour ouvrir Feuille de match.',
+          'Repérez votre équipe du côté Local ou Visiteur.'
         ],
-        tip:'Vous consultez déjà l’horaire dans Spordle Page ? Connectez-vous, ouvrez la rencontre, notez son numéro et cliquez sur <b>Entraîneurs</b>. Si Play ouvre votre profil, recherchez le numéro dans <b>Matchs</b>.',
+        tip:'Vous consultez déjà l’horaire dans Spordle Page ? Connectez-vous, ouvrez la rencontre, notez son numéro et cliquez sur Entraîneurs. Si Play ouvre votre profil, recherchez le numéro dans Matchs.',
         action:['Ouvrir Spordle Page',page]
       },
       {id:'selection', help:['lineup','attendance','jersey'], title:'Choisir les participants',nav:'Joueurs et personnel',
         items:[
           'Cochez les joueurs et les gardiens qui participeront à la rencontre. Les icônes de présence indiquent la disponibilité. Vérifiez les cases de sélection une à une.',
           'Sélectionnez le personnel de banc présent. Vérifiez l’admissibilité de chaque personne, les positions et les numéros de chandail portés pour ce match.',
-          'Consultez les <b>Exigences d’alignement</b> au bas de la liste et corrigez les points signalés. Cliquez sur <b>Sauvegarder</b> pour reprendre le travail plus tard.'
+          'Consultez les <b>Exigences d’alignement</b> au bas de la liste et corrigez les points signalés. Cliquez sur Sauvegarder pour reprendre le travail plus tard.'
         ],
         tip:'Si une personne manque au cahier d’équipe, demandez au club de vérifier son dossier dans <a href="?guide=spordle&amp;lang=fr#step-6">Spordle ID</a>.'
       },
       {id:'signature', help:['sign','saved'], title:'Signer et vérifier la confirmation',nav:'Signature',
         items:[
           'Relisez l’alignement. Lorsque toutes les exigences sont remplies, la personne autorisée clique sur <b>Signer</b>.',
-          'Tracez votre signature. Utilisez <b>Effacer</b> pour recommencer au besoin, puis cliquez sur <b>Sauvegarder</b> dans la fenêtre de signature.',
-          'Sur la feuille de match, vérifiez la mention <b>Signé</b> et la ligne <b>Alignement approuvé par</b> du côté de votre équipe.'
+          'Tracez votre signature. Utilisez Effacer pour recommencer au besoin, puis cliquez sur Sauvegarder dans la fenêtre de signature.',
+          'Sur la feuille de match, vérifiez la mention <b>Signé</b> et la ligne Alignement approuvé par du côté de votre équipe.'
         ],
         tip:'Cette signature vaut pour ce match seulement. Pour un match de la LS PRO, préparez ensuite les <a href="?guide=matchday&amp;lang=fr#step-1">trois copies de la feuille</a>.'
       }
     ] : [
       {id:'access', help:['play-access','password'], title:'Open Spordle Play',nav:'Access and role',
         items:[
-          'Sign in to <b>My Spordle Account</b> with the account linked to your team.',
-          'Under <b>Admin</b>, find <b>Spordle Play</b> and click <b>Manage</b>. Choose soccer and the season for your game.',
+          'Sign in to My Spordle Account with the account linked to your team.',
+          'Under Admin, find Spordle Play and click <b>Manage</b>. Choose soccer and the season for your game.',
           'If the button or team is missing, ask your club to check the role assigned to you for this season.'
         ],
         movies:['lineup']
       },
       {id:'game', help:['game'], title:'Open the correct scoresheet',nav:'Game and scoresheet',
         items:[
-          'Open <b>Games</b>. Filter by date, team or game number. Check the opponent, field and kickoff time.',
-          'Open the game. Under <b>Summary</b>, select <b>Team Lineups</b> on the right to open the <b>Scoresheet</b> tab.',
-          'Find your team on the <b>Home</b> or <b>Away</b> side.'
+          'Open Games. Filter by date, team or game number. Check the opponent, field and kickoff time.',
+          'Open the game. Under Summary, select <b>Team Lineups</b> on the right to open the Scoresheet tab.',
+          'Find your team on the Home or Away side.'
         ],
-        tip:'Already looking at the schedule on Spordle Page? Sign in, open the game, note its number and click <b>Coaches</b>. If Play opens your profile, search for that number under <b>Games</b>.',
+        tip:'Already looking at the schedule on Spordle Page? Sign in, open the game, note its number and click Coaches. If Play opens your profile, search for that number under Games.',
         action:['Open Spordle Page',page]
       },
       {id:'selection', help:['lineup','attendance','jersey'], title:'Select the participants',nav:'Players and staff',
         items:[
           'Select the players and goalkeepers who will take part. Attendance icons show availability. Check each selection box yourself.',
           'Select the bench staff attending the game. Confirm eligibility, positions and the jersey numbers worn for this game.',
-          'Review <b>Lineup Requirements</b> below the list and resolve any outstanding items. Click <b>Save</b> to keep your selections if you need to return later.'
+          'Review <b>Lineup Requirements</b> below the list and resolve any outstanding items. Click Save to keep your selections if you need to return later.'
         ],
         tip:'If someone is missing from the team roster, ask your club to check their record in <a href="?guide=spordle&amp;lang=en#step-6">Spordle ID</a>.'
       },
       {id:'signature', help:['sign','saved'], title:'Sign and check the confirmation',nav:'Signature',
         items:[
           'Review your lineup. Once all requirements are met, the authorized signer clicks <b>Sign</b>.',
-          'Draw your signature. Use <b>Clear</b> to start again if needed, then click <b>Save</b> in the signature window.',
-          'Check your side of the scoresheet for <b>Signed</b> and <b>Lineup approved by</b>.'
+          'Draw your signature. Use Clear to start again if needed, then click Save in the signature window.',
+          'Check your side of the scoresheet for <b>Signed</b> and Lineup approved by.'
         ],
         tip:'Your signature covers this game only. For an LS PRO game, prepare the <a href="?guide=matchday&amp;lang=en#step-1">three copies of the scoresheet</a>.'
       }
@@ -276,11 +273,10 @@ function matchEvents(division) {
 function matchGuide(lang) {
   const fr = lang === 'fr';
   return {
-    id:'matchday', name:fr ? 'Opérations LS PRO' : 'LS PRO operations', links:['lineup','shortcut'],
+    id:'matchday', name:fr ? 'Opérations LS PRO' : 'LS PRO operations',
     title:fr ? 'Jour de match' : 'Match day',
     intro:fr ? 'Préparez vos feuilles de match et calculez les heures à respecter, de l’ouverture des vestiaires au coup d’envoi.' : 'Prepare your scoresheets and calculate key times from the opening of the dressing rooms to kickoff.',
     scope:fr ? 'LS PRO seulement. En Coupe du Québec ou en Coupe des Maîtres, suivez les directives de Soccer Québec pour la rencontre.' : 'LS PRO only. For the Coupe du Québec or Coupe des Maîtres, follow Soccer Québec’s instructions for your game.',
-    source:fr ? 'Guide des opérations de la LS PRO 2027, sections 1.7, 2, 4.1 et 6.5 et annexe 1. Le protocole officiel transmis pour le match a priorité.' : 'LS PRO 2027 Operations Guide, sections 1.7, 2, 4.1 and 6.5 and Appendix 1. Follow the official protocol issued for your game if it differs.',
     finish:fr ? 'Vérifications terminées. Conservez les documents de match dans l’espace sécurisé du club.' : 'Checks complete. Store game documents in your club’s secure workspace.',
     steps:fr ? [
       {id:'paper', help:['game','sign'], title:'Préparer les feuilles avant le départ',nav:'Feuilles de match',
@@ -300,7 +296,7 @@ function matchGuide(lang) {
         items:[
           'Le club receveur réserve trois vestiaires privés et distincts aux deux équipes et aux arbitres. Il donne accès au terrain complet, y compris aux buts, aux heures indiquées.',
           'Remettez les ballons officiels aux arbitres dans leur vestiaire. Gardez des ballons distincts pour l’échauffement.',
-          'En Ligues 1, 2 et 3, le club receveur démarre la caméra Veo <b>avant l’entrée protocolaire</b>. Vérifiez que la caméra enregistre.'
+          'En Ligues 1, 2 et 3, le club receveur démarre la caméra Veo avant l’entrée protocolaire. Vérifiez que la caméra enregistre.'
         ]
       },
       {id:'halftime',title:'Chronométrer la mi-temps',nav:'Mi-temps',
@@ -331,7 +327,7 @@ function matchGuide(lang) {
         items:[
           'The host provides three separate, private dressing rooms for the two teams and the referees. Make the entire field, including both goals, available at the time shown.',
           'Deliver the official match balls to the referees’ room. Keep separate balls for warm-up.',
-          'In Ligues 1, 2 and 3, the host starts the Veo camera <b>before the teams walk out</b>. Check that the camera is recording.'
+          'In Ligues 1, 2 and 3, the host starts the Veo camera before the teams walk out. Check that the camera is recording.'
         ]
       },
       {id:'halftime',title:'Time the half-time break',nav:'Half-time',
@@ -349,30 +345,16 @@ function matchGuide(lang) {
 }
 
 const statementForm = 'https://form.jotform.com/260494188848271';
-Object.assign(resources.fr, {
-  statement: ['Version des faits du membre', statementForm],
-  clipAccess: ['Vérifier l’accès à la vidéo', veoHelp + 'fr/articles/40035624660113-G%C3%A9rer-les-param%C3%A8tres-de-confidentialit%C3%A9-de-votre-Clubhouse-et-de-vos-enregistrements'],
-  createClip: ['Créer un extrait dans Veo', veoHelp + 'fr/articles/4454306853905-Comment-cr%C3%A9er-des-extraits-marquer-des-joueurs-et-ajouter-des-commentaires-dans-le-Veo-Editor'],
-  saveClip: ['Télécharger un extrait de Veo', veoHelp + 'fr/articles/4520551312017-Comment-t%C3%A9l%C3%A9charger-des-clips-individuels-depuis-tes-enregistrements-Veo']
-});
-Object.assign(resources.en, {
-  statement: ['Member’s statement form (French)', statementForm],
-  clipAccess: ['Check video access', veoHelp + 'en-us/articles/40035624660113-How-to-manage-your-Clubhouse-and-recording-privacy-settings'],
-  createClip: ['Create a Veo clip', veoHelp + 'en-us/articles/4454306853905-How-to-create-clips-tag-players-and-add-comments-in-the-Veo-Editor'],
-  saveClip: ['Download a Veo clip', veoHelp + 'en-us/articles/4520551312017-How-to-download-individual-clips-from-your-Veo-recordings']
-});
-
 function disciplineGuide(lang) {
   const fr = lang === 'fr';
   const form = [fr ? 'Ouvrir le formulaire' : 'Open form in French', statementForm];
   return {
-    id:'discipline', name:'Discipline', links:['statement','createClip','saveClip','clipAccess'],
+    id:'discipline', name:'Discipline',
     title:fr ? 'Version des faits du membre' : 'Member’s statement',
     intro:fr ? 'Après un carton rouge direct ou une expulsion pour un deuxième carton jaune, transmettez votre version des faits à votre club. Un dirigeant autorisé signe le formulaire et l’envoie à Soccer Québec.' : 'After a straight red card or a sending-off for a second yellow, give your account to your club. An authorized club official signs the form and submits it to Soccer Québec.',
     scope:fr ? 'Membre expulsé et dirigeant du club' : 'Sent-off member and club official',
     portal:form,
     deadline:fr ? ['24 h', 'après la fin du match', 'Le club a 24 heures pour soumettre le formulaire. Remettez votre récit dès le coup de sifflet final, sans attendre la vidéo.'] : ['24 h', 'after the match ends', 'The club must submit the form within 24 hours. Send your account at the final whistle, even if the video is still pending.'],
-    source:fr ? 'Soccer Québec, Procédures relatives aux suspensions additionnelles, avril 2026, art. 5 et 6.1.2. Le comité examine la version du membre et le rapport de l’arbitre.' : 'Soccer Québec, Procédures relatives aux suspensions additionnelles, April 2026, sections 5 and 6.1.2. The committee reviews the member’s statement alongside the referee’s report.',
     finish:fr ? 'Vérifiez que le dirigeant a reçu la confirmation d’envoi du formulaire. Les coches de ce guide ne transmettent rien à Soccer Québec.' : 'Check that the official saw the form’s submission confirmation. Ticking these steps does not send anything to Soccer Québec.',
     steps:fr ? [
       {id:'account',title:'Décrire l’incident',nav:'Récit du membre',
@@ -383,17 +365,17 @@ function disciplineGuide(lang) {
         ]},
       {id:'footage',title:'Isoler la séquence vidéo',nav:'Extrait vidéo',
         intro:'Repérez l’incident dans l’enregistrement de Veo ou d’une autre caméra. Gardez quelques secondes avant et après le geste. Notez le début et la fin de la séquence sur la vidéo du match.',
-        tip:'<b>Exemple</b> · De <b>00:37:12</b> à <b>00:37:34</b> sur la vidéo. Limitez les extraits à l’incident visé par le rapport.',
-        qa:[['Comment créer un extrait dans Veo ?', 'Ouvrez le match et placez le curseur au début de la séquence. Cliquez sur <b>+</b>, puis sur <b>Nouveau clip</b> ou <b>Créer un clip</b>. Choisissez une étiquette, ajustez la durée et la visibilité, puis cliquez sur <b>Enregistrer</b>. Dans <b>Clips</b>, ouvrez le menu <b>⋮</b> de l’extrait et choisissez <b>Télécharger</b>.']],
+        tip:'Exemple · De 00:37:12 à 00:37:34 sur la vidéo. Limitez les extraits à l’incident visé par le rapport.',
+        qa:[['Comment créer un extrait dans Veo ?', 'Ouvrez le match et placez le curseur au début de la séquence. Cliquez sur +, puis sur Nouveau clip ou Créer un clip. Choisissez une étiquette, ajustez la durée et la visibilité, puis cliquez sur Enregistrer. Dans Clips, ouvrez le menu ⋮ de l’extrait et choisissez <b>Télécharger</b>.']],
         action:['Ouvrir Veo',portals.veo]},
       {id:'evidence',title:'Remplir le formulaire et joindre la vidéo',nav:'Formulaire et vidéo',
         items:[
           'Sélectionnez le club et la compétition, puis la division si elle apparaît. Inscrivez les renseignements du membre, la date, le numéro du match et l’heure du coup d’envoi.',
-          'Dans <b>Version des faits du membre</b>, reproduisez fidèlement le récit du membre.',
-          'Collez le lien de la vidéo Veo ou de l’autre caméra dans <b>Hyperlien de la vidéo</b>. Précisez les temps dans <b>Début - fin de l’événement</b> pour chaque séquence (jusqu’à trois).',
+          'Dans Version des faits du membre, reproduisez fidèlement le récit du membre.',
+          'Collez le lien de la vidéo Veo ou de l’autre caméra dans Hyperlien de la vidéo. Précisez les temps dans Début - fin de l’événement pour chaque séquence (jusqu’à trois).',
           'Cliquez sur <b>Parcourir les fichiers</b> pour joindre l’extrait MP4. Attendez la fin du téléversement.'
         ],
-        tip:'<b>Limite par fichier · 10 854 Ko (environ 10,6 Mo).</b> Au-delà, utilisez le lien et les temps précis. Vérifiez l’accès du comité. Si le match est privé, partagez seulement l’extrait par un lien sécurisé.',
+        tip:'Limite par fichier · <b>10 854 Ko</b> (environ 10,6 Mo). Au-delà, utilisez le lien et les temps précis. Vérifiez l’accès du comité. Si le match est privé, partagez seulement l’extrait par un lien sécurisé.',
         action:form},
       {id:'submit',title:'Signer et soumettre',nav:'Signature et envoi',
         intro:'L’envoi est réservé à la direction générale, technique ou sportive du club ou à une personne déléguée aux compétitions.',
@@ -411,17 +393,17 @@ function disciplineGuide(lang) {
         ]},
       {id:'footage',title:'Clip the incident',nav:'Video clip',
         intro:'Find the incident in Veo or another camera recording. Include a few seconds before and after the action. Note the start and end times on the original match video.',
-        tip:'<b>Example</b> · From <b>00:37:12</b> to <b>00:37:34</b> on the recording. Include only footage of the incident in the report.',
-        qa:[['How do I create a Veo clip?', 'Open the match and move the playhead to the start of the sequence. Select <b>+</b>, then <b>New Clip</b> or <b>Create Clip</b>. Choose a tag, adjust the duration and visibility, then select <b>Save</b>. In <b>Clips</b>, open the clip’s <b>⋮</b> menu and select <b>Download</b>.']],
+        tip:'Example · From 00:37:12 to 00:37:34 on the recording. Include only footage of the incident in the report.',
+        qa:[['How do I create a Veo clip?', 'Open the match and move the playhead to the start of the sequence. Select +, then New Clip or Create Clip. Choose a tag, adjust the duration and visibility, then select Save. In Clips, open the clip’s ⋮ menu and select <b>Download</b>.']],
         action:['Open Veo',portals.veo]},
       {id:'evidence',title:'Complete the form and attach the clip',nav:'Form and footage',
         items:[
           'Select the club and competition, then the division if shown. Enter the member’s details, match date, match number and kickoff time.',
-          'In <b lang="fr">Version des faits du membre</b>, enter the member’s own account accurately.',
-          'Paste the link to the Veo or other camera recording in <b lang="fr">Hyperlien de la vidéo</b>. Enter the start and end times for each sequence under <b lang="fr">Début - fin de l’événement</b> (up to three sequences).',
+          'In <span lang="fr">Version des faits du membre</span>, enter the member’s own account accurately.',
+          'Paste the link to the Veo or other camera recording in <span lang="fr">Hyperlien de la vidéo</span>. Enter the start and end times for each sequence under <span lang="fr">Début - fin de l’événement</span> (up to three sequences).',
           'Click <b lang="fr">Parcourir les fichiers</b> to attach the MP4 clip. Wait for the upload to finish.'
         ],
-        tip:'<b>File limit · 10,854 KB (about 10.6 MB) each.</b> For larger clips, use the link and timestamps. Check that the committee has access. If the match is private, share only the clip through a secure link.',
+        tip:'File limit · <b>10,854 KB</b> (about 10.6 MB) each. For larger clips, use the link and timestamps. Check that the committee has access. If the match is private, share only the clip through a secure link.',
         action:form},
       {id:'submit',title:'Sign and submit',nav:'Signature and submission',
         intro:'Only the club’s general manager, technical director, sporting director or competitions delegate may submit the form.',
@@ -481,39 +463,38 @@ function faqGuide(lang,competition) {
   };
   const cups = '&amp;competition=cups#step-5';
   return {
-    id:'faq', name:fr ? 'Aide aux clubs' : 'Club support', links:['creation','league','roster','lineup','playlab'],
+    id:'faq', name:fr ? 'Aide aux clubs' : 'Club support',
     title:fr ? 'Foire aux questions' : 'Frequently asked questions',
     intro:fr ? 'Cherchez un mot-clé ou choisissez une question. Chaque réponse vous ramène à la bonne étape du guide.' : 'Search by keyword or choose a question. Each answer links back to the step you need.',
     scope:fr ? 'Dépannage Spordle, jour de match, vidéos et discipline.' : 'Spordle troubleshooting, match day, video and discipline.',
-    source:fr ? 'Les liens Spordle ouvrent la documentation officielle. Pour toute question sur le dossier d’un membre, communiquez en privé avec votre club. Les consignes de compétition proviennent de Soccer Québec et du Guide des opérations de la LS PRO 2027.' : 'Spordle links open the official help articles. Contact your club privately about individual member records. Competition instructions come from Soccer Québec and the LS PRO 2027 Operations Guide.',
     steps:fr ? [
       {id:'registration',title:'Inscription et cahier dans Spordle ID',nav:'Spordle ID',qa:[
-        question('password', 'Mot de passe oublié ou code non reçu ?', 'À la connexion, vérifiez le courriel de votre compte. Choisissez <b>Mot de passe oublié ?</b> ou <b>Envoyer le code</b> selon l’écran. Gardez la fenêtre ouverte, vérifiez vos pourriels, puis utilisez <b>Renvoyer un code</b> au besoin. Entrez le code uniquement dans Spordle et choisissez un nouveau mot de passe.', 'spordle', '#step-1', 'Revenir à la connexion', 'password', null, 'connexion courriel oublié réinitialiser pas reçu spam'),
+        question('password', 'Mot de passe oublié ou code non reçu ?', 'À la connexion, vérifiez le courriel de votre compte. Choisissez Mot de passe oublié ? ou Envoyer le code selon l’écran. Gardez la fenêtre ouverte, vérifiez vos pourriels, puis utilisez Renvoyer un code au besoin. Entrez le code uniquement dans Spordle et choisissez un nouveau mot de passe.', 'spordle', '#step-1', 'Revenir à la connexion', 'password', null, 'connexion courriel oublié réinitialiser pas reçu spam'),
         question('locked', 'Spordle indique que mon compte est désactivé. Que faire ?', 'Cessez les tentatives de connexion. Écrivez à <a href="mailto:support@spordle.com">support@spordle.com</a> avec votre nom complet et l’adresse courriel du compte pour en demander la réactivation. Après la confirmation de Spordle, attendez 30 minutes avant de réessayer. Gardez votre mot de passe et vos codes confidentiels.', 'spordle', '#step-1', 'Revenir à la connexion', 'locked', null, 'compte bloqué verrouillé connexion refusée'),
-        question('id-access', 'Je suis connecté, mais je ne vois pas Gestion ou Équipes.', 'Vérifiez le club affiché, puis regardez sous <b>Plus → Gestion → Équipes</b>. Si le menu manque toujours, demandez à l’administrateur du club de vérifier votre organisation, votre rôle dans Spordle ID et les dates de validité de votre accès dans <b>Utilisateurs</b>.', 'spordle', '#step-1', 'Voir le menu Équipes', 'idRoles', null, 'droits permissions accès menu absent introuvable'),
+        question('id-access', 'Je suis connecté, mais je ne vois pas Gestion ou Équipes.', 'Vérifiez le club affiché, puis regardez sous Plus → Gestion → Équipes. Si le menu manque toujours, demandez à l’administrateur du club de vérifier votre organisation, votre rôle dans Spordle ID et les dates de validité de votre accès dans Utilisateurs.', 'spordle', '#step-1', 'Voir le menu Équipes', 'idRoles', null, 'droits permissions accès menu absent introuvable'),
         question('name', 'Que faut-il inscrire dans Nom d’équipe et Nom court ?', 'Le nom du club seulement, sans aucune modification. Pour AS Laval, écrivez <b>AS Laval</b> dans chacun des deux champs, y compris après un roulement. ' + teamNaming.fr.rule, 'spordle','#step-3','Voir l’exemple'),
         question('same-name', 'Comment distinguer deux équipes si elles ont le même nom ?', teamNaming.fr.display + ' Dans Spordle ID, vérifiez le numéro d’équipe et la catégorie. Sélectionnez la compétition et la division à l’inscription, sans les ajouter au nom.', 'spordle','#step-5','Choisir la compétition'),
         question('season', 'Je retrouve mon équipe en 2027. Quelle est la suite ?', 'Ouvrez la fiche avec le numéro bleu. Retirez tout ajout au nom du club dans les deux champs. Vérifiez la catégorie, les couleurs et le statut de la demande pour la compétition visée.', 'spordle','#step-5','Passer à l’inscription'),
         question('cup', 'Ma Coupe ne figure pas dans le menu. Où chercher ?', 'La Coupe du Québec senior et la Coupe des Maîtres partagent le même guide. Vérifiez que vous avez choisi 2027 dans Spordle ID et que le menu Ligue ou Tournoi correspond à votre invitation. Si la Coupe reste introuvable, confirmez les dates d’inscription avec Soccer Québec.', 'spordle',cups,'Voir l’inscription en Coupe', 'tournament'),
         question('receipt', 'J’ai reçu un accusé de réception. Mon équipe est-elle acceptée ?', 'L’accusé confirme l’envoi. Tant que la demande est en attente, inutile de la renvoyer. Soccer Québec communique sa décision dans les notifications de la fiche.', 'spordle','#step-5','Vérifier l’envoi', 'league'),
         question('member', 'Un joueur ou un membre du personnel est introuvable dans Spordle ID.', 'Vérifiez la saison et les listes de l’équipe. Si la personne n’y figure pas, ouvrez <b>Actions → Valider un membre</b> dans la fiche d’équipe. Entrez son numéro de membre dans Spordle ID. Le résultat peut signaler une inscription manquante, une catégorie d’âge incompatible ou une dispense non signée. Faites corriger le dossier par le registraire du club avant de reprendre l’ajout. Évitez de créer un deuxième profil.', 'spordle', '#step-6', 'Reprendre l’ajout au cahier', 'members', 'validateMember', 'joueur absent manquant bloqué entraîneur ajout impossible passeport validation'),
-        question('filter', 'Pourquoi un joueur que j’ai déjà ajouté disparaît-il de la recherche ?', 'Dans <b>+ Ajouter Joueur → Rechercher par nom</b>, décochez <b>Cacher les membres qui sont déjà dans l’équipe</b>, puis relancez la recherche. Si un avertissement jaune indique que le joueur figure déjà au cahier, vérifiez sa ligne dans le cahier avant tout nouvel ajout.', 'spordle', '#step-6', 'Revoir les listes', 'members', 'searchFilter', 'filtre résultats masqués doublon joueur introuvable recherche vide'),
+        question('filter', 'Pourquoi un joueur que j’ai déjà ajouté disparaît-il de la recherche ?', 'Dans + Ajouter Joueur → Rechercher par nom, décochez Cacher les membres qui sont déjà dans l’équipe, puis relancez la recherche. Si un avertissement jaune indique que le joueur figure déjà au cahier, vérifiez sa ligne dans le cahier avant tout nouvel ajout.', 'spordle', '#step-6', 'Revoir les listes', 'members', 'searchFilter', 'filtre résultats masqués doublon joueur introuvable recherche vide'),
         question('two-teams', 'Un joueur de notre club peut-il figurer sur deux listes actives ?', 'Non. Une seule équipe du club peut l’inscrire comme joueur actif. Pour une deuxième équipe, vérifiez si le règlement permet de l’ajouter comme joueur affilié.', 'spordle','#step-6','Vérifier les listes'),
         question('submit', 'Quand utiliser Soumettre pour approbation ?', 'Cette commande envoie le cahier d’équipe lorsque la compétition exige son approbation. Pour inscrire l’équipe à une compétition, utilisez d’abord Participer dans un(e) ligue/tournoi, puis Soumettre.', 'approval','#step-1','Soumettre le cahier pour approbation', 'rosterStatus'),
-        question('draft', 'Pourquoi le statut de l’équipe est-il revenu à Brouillon ?', 'Si vous avez soumis un cahier vide, l’ajout des premiers membres remet l’équipe au statut <b>Brouillon</b>. Terminez les ajouts et vérifiez le cahier. Si l’approbation est requise, choisissez <b>Actions → Soumettre pour approbation</b>. Vérifiez ensuite le statut <b>En attente d’approbation</b>. L’inscription à la compétition reste une démarche distincte.', 'approval', '#step-1', 'Voir les boutons d’approbation', 'rosterStatus'),
+        question('draft', 'Pourquoi le statut de l’équipe est-il revenu à Brouillon ?', 'Si vous avez soumis un cahier vide, l’ajout des premiers membres remet l’équipe au statut Brouillon. Terminez les ajouts et vérifiez le cahier. Si l’approbation est requise, choisissez <b>Actions → Soumettre pour approbation</b>. Vérifiez ensuite le statut En attente d’approbation. L’inscription à la compétition reste une démarche distincte.', 'approval', '#step-1', 'Voir les boutons d’approbation', 'rosterStatus'),
         question('roster-lock', 'Je ne peux plus modifier le cahier ou le soumettre pour approbation.', 'Vérifiez la saison et le statut de l’équipe. Si la demande est déjà <b>En attente d’approbation</b>, suivez son traitement. Sinon, relevez le message exact et demandez au registraire du club de vérifier vos droits et les dates de verrouillage. Spordle ID permet de fixer des dates distinctes pour les modifications du cahier et pour les demandes d’approbation. Gardez la fiche existante.', 'approval', '#step-4', 'Vérifier le statut de l’équipe', 'rosterStatus', null, 'cahier verrouillé bloqué impossible soumettre envoi bouton absent date limite'),
-        question('validation', 'Pourquoi un X rouge apparaît-il à côté de mon équipe ?', 'Dans la colonne <b>En attente de validation</b>, le X rouge signale des renseignements manquants. Dans la fenêtre des avertissements, ouvrez la flèche à droite de chaque ligne. Faites compléter les éléments indiqués en rouge. Si vous avez contourné les validations, soumettez à nouveau le cahier après la correction.', 'approval', '#step-2', 'Voir les avertissements', 'rosterStatus', null, 'croix rouge bloqué soumettre erreur impossible refusé'),
+        question('validation', 'Pourquoi un X rouge apparaît-il à côté de mon équipe ?', 'Dans la colonne En attente de validation, le X rouge signale des renseignements manquants. Dans la fenêtre des avertissements, ouvrez la flèche à droite de chaque ligne. Faites compléter les éléments indiqués en rouge. Si vous avez contourné les validations, soumettez à nouveau le cahier après la correction.', 'approval', '#step-2', 'Voir les avertissements', 'rosterStatus', null, 'croix rouge bloqué soumettre erreur impossible refusé'),
         question('inactive', 'L’équipe est approuvée, mais un membre reste inactif. Pourquoi ?', 'Vérifiez la dernière page du cahier. Si la personne est <b>En attente de validation</b>, un renseignement peut manquer à son profil même si elle compte dans le total de l’équipe. Faites vérifier le dossier par le registraire du club. Si les validations ont été contournées, soumettez le cahier corrigé et vérifiez le statut individuel avant de sélectionner la personne pour un match.', 'approval', '#step-2', 'Vérifier le statut du membre', 'rosterStatus'),
         question('cancel', 'Comment retirer ma demande d’approbation ?', 'Dans le menu Actions de l’équipe, sélectionnez Annuler l’approbation. Confirmez le retrait dans la fenêtre qui s’ouvre.', 'approval','#cancel','Voir les deux boutons', 'rosterStatus')
       ]},
       {id:'play',title:'Accès et alignement dans Spordle Play',nav:'Spordle Play',qa:[
         question('platforms', 'Quelle est la différence entre ID, Page et Play ?', 'Le club gère les équipes et les membres dans Spordle ID. Spordle Page affiche l’horaire et le classement. Le personnel autorisé confirme l’alignement du match dans Spordle Play.', 'play','#step-1','Accéder à Play'),
-        question('play-access', 'Je ne vois pas Spordle Play ou mon équipe. Qui peut vérifier mon accès ?', 'Dans <b>Mon compte Spordle → Admin</b>, cherchez <b>Spordle Play → Gérer</b>. Si vous pouvez ouvrir Play, vérifiez le sport et la saison. Si la carte ou l’équipe manque, demandez au club de vérifier que votre profil figure au cahier de cette équipe comme membre du personnel de banc pour cette saison.', 'play', '#step-1', 'Revoir l’accès à Play', 'playRoles', null, 'droits connexion rôle permissions entraîneur équipe absente compte'),
-        question('game', 'Le bouton Entraîneurs ouvre mon profil. Comment retrouver le match ?', 'Relevez le numéro du match dans <b>Spordle Page</b>. Dans Play, vérifiez la saison, ouvrez <b>Matchs</b> et cherchez ce numéro. Vérifiez les filtres de date et d’équipe. Ouvrez la rencontre, puis <b>Sommaire → Alignements d’équipe</b>. Confirmez l’adversaire et le côté local ou visiteur.', 'play', '#step-2', 'Ouvrir la feuille de match', 'shortcut', null, 'match absent introuvable calendrier horaire mauvais match feuille'),
-        question('lineup', 'Un joueur ou un membre du personnel manque sur la feuille de match.', 'Vérifiez le numéro du match, la saison et le côté <b>Local</b> ou <b>Visiteur</b>. Si le nom est absent de la liste, faites vérifier le cahier et le statut du membre dans Spordle ID par votre club. Si le nom est visible, vérifiez plutôt si sa case est cochée pour cette rencontre.', 'spordle', '#step-6', 'Vérifier le cahier dans ID', 'lineup', null, 'joueur absent introuvable manquant alignement personnel entraîneur'),
-        question('attendance', 'Le joueur a confirmé sa présence. Fait-il partie de l’alignement ?', 'La confirmation indique sa disponibilité. Dans <b>Feuille de match</b>, cochez la case du joueur admissible qui participera au match et vérifiez le compteur. Les icônes de présence sont offertes avec Équipe Premium. Vous pouvez faire vos choix manuellement même si aucune icône ne s’affiche.', 'play', '#step-3', 'Vérifier la sélection', 'lineup', null, 'présent confirmé non coché icône absent case'),
-        question('jersey', 'J’ai changé un numéro de chandail. Pourquoi l’ancien revient-il au match suivant ?', 'Une modification dans Play vaut pour la rencontre en cours. Pour les prochains matchs, demandez au club d’ouvrir la fiche d’équipe dans <b>Spordle ID → Actions → Modifier le cahier d’équipe</b>. Vérifiez <b># Domicile</b> et <b># Visiteur</b>, puis cliquez sur <b>Enregistrer</b>. Vérifiez aussi la feuille de chaque match.', 'spordle', '#step-6', 'Voir la vidéo du cahier', 'members', null, 'maillot numéro chandail dossard uniforme'),
-        question('sign', 'Pourquoi le bouton Signer est-il grisé ?', 'Au bas de votre liste, lisez <b>Exigences d’alignement</b>. Vérifiez les cases des joueurs et des gardiens qui participeront au match, puis les compteurs. L’encadré disparaît quand toutes les exigences affichées sont remplies. Si <b>Signer</b> reste inactif, faites vérifier votre rôle par le club.', 'play', '#step-3', 'Vérifier les exigences', 'lineup', null, 'bouton bloqué grisé signature impossible signer gardien désactivé'),
+        question('play-access', 'Je ne vois pas Spordle Play ou mon équipe. Qui peut vérifier mon accès ?', 'Dans Mon compte Spordle → Admin, cherchez <b>Spordle Play → Gérer</b>. Si vous pouvez ouvrir Play, vérifiez le sport et la saison. Si la carte ou l’équipe manque, demandez au club de vérifier que votre profil figure au cahier de cette équipe comme membre du personnel de banc pour cette saison.', 'play', '#step-1', 'Revoir l’accès à Play', 'playRoles', null, 'droits connexion rôle permissions entraîneur équipe absente compte'),
+        question('game', 'Le bouton Entraîneurs ouvre mon profil. Comment retrouver le match ?', 'Relevez le numéro du match dans Spordle Page. Dans Play, vérifiez la saison, ouvrez Matchs et cherchez ce numéro. Vérifiez les filtres de date et d’équipe. Ouvrez la rencontre, puis <b>Sommaire → Alignements d’équipe</b>. Confirmez l’adversaire et le côté local ou visiteur.', 'play', '#step-2', 'Ouvrir la feuille de match', 'shortcut', null, 'match absent introuvable calendrier horaire mauvais match feuille'),
+        question('lineup', 'Un joueur ou un membre du personnel manque sur la feuille de match.', 'Vérifiez le numéro du match, la saison et le côté Local ou Visiteur. Si le nom est absent de la liste, faites vérifier le cahier et le statut du membre dans Spordle ID par votre club. Si le nom est visible, vérifiez plutôt si sa case est cochée pour cette rencontre.', 'spordle', '#step-6', 'Vérifier le cahier dans ID', 'lineup', null, 'joueur absent introuvable manquant alignement personnel entraîneur'),
+        question('attendance', 'Le joueur a confirmé sa présence. Fait-il partie de l’alignement ?', 'La confirmation indique sa disponibilité. Dans Feuille de match, cochez la case du joueur admissible qui participera au match et vérifiez le compteur. Les icônes de présence sont offertes avec Équipe Premium. Vous pouvez faire vos choix manuellement même si aucune icône ne s’affiche.', 'play', '#step-3', 'Vérifier la sélection', 'lineup', null, 'présent confirmé non coché icône absent case'),
+        question('jersey', 'J’ai changé un numéro de chandail. Pourquoi l’ancien revient-il au match suivant ?', 'Une modification dans Play vaut pour la rencontre en cours. Pour les prochains matchs, demandez au club d’ouvrir la fiche d’équipe dans Spordle ID → Actions → Modifier le cahier d’équipe. Vérifiez # Domicile et # Visiteur, puis cliquez sur Enregistrer. Vérifiez aussi la feuille de chaque match.', 'spordle', '#step-6', 'Voir la vidéo du cahier', 'members', null, 'maillot numéro chandail dossard uniforme'),
+        question('sign', 'Pourquoi le bouton Signer est-il grisé ?', 'Au bas de votre liste, lisez <b>Exigences d’alignement</b>. Vérifiez les cases des joueurs et des gardiens qui participeront au match, puis les compteurs. L’encadré disparaît quand toutes les exigences affichées sont remplies. Si Signer reste inactif, faites vérifier votre rôle par le club.', 'play', '#step-3', 'Vérifier les exigences', 'lineup', null, 'bouton bloqué grisé signature impossible signer gardien désactivé'),
         question('saved', 'J’ai cliqué sur Sauvegarder. L’alignement est-il signé ?', 'La sauvegarde des choix conserve le travail en cours. Cliquez sur Signer, tracez votre signature et sauvegardez-la. Vérifiez la mention Signé pour votre équipe.', 'play','#step-4','Confirmer la signature', 'lineup')
       ]},
       {id:'day',title:'Le jour du match en LS PRO',nav:'Jour de match',qa:[
@@ -531,32 +512,32 @@ function faqGuide(lang,competition) {
       ]}
     ] : [
       {id:'registration',title:'Spordle ID registration and rosters',nav:'Spordle ID',qa:[
-        question('password', 'Forgot your password or never received the code?', 'Check the email address you use for Spordle. Select <b>Forgot Password</b> or <b>Send Code</b>, depending on the screen. Keep that window open and check your junk folder. Use <b>Resend Code</b> if needed. Enter the code only in Spordle and choose a new password.', 'spordle', '#step-1', 'Return to the login step', 'password', null, 'login log in sign in reset email missing spam'),
+        question('password', 'Forgot your password or never received the code?', 'Check the email address you use for Spordle. Select Forgot Password or Send Code, depending on the screen. Keep that window open and check your junk folder. Use Resend Code if needed. Enter the code only in Spordle and choose a new password.', 'spordle', '#step-1', 'Return to the login step', 'password', null, 'login log in sign in reset email missing spam'),
         question('locked', 'Spordle says my account is locked or disabled. What now?', 'Stop trying to log in. Email <a href="mailto:support@spordle.com">support@spordle.com</a> with your full name and account email address to request reactivation. After Spordle confirms reactivation, wait 30 minutes before trying again. Keep your password and codes private.', 'spordle', '#step-1', 'Return to the login step', 'password', null, 'blocked account login deactivated'),
-        question('id-access', 'I’m logged in. Why can’t I see Manage or Teams?', 'Check the club shown in Spordle ID. If <b>Manage</b> is hidden, look under <b>More → Manage → Teams</b>. If you still can’t see the menu, ask your club administrator to check the organization, role and access dates for your account under <b>Users</b>.', 'spordle', '#step-1', 'Find the Teams menu', 'idRoles', null, 'permissions access missing menu'),
+        question('id-access', 'I’m logged in. Why can’t I see Manage or Teams?', 'Check the club shown in Spordle ID. If Manage is hidden, look under More → Manage → Teams. If you still can’t see the menu, ask your club administrator to check the organization, role and access dates for your account under Users.', 'spordle', '#step-1', 'Find the Teams menu', 'idRoles', null, 'permissions access missing menu'),
         question('name', 'What belongs in Team name and Short name?', 'Only the club name, exactly as written. For AS Laval, enter <b>AS Laval</b> in both fields, including after a rollover. ' + teamNaming.en.rule, 'spordle','#step-3','See the example'),
         question('same-name', 'How can I tell teams apart if their names are identical?', teamNaming.en.display + ' In Spordle ID, check the team number and category. Select the competition and division when you request entry. Keep both out of the name.', 'spordle','#step-5','Choose the competition'),
         question('season', 'I found our team in the 2027 list. What comes next?', 'Open the record using the blue team number. Remove any extra text from both name fields. Check the category, kit colours and entry status for your competition.', 'spordle','#step-5','Go to competition entry'),
         question('cup', 'My Cup is missing from the menu. Where should I look?', 'The Coupe du Québec senior and Coupe des Maîtres share one guide. Select 2027 in Spordle ID, then check whether your invitation points to League or Tournament. If the Cup is still missing, confirm the registration dates with Soccer Québec.', 'spordle',cups,'See the Cup instructions', 'tournament'),
         question('receipt', 'I received a confirmation. Has my team been accepted?', 'A receipt means the entry reached Soccer Québec. Leave a pending request in place and check the team notifications for the decision.', 'spordle','#step-5','Check your entry', 'league'),
         question('member', 'I can’t find a player or staff member in Spordle ID.', 'Check the season and the team’s existing lists. If the person is missing, open the team record and choose <b>Actions → Validate a member</b>. Enter their member number in Spordle ID. Look for a missing registration, an age category mismatch or an unsigned waiver. Ask the club registrar to resolve the issue before trying again. Avoid creating a duplicate profile.', 'spordle', '#step-6', 'Return to the roster', 'roster', 'validateMember', 'missing player coach search blocked passport cannot add'),
-        question('filter', 'Why is a player I already added missing from search results?', 'Under <b>+ Add player → Search by name</b>, clear the filter that hides members already on this team. Search again. A yellow warning can mean the player is already on the roster. Check the existing entry before adding anyone.', 'spordle', '#step-6', 'Review the lists', 'roster', 'searchFilter', 'filter duplicate search empty results hidden'),
+        question('filter', 'Why is a player I already added missing from search results?', 'Under + Add player → Search by name, clear the filter that hides members already on this team. Search again. A yellow warning can mean the player is already on the roster. Check the existing entry before adding anyone.', 'spordle', '#step-6', 'Review the lists', 'roster', 'searchFilter', 'filter duplicate search empty results hidden'),
         question('two-teams', 'Can a player be on two active rosters at our club?', 'No. Only one team at your club may list the player as active. Check the competition rules to see whether a second team may add that player as an affiliate.', 'spordle','#step-6','Check the lists'),
         question('submit', 'When do I use Submit for approval?', 'This sends your roster for review when the competition requires it. To enter the competition itself, choose Participate in a league/tournament and then Submit.', 'approval','#step-1','Submit the roster for approval', 'approval'),
-        question('draft', 'Why is our team back in Draft after we added players?', 'If you submitted an empty roster, adding the first members returns the team to <b>Draft</b>. Finish the roster and check both lists. If approval is required, choose <b>Actions → Submit for approval</b>, then check for <b>Pending approval</b>. Competition entry is a separate request.', 'approval', '#step-1', 'See the approval buttons', 'approval'),
+        question('draft', 'Why is our team back in Draft after we added players?', 'If you submitted an empty roster, adding the first members returns the team to Draft. Finish the roster and check both lists. If approval is required, choose <b>Actions → Submit for approval</b>, then check for Pending approval. Competition entry is a separate request.', 'approval', '#step-1', 'See the approval buttons', 'approval'),
         question('roster-lock', 'I can’t edit the roster or submit it for approval.', 'Check the season and team status. If the request is already <b>Pending approval</b>, track the existing request. Otherwise, note the exact message and ask your club registrar to check your permissions and the lock dates. Spordle ID allows separate deadlines for editing a roster and submitting it for approval. Keep the existing team record.', 'approval', '#step-4', 'Check the team status', 'rosterStatus', null, 'cannot edit submit roster locked blocked unable button missing deadline'),
-        question('validation', 'Why is there a red X next to my team?', 'A red X in <b>Pending validation</b> indicates missing information. In the warning window, expand each alert using the arrow on its right. Have the items shown in red completed. If you bypassed validation, resubmit the roster once the records are complete.', 'approval', '#step-2', 'See the warnings', 'approval', null, 'red cross error blocked unable submit warning'),
+        question('validation', 'Why is there a red X next to my team?', 'A red X in Pending validation indicates missing information. In the warning window, expand each alert using the arrow on its right. Have the items shown in red completed. If you bypassed validation, resubmit the roster once the records are complete.', 'approval', '#step-2', 'See the warnings', 'approval', null, 'red cross error blocked unable submit warning'),
         question('inactive', 'The team is approved. Why is one member still inactive?', 'Check the last page of the roster. A member marked <b>Pending validation</b> may still have an incomplete profile even if the team total includes them. Ask your club registrar to check the record. If validation was bypassed, resubmit the corrected roster and verify the individual’s status before selecting them for a game.', 'approval', '#step-2', 'Check member status', 'approval'),
         question('cancel', 'How do I withdraw an approval request?', 'Open the team’s Actions menu and select Cancel approval. Confirm the withdrawal in the window that opens.', 'approval','#cancel','See both buttons', 'approval')
       ]},
       {id:'play',title:'Spordle Play access and lineups',nav:'Spordle Play',qa:[
         question('platforms', 'What is the difference between ID, Page and Play?', 'Clubs manage teams and members in Spordle ID. Spordle Page shows schedules and standings. Authorized staff confirm the lineup for each game in Spordle Play.', 'play','#step-1','Open Play'),
-        question('play-access', 'Why can’t I see Spordle Play or my team?', 'Look under <b>My Spordle Account → Admin</b> for <b>Spordle Play → Manage</b>. If you can open Play, check the sport and season. If the card or team is missing, ask your club to confirm that your profile appears as bench staff on this team’s roster for the season.', 'play', '#step-1', 'Review Play access', 'playRoles', null, 'role permissions coach missing access login'),
-        question('game', 'Coaches opens my profile. How do I find the game?', 'Note the game number in <b>Spordle Page</b>. In Play, check the season, open <b>Games</b> and search for that number. Check the date and team filters. Open the game and choose <b>Summary → Team Lineups</b>. Verify the opponent and your Home or Away side.', 'play', '#step-2', 'Open the scoresheet', 'shortcut', null, 'missing match game schedule wrong scoresheet'),
-        question('lineup', 'A player or staff member is missing from the scoresheet.', 'Check the game number, season and your <b>Home</b> or <b>Away</b> side. If the name is missing from the list, ask your club to check the roster and the person’s status in Spordle ID. If you see the name, check whether the person is selected for this game.', 'spordle', '#step-6', 'Check the roster in ID', 'lineup', null, 'player missing lineup coach cannot find'),
-        question('attendance', 'A player confirmed attendance. Are they in the lineup?', 'The attendance icon shows availability. Under <b>Scoresheet</b>, tick the box for each eligible player taking part and check the count. Attendance icons are a Team Premium feature. You can select participants manually even if the icons are missing.', 'play', '#step-3', 'Check selections', 'lineup', null, 'going confirmed not checked icon checkbox missing'),
-        question('jersey', 'Why did the old jersey number come back for the next game?', 'Changes in Play apply to one game. For future games, ask your club to open the team record in <b>Spordle ID → Actions → Edit roster</b>. Check both the home and away jersey numbers and click <b>Save</b>. Check each game’s scoresheet as well.', 'spordle', '#step-6', 'Watch the roster video', 'roster', null, 'shirt jersey numbers kit'),
-        question('sign', 'Why is the Sign button greyed out?', 'Read <b>Lineup Requirements</b> below your list. Check the selection boxes for participating players and goalkeepers, then the counts. The box disappears once all displayed requirements are met. If <b>Sign</b> is still disabled, ask your club to check your role.', 'play', '#step-3', 'Review requirements', 'lineup', null, 'sign button disabled grayed out greyed out cannot sign blocked goalkeeper'),
+        question('play-access', 'Why can’t I see Spordle Play or my team?', 'Look under My Spordle Account → Admin for <b>Spordle Play → Manage</b>. If you can open Play, check the sport and season. If the card or team is missing, ask your club to confirm that your profile appears as bench staff on this team’s roster for the season.', 'play', '#step-1', 'Review Play access', 'playRoles', null, 'role permissions coach missing access login'),
+        question('game', 'Coaches opens my profile. How do I find the game?', 'Note the game number in Spordle Page. In Play, check the season, open Games and search for that number. Check the date and team filters. Open the game and choose <b>Summary → Team Lineups</b>. Verify the opponent and your Home or Away side.', 'play', '#step-2', 'Open the scoresheet', 'shortcut', null, 'missing match game schedule wrong scoresheet'),
+        question('lineup', 'A player or staff member is missing from the scoresheet.', 'Check the game number, season and your Home or Away side. If the name is missing from the list, ask your club to check the roster and the person’s status in Spordle ID. If you see the name, check whether the person is selected for this game.', 'spordle', '#step-6', 'Check the roster in ID', 'lineup', null, 'player missing lineup coach cannot find'),
+        question('attendance', 'A player confirmed attendance. Are they in the lineup?', 'The attendance icon shows availability. Under Scoresheet, tick the box for each eligible player taking part and check the count. Attendance icons are a Team Premium feature. You can select participants manually even if the icons are missing.', 'play', '#step-3', 'Check selections', 'lineup', null, 'going confirmed not checked icon checkbox missing'),
+        question('jersey', 'Why did the old jersey number come back for the next game?', 'Changes in Play apply to one game. For future games, ask your club to open the team record in Spordle ID → Actions → Edit roster. Check both the home and away jersey numbers and click Save. Check each game’s scoresheet as well.', 'spordle', '#step-6', 'Watch the roster video', 'roster', null, 'shirt jersey numbers kit'),
+        question('sign', 'Why is the Sign button greyed out?', 'Read <b>Lineup Requirements</b> below your list. Check the selection boxes for participating players and goalkeepers, then the counts. The box disappears once all displayed requirements are met. If Sign is still disabled, ask your club to check your role.', 'play', '#step-3', 'Review requirements', 'lineup', null, 'sign button disabled grayed out greyed out cannot sign blocked goalkeeper'),
         question('saved', 'I clicked Save. Is my lineup signed?', 'Saving your selections keeps your work in progress. Click Sign, draw your signature and save it. Check that your team’s status reads Signed.', 'play','#step-4','Confirm your signature', 'lineup')
       ]},
       {id:'day',title:'LS PRO match day',nav:'Match day',qa:[
