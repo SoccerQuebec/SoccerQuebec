@@ -1,10 +1,18 @@
 # LS PRO · Soccer Québec
 
-[Guides des clubs / Club guides · 2027](https://soccerquebec.github.io/SoccerQuebec/)
+[Espace clubs / Club hub · 2027](https://soccerquebec.github.io/SoccerQuebec/)
 
-Choisissez votre guide et votre langue. Pour l’inscription, les Ligues 1, 2, 3 et Espoirs partagent un parcours. La Coupe du Québec senior et la Coupe des Maîtres en partagent un autre.
+## [Documents LS PRO / League documents](https://soccerquebec.github.io/SoccerQuebec/#documents)
 
-Choose a guide in either language. All LS PRO divisions follow one registration process. The Coupe du Québec senior and Coupe des Maîtres share the other.
+Le guide des opérations et les cartons de substitution sont des PDF en français. Les liens vers ces fichiers et les logos s’ouvrent dans SharePoint avec un compte autorisé. Les règlements de 2027 seront ajoutés dès leur publication.
+
+The operations guide and substitution cards are French PDFs. Access to the files and logos requires an authorized SharePoint account. The 2027 rules will be linked here once published.
+
+## [Guides pratiques / How-to guides](https://soccerquebec.github.io/SoccerQuebec/#guides)
+
+Les guides et la FAQ sont accessibles sans connexion. Choisissez votre guide et votre langue. Pour l’inscription, les Ligues 1, 2, 3 et Espoirs partagent un parcours. La Coupe du Québec senior et la Coupe des Maîtres en partagent un autre.
+
+The guides and FAQ are open to everyone. Choose a guide in either language. All LS PRO divisions follow one registration process. The Coupe du Québec senior and Coupe des Maîtres share the other.
 
 | Guide | Français | English |
 | --- | --- | --- |
@@ -42,18 +50,11 @@ La demande d’approbation du cahier est distincte de l’inscription à la comp
 
 Requesting roster approval is separate from entering a competition. The guide shows how to [review warnings](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=en#step-2), [check the team’s status](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=en#step-4) and, if needed, [withdraw the request](https://soccerquebec.github.io/SoccerQuebec/?guide=approval&lang=en#cancel).
 
-## Dépannage Spordle / Spordle troubleshooting
+## FAQ
 
-Dans la [FAQ](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr), recherchez un mot ou ouvrez directement une réponse. Le bouton **Copier le lien** permet de partager cette réponse. La recherche reste sur votre appareil. Gardez les renseignements personnels dans Spordle.
+Depuis la page d’accueil, ouvrez la [FAQ](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr) et recherchez un sujet. Le bouton **Copier le lien** permet de partager cette réponse. La recherche reste sur votre appareil. Gardez les renseignements personnels dans Spordle.
 
-Use the [FAQ](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en) to find a topic, then use **Copy link** to share the answer. Search stays on your device. Keep personal information in Spordle.
-
-| Français | English |
-| --- | --- |
-| [Membre introuvable dans ID](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr#issue-member) | [Missing member in ID](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en#issue-member) |
-| [Cahier revenu à Brouillon](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr#issue-draft) | [Roster back in Draft](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en#issue-draft) |
-| [Accès à Spordle Play](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr#issue-play-access) | [Spordle Play access](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en#issue-play-access) |
-| [Bouton Signer grisé](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=fr#issue-sign) | [Sign button disabled](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en#issue-sign) |
+Open the [FAQ](https://soccerquebec.github.io/SoccerQuebec/?guide=faq&lang=en) from the home page to find a topic, then use **Copy link** to share the answer. Search stays on your device. Keep personal information in Spordle.
 
 ## Discipline
 
@@ -74,6 +75,8 @@ An authorized club official submits the [member’s statement form (French)](htt
 - Les polices Poppins et Saira Condensed sont fournies avec leurs licences SIL Open Font License dans `assets/fonts/`.
 
 ## Maintenance
+
+The document links are in the homepage section with the ID `documents` in `index.html`. Use links to the approved files only. Check access in a signed-out browser and keep the notice in both languages accurate. When the 2027 rules are released, replace the non-interactive “À venir” item with the final link.
 
 Keep question keys and step IDs in sync across languages in `guide-data.js` and `topics.js`. The screenshot callouts, localized video titles and transcripts are in `media.js`. Each clip uses a text play button with no poster image. Keep private source recordings, roster information, account details, test files and original documents out of this public repository.
 

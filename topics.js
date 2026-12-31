@@ -48,7 +48,7 @@ function approvalGuide(lang) {
     hint:fr ? 'Les captures de Spordle montrent où cliquer. Sélectionnez une image pour l’agrandir.' : 'Select a screenshot to enlarge it. The French labels below match the original Spordle screens.',
     finish:fr ? 'Vous avez terminé la vérification. Consultez le statut de l’équipe dans Spordle ID pour connaître la décision.' : 'Checklist complete. Check the team’s status in Spordle ID for the decision.',
     steps:fr ? [
-      {id:'submit', help:['draft','roster-lock','submit'], nav:'Soumettre l’équipe', title:'Demander l’approbation du cahier d’équipe',
+      {id:'submit', nav:'Soumettre l’équipe', title:'Demander l’approbation du cahier d’équipe',
         intro:'Lorsque votre association a terminé d’ajouter les <a href="?guide=spordle&amp;lang=fr#step-6">joueurs, officiels d’équipe et joueurs affiliés</a>, elle peut soumettre l’équipe à son organisation régionale.',
         items:[
           'Dans le profil de l’équipe concernée, cliquez sur Actions. Vous pouvez aussi ouvrir Gestion → Équipes, cliquer sur la ligne de l’équipe au statut Brouillon pour ouvrir le panneau latéral droit, puis cliquer sur Actions.',
@@ -61,7 +61,7 @@ function approvalGuide(lang) {
         ],
         tip:'Vous pouvez soumettre une équipe avant d’ajouter les joueurs et le personnel de banc. Son statut reviendra toutefois à <b>Brouillon</b> dès que vous ajouterez des membres au cahier d’équipe.'
       },
-      {id:'check', help:['validation','inactive'], nav:'Vérifier l’envoi', title:'Vérifier l’envoi et les renseignements manquants',
+      {id:'check', nav:'Vérifier l’envoi', title:'Vérifier l’envoi et les renseignements manquants',
         intro:'Si tous les joueurs et officiels d’équipe sont conformes, aucune autre fenêtre ne s’affiche. La demande est envoyée directement à votre organisation régionale.',
         items:[
           'Si une fenêtre signale des données incomplètes, cliquez sur la flèche à droite de chaque avertissement. La liste des membres concernés s’affiche et les renseignements manquants sont indiqués en rouge.',
@@ -88,7 +88,7 @@ function approvalGuide(lang) {
         tip:'Le <b>X rouge</b> dans la colonne En attente de validation indique que des renseignements manquent pour certains membres de l’équipe. <a href="#step-2">Revoir les avertissements</a>.'
       }
     ] : [
-      {id:'submit', help:['draft','roster-lock','submit'], nav:'Submit the team', title:'Request roster approval',
+      {id:'submit', nav:'Submit the team', title:'Request roster approval',
         intro:'Once your association has added the <a href="?guide=spordle&amp;lang=en#step-6">players, team officials and affiliated players</a>, it can submit the team to its regional organization.',
         items:[
           'Open the team profile and click Actions. You can also open Manage → Teams (Gestion → Équipes). Click the row for the team in Draft (Brouillon) to open the right-hand panel, then click Actions.',
@@ -101,7 +101,7 @@ function approvalGuide(lang) {
         ],
         tip:'You can submit a team before adding players and bench staff. The team will return to <b>Draft</b> (Brouillon) as soon as you add members to the roster.'
       },
-      {id:'check', help:['validation','inactive'], nav:'Check the submission', title:'Check the submission and any missing information',
+      {id:'check', nav:'Check the submission', title:'Check the submission and any missing information',
         intro:'If all players and team officials meet the requirements, no further window appears. Your request goes directly to your regional organization.',
         items:[
           'If a warning appears, click the arrow on the right of each alert. Spordle lists the members concerned and shows missing information in red.',
@@ -166,7 +166,7 @@ function playGuide(lang) {
     portal:[fr ? 'Mon compte Spordle' : 'My Spordle Account',account],
     finish:fr ? 'Dernière vérification dans Spordle Play – votre côté de la feuille doit indiquer « Signé » pour ce match.' : 'One last check in Spordle Play — your side of the scoresheet should show “Signed” for this game.',
     steps: fr ? [
-      {id:'access', help:['play-access','password'], title:'Accéder à Spordle Play',nav:'Accès et rôle',
+      {id:'access', title:'Accéder à Spordle Play',nav:'Accès et rôle',
         items:[
           'Connectez-vous à Mon compte Spordle avec le compte lié à votre équipe.',
           'Dans la section Admin, repérez Spordle Play et cliquez sur <b>Gérer</b>. Choisissez le soccer et la saison de la rencontre.',
@@ -174,7 +174,7 @@ function playGuide(lang) {
         ],
         movies:['lineup']
       },
-      {id:'game', help:['game'], title:'Ouvrir la bonne feuille de match',nav:'Match et feuille',
+      {id:'game', title:'Ouvrir la bonne feuille de match',nav:'Match et feuille',
         items:[
           'Ouvrez Matchs. Filtrez la liste par date, équipe ou numéro de match. Vérifiez l’adversaire, le terrain et l’heure.',
           'Cliquez sur le match. Dans Sommaire, sélectionnez <b>Alignements d’équipe</b> à droite pour ouvrir Feuille de match.',
@@ -183,7 +183,7 @@ function playGuide(lang) {
         tip:'Vous consultez déjà l’horaire dans Spordle Page ? Connectez-vous, ouvrez la rencontre, notez son numéro et cliquez sur Entraîneurs. Si Play ouvre votre profil, recherchez le numéro dans Matchs.',
         action:['Ouvrir Spordle Page',page]
       },
-      {id:'selection', help:['lineup','attendance','jersey'], title:'Choisir les participants',nav:'Joueurs et personnel',
+      {id:'selection', title:'Choisir les participants',nav:'Joueurs et personnel',
         items:[
           'Cochez les joueurs et les gardiens qui participeront à la rencontre. Les icônes de présence indiquent la disponibilité. Vérifiez les cases de sélection une à une.',
           'Sélectionnez le personnel de banc présent. Vérifiez l’admissibilité de chaque personne, les positions et les numéros de chandail portés pour ce match.',
@@ -191,7 +191,7 @@ function playGuide(lang) {
         ],
         tip:'Si une personne manque au cahier d’équipe, demandez au club de vérifier son dossier dans <a href="?guide=spordle&amp;lang=fr#step-6">Spordle ID</a>.'
       },
-      {id:'signature', help:['sign','saved'], title:'Signer et vérifier la confirmation',nav:'Signature',
+      {id:'signature', title:'Signer et vérifier la confirmation',nav:'Signature',
         items:[
           'Relisez l’alignement. Lorsque toutes les exigences sont remplies, la personne autorisée clique sur <b>Signer</b>.',
           'Tracez votre signature. Utilisez Effacer pour recommencer au besoin, puis cliquez sur Sauvegarder dans la fenêtre de signature.',
@@ -200,7 +200,7 @@ function playGuide(lang) {
         tip:'Cette signature vaut pour ce match seulement. Pour un match de la LS PRO, préparez ensuite les <a href="?guide=matchday&amp;lang=fr#step-1">trois copies de la feuille</a>.'
       }
     ] : [
-      {id:'access', help:['play-access','password'], title:'Open Spordle Play',nav:'Access and role',
+      {id:'access', title:'Open Spordle Play',nav:'Access and role',
         items:[
           'Sign in to My Spordle Account with the account linked to your team.',
           'Under Admin, find Spordle Play and click <b>Manage</b>. Choose soccer and the season for your game.',
@@ -208,7 +208,7 @@ function playGuide(lang) {
         ],
         movies:['lineup']
       },
-      {id:'game', help:['game'], title:'Open the correct scoresheet',nav:'Game and scoresheet',
+      {id:'game', title:'Open the correct scoresheet',nav:'Game and scoresheet',
         items:[
           'Open Games. Filter by date, team or game number. Check the opponent, field and kickoff time.',
           'Open the game. Under Summary, select <b>Team Lineups</b> on the right to open the Scoresheet tab.',
@@ -217,7 +217,7 @@ function playGuide(lang) {
         tip:'Already looking at the schedule on Spordle Page? Sign in, open the game, note its number and click Coaches. If Play opens your profile, search for that number under Games.',
         action:['Open Spordle Page',page]
       },
-      {id:'selection', help:['lineup','attendance','jersey'], title:'Select the participants',nav:'Players and staff',
+      {id:'selection', title:'Select the participants',nav:'Players and staff',
         items:[
           'Select the players and goalkeepers who will take part. Attendance icons show availability. Check each selection box yourself.',
           'Select the bench staff attending the game. Confirm eligibility, positions and the jersey numbers worn for this game.',
@@ -225,7 +225,7 @@ function playGuide(lang) {
         ],
         tip:'If someone is missing from the team roster, ask your club to check their record in <a href="?guide=spordle&amp;lang=en#step-6">Spordle ID</a>.'
       },
-      {id:'signature', help:['sign','saved'], title:'Sign and check the confirmation',nav:'Signature',
+      {id:'signature', title:'Sign and check the confirmation',nav:'Signature',
         items:[
           'Review your lineup. Once all requirements are met, the authorized signer clicks <b>Sign</b>.',
           'Draw your signature. Use Clear to start again if needed, then click Save in the signature window.',
@@ -279,7 +279,7 @@ function matchGuide(lang) {
     scope:fr ? 'LS PRO seulement. En Coupe du Québec ou en Coupe des Maîtres, suivez les directives de Soccer Québec pour la rencontre.' : 'LS PRO only. For the Coupe du Québec or Coupe des Maîtres, follow Soccer Québec’s instructions for your game.',
     finish:fr ? 'Vérifications terminées. Conservez les documents de match dans l’espace sécurisé du club.' : 'Checks complete. Store game documents in your club’s secure workspace.',
     steps:fr ? [
-      {id:'paper', help:['game','sign'], title:'Préparer les feuilles avant le départ',nav:'Feuilles de match',
+      {id:'paper', title:'Préparer les feuilles avant le départ',nav:'Feuilles de match',
         items:[
           'Vérifiez le numéro du match, le lieu, le terrain, l’heure locale et l’adversaire dans l’horaire officiel. Confirmez votre <a href="?guide=play&amp;lang=fr">alignement dans Spordle Play</a>.',
           'Inscrivez au plus <b>18 joueurs</b>. Identifiez le onze de départ et signalez les retards aux arbitres. Tout ajout doit être autorisé avant le coup de sifflet initial et respecter les règles d’admissibilité.',
@@ -310,7 +310,7 @@ function matchGuide(lang) {
         ]
       }
     ] : [
-      {id:'paper', help:['game','sign'], title:'Prepare the scoresheets before leaving',nav:'Scoresheets',
+      {id:'paper', title:'Prepare the scoresheets before leaving',nav:'Scoresheets',
         items:[
           'Check the official schedule for the game number, venue, field, local time and opponent. Confirm your <a href="?guide=play&amp;lang=en">lineup in Spordle Play</a>.',
           'List a maximum of <b>18 players</b>. Identify the starting eleven and tell the referees about any late arrivals. Additions require approval before the opening whistle and must meet eligibility rules.',

@@ -18,7 +18,7 @@
   const naming = teamNaming[lang];
   const registration = guide.id === 'spordle';
   const faq = guide.id === 'faq';
-  const nextId = {spordle:'approval', approval:'play', play:'matchday', matchday:'sportsai', sportsai:'discipline', discipline:'faq', faq:'spordle'}[guide.id];
+  const nextId = {spordle:'approval', approval:'play', play:'matchday', matchday:'sportsai', sportsai:'discipline', discipline:'spordle', faq:'spordle'}[guide.id];
   const extraId = guide.extra?.anchor || 'download';
   const introHint = guide.hint || (video ? ui.screenHelp : registration ? ui.videoHelp : '');
   const illustration = fr ? 'Démonstration illustrée' : 'Illustrated demonstration';
@@ -148,8 +148,8 @@
   }
   const helpTitle = fr ? 'Dépannage Spordle' : 'Spordle troubleshooting';
   const helpLabel = key => helpLabels[key][fr ? 0 : 1];
-  function helpLinks(keys, path = '') {
-    return keys.map(key => `<a href="${path}#issue-${key}">${helpLabel(key)}</a>`).join('');
+  function helpLinks(keys) {
+    return keys.map(key => `<a href="#issue-${key}">${helpLabel(key)}</a>`).join('');
   }
   function helpSearch() {
     const searchIcon = icon('M17 17l4 4M19 10.5A8.5 8.5 0 1 1 2 10.5a8.5 8.5 0 0 1 17 0',21);
@@ -194,7 +194,6 @@
       step.access && permissions(step.access),
       step.clock && clockForm(),
       step.qa && step.qa.map(question).join(''),
-      step.help && `<div class="step-help"><strong>${helpTitle}</strong>${helpLinks(step.help,guideLink('faq',lang,competition))}</div>`,
       step.figure?.[0] === 'names' && figure(step.figure),
       step.fields && fieldTable(step),
       step.photos && `<div class="screens originals ${step.photos.length === 2 ? 'pair' : ''}">${step.photos.map(figure).join('')}</div>`,
@@ -236,7 +235,7 @@
   $('#main').innerHTML = `
     <aside>
       <label class="small-title" for="guide-picker">Guide</label>
-      <select id="guide-picker">${Object.entries(guideNames).map(([id,name])=>
+      <select id="guide-picker">${Object.entries(guideNames).filter(([id]) => faq || id !== 'faq').map(([id,name])=>
         `<option value="${id}" ${id===guide.id?'selected':''}>${name[lang]}</option>`).join('')}</select>
       ${!registration ? '' : `<label class="small-title" for="competition">${ui.competition}</label>
       <select id="competition">${Object.entries(competitions).map(([key, item]) =>
