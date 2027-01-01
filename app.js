@@ -1,7 +1,225 @@
 (() => {
   'use strict';
   const params = new URLSearchParams(location.search);
-  if (!['guide', 'lang', 'competition'].some(key => params.has(key)) && !/^#step-\d+$/.test(location.hash)) return;
+
+  function watchArt(root) {
+    for (const img of root.querySelectorAll('.art img')) {
+      const restore = () => img.parentElement.classList.add('plain');
+      img.addEventListener('error', restore, {once:true});
+      if (img.complete && !img.naturalWidth) restore();
+    }
+  }
+  function setupHub() {
+    watchArt(document);
+    setupFinder();
+    setupPhotos();
+  }
+
+  function setupPhotos() {
+    const header = document.querySelector('.masthead');
+    const controls = header.querySelector('.slides');
+    const finder = document.getElementById('finder');
+    const toggle = controls.querySelector('.slide-toggle');
+    const count = controls.querySelector('.counter');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const saving = !!navigator.connection?.saveData;
+    // Vertical focal points for the season photos, in percent of available crop.
+    const framing = [45,35,21,29,16,25,23,35,28,18];
+    const descriptions = [
+      ['Deux coéquipiers de Laval se tapent dans la main', 'Two Laval teammates high-five'],
+      ['Les joueuses soulèvent le trophée', 'Players lift the trophy'],
+      ['Duel pour le ballon sous les projecteurs', 'A challenge for the ball under the floodlights'],
+      ['Deux joueuses se disputent le ballon', 'Two players compete for possession'],
+      ['Les capitaines se saluent avant le match', 'The captains greet each other before kickoff'],
+      ['Deux adversaires suivent le jeu', 'Two opponents follow the play'],
+      ['Accélération sur le terrain', 'A sprint up the field'],
+      ['Les coéquipières célèbrent ensemble', 'Teammates celebrate together'],
+      ['Les joueurs du CS Trident en pleine course', 'CS Trident players running together'],
+      ['Les champions en rouge brandissent la coupe', 'The champions in red hold the cup aloft']
+    ];
+    const narration = count.querySelector('.photo-description');
+    const layer = document.createElement('div');
+    layer.className = 'scene';
+    layer.setAttribute('aria-hidden', 'true');
+    header.prepend(layer);
+    let current = 0;
+    let requested = 0;
+    let timer;
+    let version = 0;
+    let inView = true;
+    let paused = motion.matches || saving;
+    function schedule() {
+      clearTimeout(timer);
+      if (!paused && !document.hidden && inView && !finder.open) {
+        timer = setTimeout(() => {
+          if (!finder.open && !document.hidden && inView) showPhoto(current + 1);
+        }, 8000);
+      }
+    }
+    function togglePlayback(stop) {
+      paused = stop;
+      controls.classList.toggle('paused', paused);
+      toggle.setAttribute('aria-label', paused ? 'Lire le diaporama / Play slides' : 'Mettre en pause / Pause');
+      count.setAttribute('aria-live', paused ? 'polite' : 'off');
+      if (paused) { version++; requested = current; }
+      schedule();
+    }
+    async function showPhoto(index, direction = 1, attempts = 0) {
+      clearTimeout(timer);
+      requested = (index + framing.length) % framing.length;
+      const next = requested;
+      const token = ++version;
+      if (next === current && layer.childElementCount) return schedule();
+      const image = new Image();
+      image.alt = '';
+      image.decoding = 'async';
+      if (!layer.childElementCount) image.fetchPriority = 'high';
+      image.style.objectPosition = '50% ' + framing[next] + '%';
+      image.src = 'assets/season/' + String(next + 1).padStart(2,'0') + '.webp';
+      try {
+        await image.decode();
+      } catch {
+        if (token !== version) return;
+        if (attempts + 1 >= framing.length || (layer.childElementCount && attempts + 2 >= framing.length)) {
+          return togglePlayback(true);
+        }
+        return showPhoto(next + direction, direction, attempts + 1);
+      }
+      if (token !== version) return;
+      current = next;
+      const old = layer.lastElementChild;
+      // Keep the old frame visible until its replacement has completely faded in.
+      layer.append(image);
+      if (old && !motion.matches) {
+        const animation = image.animate?.([{opacity:0},{opacity:1}], {duration:1150,easing:'ease-in-out'});
+        if (animation) animation.finished.then(() => old.remove(), () => old.remove());
+        else old.remove();
+      } else old?.remove();
+      count.querySelector('b').textContent = String(current + 1).padStart(2,'0');
+      const english = document.createElement('span');
+      english.lang = 'en';
+      english.textContent = descriptions[current][1];
+      narration.replaceChildren(' · ' + descriptions[current][0] + ' / ', english);
+      controls.hidden = false;
+      schedule();
+    }
+    function stepBy(offset) {
+      const next = requested + offset;
+      togglePlayback(true);
+      showPhoto(next, offset);
+    }
+    controls.querySelector('.slide-prev').addEventListener('click', () => stepBy(-1));
+    controls.querySelector('.slide-next').addEventListener('click', () => stepBy(1));
+    toggle.addEventListener('click', () => togglePlayback(!paused));
+    motion.addEventListener('change', () => { if (motion.matches) togglePlayback(true); });
+    document.addEventListener('visibilitychange', schedule);
+    finder.addEventListener('close', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        schedule();
+      }).observe(header);
+    }
+    togglePlayback(paused);
+    showPhoto(0);
+  }
+
+  // Only search links already available here. Never store the query or put it in the URL.
+  function setupFinder() {
+    const finder = document.getElementById('finder');
+    const open = document.querySelector('.finder-trigger');
+    const input = finder.querySelector('input');
+    const list = document.getElementById('find-list');
+    const status = document.getElementById('find-status');
+    const words = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim();
+    const hints = {
+      spordle:'inscription registration créer create équipe team member joueur personnel coach chandail saison coupe cup nom name cahier roster',
+      sportsai:'Veo Sports AI PlayLab 48 h filmer télécharger download match',
+      play:'signer signature feuille match scoresheet line up play alignement lineup',
+      matchday:'horaire temps heure coup envoi kickoff countdown schedule',
+      approval:'association cahier roster approbation validation statut status',
+      discipline:'carton rouge jaune red yellow double expulsion 24 h suspension jotform',
+      faq:'aide aide aux clubs dépannage troubleshooting help questions answers'
+    };
+    const records = [];
+    const fold = element => [...element.childNodes].map(child => child.nodeType === 3 ? child.textContent : fold(child)).join(' ').replace(/\s+/g,' ').trim();
+    function addRecord(label, links, extra) {
+      const caption = document.createElement('h3');
+      caption.textContent = label;
+      const section = document.createElement('section');
+      section.append(caption, ...links);
+      list.append(section);
+      records.push({section, index:words([label, extra, ...links.map(fold)].join(' '))});
+    }
+    for (const card of document.querySelectorAll('article.choice')) {
+      const links = [...card.querySelectorAll('a.entry')].map(a => a.cloneNode(true));
+      const guideId = new URL(links[0].href).searchParams.get('guide');
+      const name = card.querySelector('h3');
+      addRecord(name.querySelector('img[alt]:not([alt=""])')?.alt || fold(name), links, hints[guideId]);
+    }
+    for (const file of document.querySelectorAll('.library-files a.file-link, .open-library')) {
+      const link = file.cloneNode(true);
+      link.className = 'result-file';
+      link.removeAttribute('aria-describedby');
+      link.querySelector('.file-top')?.remove();
+      link.querySelector('.file-symbol')?.remove();
+      if (!link.querySelector('.new-window')) link.append(file.querySelector('.new-window').cloneNode(true));
+      addRecord('SharePoint', [link], 'documents fichiers files pdf ' + fold(file));
+    }
+    const empty = document.createElement('p');
+    empty.append('Aucun résultat. Essayez un autre mot.');
+    const en = document.createElement('span');
+    en.lang = 'en';
+    en.textContent = 'No results. Try another word.';
+    empty.append(en);
+    list.append(empty);
+    function filter() {
+      const keys = words(input.value).split(' ').filter(Boolean);
+      let total = 0;
+      for (const record of records) {
+        record.section.hidden = !keys.every(word => record.index.includes(word));
+        if (!record.section.hidden) total++;
+      }
+      empty.hidden = total !== 0;
+      status.textContent = total + (total === 1 ? ' résultat / result' : ' résultats / results');
+      list.scrollTop = 0;
+    }
+    function launch() {
+      if (finder.open) return;
+      input.value = '';
+      filter();
+      finder.showModal();
+      input.focus({preventScroll:true});
+    }
+    open.querySelector('kbd').textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+    open.addEventListener('click', launch);
+    open.hidden = false;
+    finder.querySelector('.find-close').addEventListener('click', () => finder.close());
+    finder.addEventListener('click', e => {
+      if (e.target === finder || e.target.closest('a')) finder.close();
+    });
+    input.addEventListener('input', filter);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        finder.close();
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        launch();
+      }
+    });
+  }
+
+
+  if (!['guide', 'lang', 'competition'].some(key => params.has(key)) && !/^#step-\d+$/.test(location.hash)) {
+    setupHub();
+    return;
+  }
+  document.body.classList.add('reading');
 
   const lang = params.get('lang') === 'en' ? 'en' : 'fr';
   const fr = lang === 'fr';
@@ -62,7 +280,7 @@
         <image width="${w}" height="${h}" href="assets/screens/${stem}.jpg"/>
         ${markers.map(([mx,my,mw,mh])=>`<g fill="none">
           <rect x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="6" stroke="#141a55" stroke-width="5"/>
-          <rect x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="6" stroke="#ffc453" stroke-width="3"/>
+          <rect x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="6" stroke="#f0c982" stroke-width="3"/>
         </g>`).join('')}
       </g>`).join('');
     return `<figure class="shot walkthrough-shot">
@@ -225,15 +443,30 @@
   document.title = [guide.title, guide.name, currentCompetition || 'LS PRO'].join(' | ');
   $('meta[name="description"]').content = guide.intro;
   $('.skip').textContent = ui.skip;
-  $('#tools').innerHTML = `<a class="home-link" href="./">${back}<span>${ui.home}</span></a>
+  $('#tools').innerHTML = `<a class="home-link" href="./#guides">${back}<span>${ui.home}</span></a>
     <a id="language" lang="${fr ? 'en' : 'fr'}" hreflang="${fr ? 'en' : 'fr'}" href="${languageLink}">${fr ? 'English' : 'Français'}</a>`;
+  // The fixed artwork uses Industry Black. Keep the title text for assistive technology, print and asset failures.
+  const displays = {
+    spordle: [[9958, 928], [8118, 928]],
+    approval: [[11272, 1952], [7196, 1952]],
+    play: [[6950, 1952], [8665, 928]],
+    matchday: [[7421, 928], [5421, 928]],
+    sportsai: [[8335, 1952], [6849, 1952]],
+    discipline: [[8984, 1952], [10710, 928]],
+    faq: [[10240, 928], [9285, 1952]],
+  };
+  const [tw, th] = displays[guide.id][fr ? 0 : 1];
+  const heroAction = guide.portal ? link(guide.portal, 'primary')
+    : faq ? '<a href="#search" class="out primary">' + (fr ? 'Rechercher' : 'Search') + icon('M17 17l4 4M19 10.5A8.5 8.5 0 1 1 2 10.5a8.5 8.5 0 0 1 17 0') + '</a>'
+    : '<a href="#step-2" class="out primary">' + (fr ? 'Calculer le décompte' : 'Match countdown') + icon('M12 4v16m-6-6 6 6 6-6') + '</a>';
   $('#intro').innerHTML = `<div>
     <p class="kicker">${guide.name} &nbsp;·&nbsp; ${ui.season}</p>
-    <h1>${guide.title}</h1><p class="description">${guide.intro}</p>
-    </div>${guide.portal ? link(guide.portal, 'primary') : ''}`;
+    <h1><span class="art" style="--width:${tw/1000}em"><img src="assets/titles/${guide.id}-${lang}.svg" width="${tw}" height="${th}" alt=""><span>${guide.title}</span></span></h1><p class="description">${guide.intro}</p>
+    </div>${heroAction}`;
+  watchArt($('#intro'));
   $('#main').className = 'wrap layout';
   $('#main').innerHTML = `
-    <aside>
+    <aside class="panel">
       <label class="small-title" for="guide-picker">Guide</label>
       <select id="guide-picker">${Object.entries(guideNames).filter(([id]) => faq || id !== 'faq').map(([id,name])=>
         `<option value="${id}" ${id===guide.id?'selected':''}>${name[lang]}</option>`).join('')}</select>
@@ -275,7 +508,7 @@
     <dialog aria-labelledby="image-description"><div class="dialog-top"><p id="image-description"></p>
     <button type="button" id="zoom" aria-pressed="false">Zoom +</button>
     <button type="button" id="close">${ui.close} ×</button></div><div class="large-shot"></div></dialog>`;
-  $('#footer').innerHTML = `<a href="./">${ui.home}</a><strong>LS PRO · Soccer Québec</strong><a href="#intro">${ui.top} ↑</a>`;
+  $('#footer').innerHTML = `<a href="./#guides">${ui.home}</a><strong>LS PRO · Soccer Québec</strong><a href="#top">${ui.top} ↑</a>`;
 
   // The same checklist works in either language. Separate scopes keep Cup and league progress independent.
   const key = 'lspro:2027:v1:' + (registration ? 'spordle:' + competition : guide.id);
@@ -356,14 +589,17 @@
       return rect.top < scrollPoint && rect.bottom > 0;
     }) || (anchors.includes(location.hash) ? location.hash : '');
   }
+  function highlightStep(hash) {
+    for (const anchor of document.querySelectorAll('aside nav a')) {
+      if (anchor.hash === hash) anchor.setAttribute('aria-current', 'location');
+      else anchor.removeAttribute('aria-current');
+    }
+  }
   function syncSection() {
     const issue = currentQuestion();
     const hash = issue ? '#' + issue.closest('.step').id : anchors.includes(location.hash) ? location.hash : '';
     $('#language').href = languageLink + (issue ? location.hash : hash);
-    for (const anchor of document.querySelectorAll('nav a')) {
-      if (anchor.hash === hash) anchor.setAttribute('aria-current', 'location');
-      else anchor.removeAttribute('aria-current');
-    }
+    highlightStep(hash);
   }
   function revealSection() {
     const issue = currentQuestion();
@@ -418,6 +654,7 @@
       $('#results').textContent = total + (total === 1 ? ' question' : ' questions');
       $('#no-results').hidden = total > 0;
       $('.shortcuts').hidden = words.length > 0;
+      if (words.length) highlightStep('');
     }
     resetFilter = () => {
       input.value = '';
@@ -489,6 +726,24 @@
   }
   revealSection();
   window.addEventListener('hashchange', revealSection);
+  // Follow the visible chapter without adding entries to browser history.
+  const chapters = anchors.map(id => $(id));
+  let ticking = false;
+  function followProgress() {
+    ticking = false;
+    const point = Math.min(innerHeight * .36, 280);
+    const visible = chapters.filter(section => !section.hidden);
+    const seen = visible.filter(section => section.getBoundingClientRect().top <= point);
+    const current = seen.at(-1) || visible[0];
+    const hash = current ? '#' + current.id : '';
+    const active = document.querySelector('aside nav [aria-current]');
+    if ((active?.hash || '') !== hash) highlightStep(hash);
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) requestAnimationFrame(followProgress);
+    ticking = true;
+  }, {passive:true});
+  if (!location.hash) followProgress();
   $('#language').addEventListener('click', () => {
     $('#language').href = languageLink + activeSection();
   });
@@ -611,7 +866,7 @@
     const magnified = dialog.classList.toggle('magnified');
     $('#zoom').setAttribute('aria-pressed',String(magnified));
     $('#zoom').textContent = magnified ? 'Zoom −' : 'Zoom +';
-    const highlight = large.querySelector('rect[stroke="#ffc453"]');
+    const highlight = large.querySelector('rect[stroke="#f0c982"]');
     if (magnified && highlight) {
       const target = highlight.getBoundingClientRect();
       const view = large.getBoundingClientRect();

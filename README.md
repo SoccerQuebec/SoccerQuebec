@@ -2,6 +2,10 @@
 
 [Espace clubs / Club hub · 2027](https://soccerquebec.github.io/SoccerQuebec/)
 
+Sur la page d’accueil, cherchez un guide ou un document en français ou en anglais. Vous pouvez aussi utiliser **Ctrl K** ou **⌘ K**. Les flèches font défiler les dix photos de la saison. Le bouton de pause permet de garder une photo à l’écran.
+
+Find a guide or document in either language from the home page, or press **Ctrl K** or **⌘ K**. Use the arrows to browse ten season photos. Pause the slideshow to keep a favourite on screen.
+
 ## [Documents LS PRO / League documents](https://soccerquebec.github.io/SoccerQuebec/#documents)
 
 Le guide des opérations et les cartons de substitution sont des PDF en français. Les liens vers ces fichiers et les logos s’ouvrent dans SharePoint avec un compte autorisé. Les règlements de 2027 seront ajoutés dès leur publication.
@@ -72,9 +76,16 @@ An authorized club official submits the [member’s statement form (French)](htt
 - Les vidéos de l’étape 6 montrent les écrans de Spordle ID, avec des extraits du [guide des joueurs et du personnel](https://spordle.atlassian.net/wiki/spaces/SIDFR/pages/2762741386/Enregistrement%2Bdes%2Bmembres%2Bet%2Bdu%2Bpersonnel), de la [formation de Spordle Académie](https://www.youtube.com/watch?v=8pG045mwwJY) et de la procédure d’approbation. Les renseignements personnels sont masqués.
 - Step 6 uses Spordle ID screens with personal details hidden. See Spordle’s [player and staff instructions](https://spordle.atlassian.net/wiki/spaces/SIDEN/pages/2762753553/Rostering%2BTeams%2Bplayers%2Band%2Bstaff). The separate Spordle Play lineup video remains an illustrated example.
 - Logos des plateformes / Platform logos · [Spordle ID](https://id.soccer.spordle.com/) · [Sports AI](https://www.sportsai.ca/)
+- Photos de la saison 2026 / 2026 season photography · [LS PRO](https://www.instagram.com/lspro.qc/).
+- Les titres principaux sont des compositions fixes en Industry Black. Le texte courant utilise Industry si la famille est installée, puis Poppins.
+- Main headings use fixed Industry Black artwork. Body copy uses a local installation of Industry with Poppins as the fallback.
 - Les polices Poppins et Saira Condensed sont fournies avec leurs licences SIL Open Font License dans `assets/fonts/`.
 
 ## Maintenance
+
+The home page uses ten local WebP photos in `assets/season`. Match their order to the crop positions in `setupPhotos` in `app.js`. Check phone and desktop crops after any replacement. Remove metadata and keep the players’ faces clear of the title, logo and controls. The slideshow starts paused when visitors prefer reduced motion or request reduced data usage in supported browsers. Search runs locally.
+
+Keep the text in each heading synchronized with its finished artwork in `assets/titles`. These labels are available as text for screen readers and printing. To serve Industry body copy to all devices, use an approved web project or webfont kit. Keep desktop fonts out of the public repository.
 
 The document links are in the homepage section with the ID `documents` in `index.html`. Use links to the approved files only. Check access in a signed-out browser and keep the notice in both languages accurate. When the 2027 rules are released, replace the non-interactive “À venir” item with the final link.
 

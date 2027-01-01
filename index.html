@@ -6,52 +6,155 @@
   <meta name="theme-color" content="#141a55">
   <meta name="description" content="Documents et guides des clubs de la LS PRO et de Soccer Québec en français et en anglais. Inscription et approbation dans Spordle ID, Sports AI, Spordle Play, jour de match, discipline et FAQ.">
   <title>Espace clubs · Club hub | LS PRO</title>
-  <link rel="preload" href="assets/fonts/sairacondensed/SairaCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2027.17">
-  <script defer src="guide-data.js?v=2027.17"></script>
-  <script defer src="media.js?v=2027.17"></script>
-  <script defer src="topics.js?v=2027.17"></script>
-  <script defer src="app.js?v=2027.17"></script>
+  <link rel="stylesheet" href="styles.css?v=2027.18">
+  <script defer src="guide-data.js?v=2027.18"></script>
+  <script defer src="media.js?v=2027.18"></script>
+  <script defer src="topics.js?v=2027.18"></script>
+  <script defer src="app.js?v=2027.18"></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
-  <header class="masthead">
+  <header class="masthead" id="top">
     <div class="wrap">
       <div class="topbar">
         <a class="brand" href="./" aria-label="LS PRO · Soccer Québec">
           <img src="assets/ls-pro-soccer-quebec.png" width="1916" height="361" alt="Soccer Québec | LS PRO">
         </a>
-        <div id="tools"><span class="year">Saison <span aria-hidden="true">/</span> <span lang="en">Season</span> 2027</span></div>
+        <div id="tools">
+          <nav class="hub-nav glass" aria-label="Accès rapide / Quick links">
+            <a class="guide-jump" href="#guides"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5a9.5 9.5 0 0 1 9 1 9.5 9.5 0 0 1 9-1v14a9.5 9.5 0 0 0-9 0 9.5 9.5 0 0 0-9 0v-14Zm9 1v13"/></svg>Guides</a>
+            <a href="#documents"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5h18v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5V5.5A1.5 1.5 0 0 1 4.5 4H10l2.5 2.5h7A1.5 1.5 0 0 1 21 8v1"/></svg>Documents</a>
+            <a href="#faq"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM9.3 9.5a2.7 2.7 0 1 1 4.6 1.9c-1.1 1-1.9 1.2-1.9 2.6m0 2.7v.1"/></svg>FAQ</a>
+          </nav>
+        </div>
       </div>
       <div class="hero" id="intro">
-        <h1>Espace clubs <span class="divider" aria-hidden="true">/</span> <span lang="en">Club hub</span></h1>
-        <a class="guide-jump" href="#guides"><span><span>Guides pratiques</span><span lang="en">How-to guides</span></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
+        <div class="front">
+          <div class="year">Saison <span lang="en">/ Season</span> <strong>2027</strong></div>
+          <h1><span class="art clubs-fr" style="--width:6.791em"><img src="assets/titles/clubs-fr.svg" width="6791" height="928" alt=""><span>Espace clubs</span></span> <span class="art clubs-en" lang="en" style="--width:4.523em"><img src="assets/titles/clubs-en.svg" width="4523" height="928" alt=""><span>Club hub</span></span></h1>
+          <button class="finder-trigger glass" type="button" aria-haspopup="dialog" aria-controls="finder" hidden>
+            <svg class="magnifier" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 20.5 16 16M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg><span>Rechercher un guide ou un document<span lang="en">Find a guide or document</span></span>
+            <kbd aria-hidden="true"></kbd>
+          </button>
+        </div>
+        <div class="slides glass" role="group" aria-label="Photos de la saison / Season photos" hidden>
+          <button class="slide-toggle" type="button" aria-label="Mettre en pause / Pause">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path class="pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="resume" d="M5 2.5v15L17 10Z"/></svg>
+          </button>
+          <span class="counter" aria-live="off" aria-atomic="true"><span class="sr-only">Photo </span><b>01</b><span class="total"> / 10</span><span class="photo-description sr-only"></span></span>
+          <button class="slide-prev" type="button" aria-label="Photo précédente / Previous photo"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button class="slide-next" type="button" aria-label="Photo suivante / Next photo"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
       </div>
     </div>
   </header>
   <main class="wrap home" id="main" tabindex="-1">
-    <section class="documents" id="documents" aria-labelledby="doc-title">
+    <section class="collection" aria-labelledby="guides">
+      <h2 class="directory-title" id="guides" tabindex="-1"><span class="art guides" style="--width:8.75em"><img src="assets/titles/guides.svg" width="8750" height="928" alt=""><span>Guides pratiques</span></span> <span lang="en">How-to guides</span></h2>
+      <div class="featured">
+        <article class="choice team">
+          <div class="cover">
+            <div>
+              <h3 class="spordle-brand"><img src="assets/spordle-id.png" alt="" width="256" height="256"><span>Spordle ID</span></h3>
+              <p>LS PRO &middot; Coupe du Québec</p>
+            </div>
+            <img src="assets/jersey.webp" alt="" width="464" height="464">
+          </div>
+          <a class="entry" hreflang="fr" lang="fr" href="?guide=spordle&amp;lang=fr">
+            <span aria-hidden="true">FR</span><div><small class="sr-only">Français </small>Inscrire une équipe</div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="entry" lang="en" hreflang="en" href="?guide=spordle&amp;lang=en">
+            <span aria-hidden="true">EN</span><div><small class="sr-only">English </small>Register a team</div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <article class="choice video">
+          <div class="cover">
+            <div>
+              <h3><img src="assets/sports-ai.png" alt="Sports AI" width="640" height="146"></h3>
+              <p>Veo &middot; PlayLab &middot; L1, L2, L3</p>
+            </div>
+            <img src="assets/camera.webp" alt="" width="464" height="431">
+          </div>
+          <a class="entry" hreflang="fr" lang="fr" href="?guide=sportsai&amp;lang=fr">
+            <span aria-hidden="true">FR</span><div><small class="sr-only">Français </small>Vidéos de match dans PlayLab</div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="entry" lang="en" hreflang="en" href="?guide=sportsai&amp;lang=en">
+            <span aria-hidden="true">EN</span><div><small class="sr-only">English </small>Match videos in PlayLab</div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </article>
+      </div>
+      <div class="home-rule">
+        <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5m0-8v.1"/></svg>
+        <p lang="fr"><b>Spordle ID</b> · Dans <a href="?guide=spordle&amp;lang=fr#step-3">Nom d’équipe et Nom court</a>, inscrivez uniquement le nom du club.</p>
+        <p lang="en"><b>Spordle ID</b> · Use only the club name for both <a href="?guide=spordle&amp;lang=en#step-3">Team name and Short name</a>.</p>
+      </div>
+      <div class="brief-group">
+        <article class="choice brief">
+          <div class="cover">
+            <h3>Spordle Play</h3>
+            <svg width="42" height="42" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v14q0 2 2 2h14q2 0 2-2V6q0-2-2-2h-4M9 2h6v5H9zM7 14l3 3 7-7"/></svg>
+          </div>
+          <a class="entry" hreflang="fr" lang="fr" href="?guide=play&amp;lang=fr"><span aria-hidden="true">FR</span><div><small class="sr-only">Français </small>Signer l’alignement</div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="entry" hreflang="en" lang="en" href="?guide=play&amp;lang=en"><span aria-hidden="true">EN</span><div><small class="sr-only">English </small>Sign the lineup</div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <article class="choice brief">
+          <div class="cover">
+            <h3>Jour de match <span lang="en">/ Match day</span></h3>
+            <svg width="42" height="42" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6M12 2v4M20 6l-2 2M12 9v5l3 1M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg>
+          </div>
+          <a class="entry" hreflang="fr" lang="fr" href="?guide=matchday&amp;lang=fr"><span aria-hidden="true">FR</span><div><small class="sr-only">Français </small>Calculer le décompte</div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="entry" hreflang="en" lang="en" href="?guide=matchday&amp;lang=en"><span aria-hidden="true">EN</span><div><small class="sr-only">English </small>Match day countdown</div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <article class="choice brief faq-card" id="faq" tabindex="-1">
+          <div class="cover">
+            <h3>FAQ</h3>
+            <svg width="42" height="42" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 0 1-9 9q-2 0-4-1l-5 2 1.6-5A9 9 0 1 1 21 11ZM9 9c0-4 6-4 6 0 0 2-3 2-3 4M12 16h.01"/></svg>
+          </div>
+          <a class="entry" hreflang="fr" lang="fr" href="?guide=faq&amp;lang=fr"><span aria-hidden="true">FR</span><div><small class="sr-only">Français </small>Foire aux questions</div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="entry" hreflang="en" lang="en" href="?guide=faq&amp;lang=en"><span aria-hidden="true">EN</span><div><small class="sr-only">English </small>Frequently asked questions</div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <article class="choice brief approval-card">
+          <div class="cover">
+            <h3>Spordle ID <span>Cahier d’équipe <span lang="en">/ Team roster</span></span></h3>
+            <svg width="42" height="42" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C9 4 6 5 3.5 5.5V11c0 5 3.5 9 8.5 11 5-2 8.5-6 8.5-11V5.5C18 5 15 4 12 2Z"/><path d="m8 11.5 2.75 2.75 5.5-5.5"/></svg>
+          </div>
+          <a class="entry" hreflang="fr" lang="fr" href="?guide=approval&amp;lang=fr"><span aria-hidden="true">FR</span><div><small class="sr-only">Français </small>Soumettre une équipe pour approbation</div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="entry" lang="en" hreflang="en" href="?guide=approval&amp;lang=en"><span aria-hidden="true">EN</span><div><small class="sr-only">English </small>Submit a team for approval</div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <article class="choice brief discipline-card">
+          <div class="cover">
+            <h3>Discipline</h3>
+            <svg width="42" height="42" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <rect x="15" y="4" width="15" height="22" rx="2.5" transform="rotate(12 22.5 15)"/>
+              <path d="M12 10 6 12a2 2 0 0 0-1.3 2.5l5.2 16.2a2 2 0 0 0 2.5 1.3l11.1-3.6"/>
+            </svg>
+          </div>
+          <a class="entry" hreflang="fr" lang="fr" href="?guide=discipline&amp;lang=fr"><span aria-hidden="true">FR</span><div><small class="sr-only">Français </small>Version des faits du membre<span>Dans les 24 h suivant le match</span></div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="entry" lang="en" hreflang="en" href="?guide=discipline&amp;lang=en"><span aria-hidden="true">EN</span><div><small class="sr-only">English </small>Member’s statement<span>Within 24 hours after the match</span></div><svg class="forward" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <div class="choice league-mark">
+          <img src="assets/ls-pro-vertical-bleu.png" alt="LS PRO" width="720" height="720">
+        </div>
+      </div>
+    </section>
+    <section class="documents" id="documents" tabindex="-1" aria-labelledby="doc-title">
       <div class="library-top">
-        <h2 class="directory-title" id="doc-title"><span>Documents LS PRO</span> <span class="separator" aria-hidden="true">/</span> <span lang="en">League documents</span></h2>
+        <h2 class="directory-title" id="doc-title"><span class="art documents" style="--width:9.194em"><img src="assets/titles/documents.svg" width="9194" height="928" alt=""><span>Documents LS PRO</span></span> <span lang="en">League documents</span></h2>
         <a class="open-library" href="https://federationsoccer.sharepoint.com/sites/LSPROPublic/Documents%20partages/Forms/AllItems.aspx?id=%2Fsites%2FLSPROPublic%2FDocuments+partages%2FDocuments+publics" target="_blank" rel="noopener noreferrer" aria-describedby="library-access"><svg class="file-symbol" width="44" height="44" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V10a3 3 0 0 1 3-3h12l5 6h16a3 3 0 0 1 3 3v5"/><path d="M4 19h40l-4 21H8Z" fill="currentColor" fill-opacity=".15"/></svg><span>SharePoint LS PRO</span><svg class="new-window" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 18 6M7 6h11v11"/></svg></a>
       </div>
-      <p class="library-access" id="library-access"><svg class="file-symbol" width="44" height="44" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="21" width="28" height="21" rx="4"/><path d="M16 21v-7a8 8 0 0 1 16 0v7M24 30v5" stroke-width="3"/></svg><span>Connectez-vous à SharePoint avec un compte autorisé. <span lang="en">Sign in to SharePoint with an authorized account.</span></span></p>
+      <p class="library-access" id="library-access"><svg class="file-symbol" width="44" height="44" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="21" width="28" height="21" rx="4"/><path d="M16 21v-7a8 8 0 0 1 16 0v7M24 30v5" stroke-width="3"/></svg><span>Accès SharePoint avec un compte autorisé. <span lang="en">An authorized account is required for SharePoint.</span></span></p>
       <ul class="library-files">
         <li>
           <a class="file-link" href="https://federationsoccer.sharepoint.com/sites/LSPROPublic/Documents%20partages/Documents%20publics/Comp%C3%A9titions/2027%20-%20Guide%20des%20op%C3%A9rations%20de%20la%20LS%20PRO.pdf?web=1" target="_blank" rel="noopener noreferrer" aria-describedby="library-access">
-            <span class="file-top"><svg class="file-symbol" width="44" height="44" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9q10-3 19 3 9-6 19-3v29q-10-3-19 3-9-6-19-3Z" fill="#e7f1ff"/><path d="M24 12v29M11 18q4-1 8 1m-8 6q4-1 8 1m10-7q4-2 8-1m-8 8q4-2 8-1"/><path d="M32 8v8l4-2 4 2V8" fill="#f0c982" stroke="#192b68"/></svg><span class="file-type">PDF · FR</span><svg class="new-window" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 18 6M7 6h11v11"/></svg></span>
+            <span class="file-top"><svg class="file-symbol" width="44" height="44" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9q10-3 19 3 9-6 19-3v29q-10-3-19 3-9-6-19-3Z" fill="#eef2fa"/><path d="M24 12v29M11 18q4-1 8 1m-8 6q4-1 8 1m10-7q4-2 8-1m-8 8q4-2 8-1"/><path d="M32 8v8l4-2 4 2V8" fill="#f0c982" stroke="#141a55"/></svg><span class="file-type">PDF · FR</span><svg class="new-window" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 18 6M7 6h11v11"/></svg></span>
             <span class="file-label"><span>Guide des opérations</span><span lang="en">Operations guide</span></span>
           </a>
         </li>
         <li>
           <a class="file-link" href="https://federationsoccer.sharepoint.com/sites/LSPROPublic/Documents%20partages/Documents%20publics/Comp%C3%A9titions/Cartons%20de%20substitution%20-%20LS%20PRO%20(2027)%20-%20Impression.pdf?web=1" target="_blank" rel="noopener noreferrer" aria-describedby="library-access">
-            <span class="file-top"><svg class="file-symbol" width="44" height="44" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="38" height="36" rx="5" fill="#e7f1ff"/><path d="M13 18h22m-6-6 6 6-6 6M35 30H13m6-6-6 6 6 6" stroke-width="3"/><path d="M9 6h30" stroke="#e9b65b" stroke-width="3"/></svg><span class="file-type">PDF · FR</span><svg class="new-window" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 18 6M7 6h11v11"/></svg></span>
+            <span class="file-top"><svg class="file-symbol" width="44" height="44" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="38" height="36" rx="5" fill="#eef2fa"/><path d="M13 18h22m-6-6 6 6-6 6M35 30H13m6-6-6 6 6 6" stroke-width="3"/><path d="M9 6h30" stroke="#f0c982" stroke-width="3"/></svg><span class="file-type">PDF · FR</span><svg class="new-window" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 18 6M7 6h11v11"/></svg></span>
             <span class="file-label"><span>Cartons de substitution</span><span lang="en">Substitution cards</span></span>
           </a>
         </li>
         <li>
           <a class="file-link" href="https://federationsoccer.sharepoint.com/sites/LSPROPublic/Documents%20partages/Forms/AllItems.aspx?id=%2Fsites%2FLSPROPublic%2FDocuments+partages%2FDocuments+publics%2FLogos" target="_blank" rel="noopener noreferrer" aria-describedby="library-access">
-            <span class="file-top"><img class="file-symbol" src="assets/ls-pro-vertical-bleu.png" width="720" height="720" alt=""><svg class="new-window" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 18 6M7 6h11v11"/></svg></span>
+            <span class="file-top"><svg class="file-symbol" width="32" height="32" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm0 10 4.5-4.5 3 3L15 11l5 5M15 8.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg><span class="file-type">Dossier <span lang="en">/ Folder</span></span><svg class="new-window" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 18 6M7 6h11v11"/></svg></span>
             <span class="file-label"><span>Logos LS PRO et clubs</span><span lang="en">League and club logos</span></span>
           </a>
         </li>
@@ -63,91 +166,20 @@
         </li>
       </ul>
     </section>
-    <h2 class="directory-title" id="guides" tabindex="-1"><span>Guides pratiques</span> <span class="separator" aria-hidden="true">/</span> <span lang="en">How-to guides</span></h2>
-    <div class="home-rule">
-      <p lang="fr"><b>Spordle ID</b> · Dans <a href="?guide=spordle&amp;lang=fr#step-3">Nom d’équipe et Nom court</a>, inscrivez uniquement le nom du club.</p>
-      <p lang="en"><b>Spordle ID</b> · Use only the club name for both <a href="?guide=spordle&amp;lang=en#step-3">Team name and Short name</a>.</p>
-    </div>
-    <article class="choice team">
-      <div class="cover">
-        <div>
-          <h2 class="spordle-brand"><img src="assets/spordle-id.png" alt="" width="256" height="256"><span>Spordle ID</span></h2>
-          <p>LS PRO &middot; Coupe du Québec</p>
-        </div>
-        <img src="assets/roster.svg" alt="" width="210" height="160">
-      </div>
-      <a class="entry" hreflang="fr" href="?guide=spordle&amp;lang=fr">
-        <span aria-hidden="true">FR</span><div><small>Français</small>Inscrire une équipe</div>
-      </a>
-      <a class="entry" lang="en" hreflang="en" href="?guide=spordle&amp;lang=en">
-        <span aria-hidden="true">EN</span><div><small>English</small>Register a team</div>
-      </a>
-    </article>
-    <article class="choice video">
-      <div class="cover">
-        <div>
-          <h2><img src="assets/sports-ai.png" alt="Sports AI" width="640" height="146"></h2>
-          <p>Veo &middot; PlayLab &middot; L1, L2, L3</p>
-        </div>
-        <img src="assets/recording.svg" alt="" width="210" height="160">
-      </div>
-      <a class="entry" hreflang="fr" href="?guide=sportsai&amp;lang=fr">
-        <span aria-hidden="true">FR</span><div><small>Français</small>Vidéos de match dans PlayLab</div>
-      </a>
-      <a class="entry" lang="en" hreflang="en" href="?guide=sportsai&amp;lang=en">
-        <span aria-hidden="true">EN</span><div><small>English</small>Match videos in PlayLab</div>
-      </a>
-    </article>
-    <div class="brief-group">
-      <article class="choice brief">
-        <div class="cover">
-          <h2>Spordle Play</h2>
-          <svg width="42" height="42" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v14q0 2 2 2h14q2 0 2-2V6q0-2-2-2h-4M9 2h6v5H9zM7 14l3 3 7-7"/></svg>
-        </div>
-        <a class="entry" hreflang="fr" href="?guide=play&amp;lang=fr"><span aria-hidden="true">FR</span><div><small>Français</small>Signer l’alignement</div></a>
-        <a class="entry" hreflang="en" lang="en" href="?guide=play&amp;lang=en"><span aria-hidden="true">EN</span><div><small>English</small>Sign the lineup</div></a>
-      </article>
-      <article class="choice brief">
-        <div class="cover">
-          <h2>Jour de match <span lang="en">/ Match day</span></h2>
-          <svg width="42" height="42" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6M12 2v4M20 6l-2 2M12 9v5l3 1M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg>
-        </div>
-        <a class="entry" hreflang="fr" href="?guide=matchday&amp;lang=fr"><span aria-hidden="true">FR</span><div><small>Français</small>Calculer le décompte</div></a>
-        <a class="entry" hreflang="en" lang="en" href="?guide=matchday&amp;lang=en"><span aria-hidden="true">EN</span><div><small>English</small>Match day countdown</div></a>
-      </article>
-      <article class="choice brief">
-        <div class="cover">
-          <h2>FAQ</h2>
-          <svg width="42" height="42" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 0 1-9 9q-2 0-4-1l-5 2 1.6-5A9 9 0 1 1 21 11ZM9 9c0-4 6-4 6 0 0 2-3 2-3 4M12 16h.01"/></svg>
-        </div>
-        <a class="entry" hreflang="fr" href="?guide=faq&amp;lang=fr"><span aria-hidden="true">FR</span><div><small>Français</small>Foire aux questions</div></a>
-        <a class="entry" hreflang="en" lang="en" href="?guide=faq&amp;lang=en"><span aria-hidden="true">EN</span><div><small>English</small>Frequently asked questions</div></a>
-      </article>
-      <article class="choice brief approval-card">
-        <div class="cover">
-          <h2>Spordle ID <span>Cahier d’équipe <span lang="en">/ Team roster</span></span></h2>
-          <svg width="42" height="42" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C9 4 6 5 3.5 5.5V11c0 5 3.5 9 8.5 11 5-2 8.5-6 8.5-11V5.5C18 5 15 4 12 2Z"/><path d="m8 11.5 2.75 2.75 5.5-5.5"/></svg>
-        </div>
-        <a class="entry" lang="fr" hreflang="fr" href="?guide=approval&amp;lang=fr"><span aria-hidden="true">FR</span><div><small>Français</small>Soumettre une équipe pour approbation</div></a>
-        <a class="entry" lang="en" hreflang="en" href="?guide=approval&amp;lang=en"><span aria-hidden="true">EN</span><div><small>English</small>Submit a team for approval</div></a>
-      </article>
-      <article class="choice brief discipline-card">
-        <div class="cover">
-          <h2>Discipline</h2>
-          <svg width="42" height="42" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-            <rect x="15" y="4" width="15" height="22" rx="2.5" transform="rotate(12 22.5 15)"/>
-            <path d="M12 10 6 12a2 2 0 0 0-1.3 2.5l5.2 16.2a2 2 0 0 0 2.5 1.3l11.1-3.6"/>
-          </svg>
-        </div>
-        <a class="entry" lang="fr" hreflang="fr" href="?guide=discipline&amp;lang=fr"><span aria-hidden="true">FR</span><div><small>Français</small>Version des faits du membre<span>Dans les 24 h suivant le match</span></div></a>
-        <a class="entry" lang="en" hreflang="en" href="?guide=discipline&amp;lang=en"><span aria-hidden="true">EN</span><div><small>English</small>Member’s statement<span>Within 24 hours after the match</span></div></a>
-      </article>
-      <div class="choice league-mark">
-        <img src="assets/ls-pro-vertical-bleu.png" alt="LS PRO" width="720" height="720">
-      </div>
-    </div>
     <noscript>Activez JavaScript pour afficher les étapes. <span lang="en">Enable JavaScript to see the steps.</span></noscript>
+    <dialog id="finder" aria-labelledby="find-title">
+      <div class="find-head">
+        <h2 id="find-title">Recherche <span lang="en">/ Search</span></h2>
+        <button type="button" class="find-close" aria-label="Fermer / Close"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      </div>
+      <label class="find-field"><svg class="magnifier" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 20.5 16 16M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg><input id="find-input" type="search" aria-label="Guides et documents / Guides and documents" placeholder="Équipe, vidéo, lineup…" autocomplete="off" maxlength="100" spellcheck="false" autofocus></label>
+      <div id="find-status" role="status" class="sr-only"></div>
+      <div id="find-list"></div>
+    </dialog>
   </main>
-  <footer class="wrap" id="footer"><strong>LS PRO &nbsp;·&nbsp; Soccer Québec</strong><span>2027</span></footer>
+  <footer class="wrap" id="footer">
+    <strong>LS PRO &nbsp;·&nbsp; Soccer Québec</strong>
+    <a href="#top">Haut de page <span lang="en">/ Back to top</span> <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </footer>
 </body>
 </html>
