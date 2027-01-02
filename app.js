@@ -560,6 +560,10 @@
     faq: [[10240, 928], [9285, 1952]],
   };
   const [tw, th] = displays[guide.id][fr ? 0 : 1];
+  // Carry the directory's artwork into the guide before replacing the directory.
+  const guideCard = document.querySelector('.choice a[href^="?guide=' + guide.id + '&"]')?.closest('.choice');
+  const guideArt = guideCard?.querySelector('.cover > img, .cover > svg');
+  document.body.dataset.guide = guide.id;
   const heroAction = guide.portal ? link(guide.portal, 'primary')
     : faq ? '<a href="#search" class="out primary">' + (fr ? 'Rechercher' : 'Search') + icon('M17 17l4 4M19 10.5A8.5 8.5 0 1 1 2 10.5a8.5 8.5 0 0 1 17 0') + '</a>'
     : '<a href="#step-2" class="out primary">' + (fr ? 'Calculer le décompte' : 'Match countdown') + icon('M12 4v16m-6-6 6 6 6-6') + '</a>';
@@ -567,6 +571,11 @@
     <p class="kicker">${guide.name} &nbsp;·&nbsp; ${ui.season}</p>
     <h1><span class="art" style="--width:${tw/1000}em"><img src="assets/titles/${guide.id}-${lang}.svg" width="${tw}" height="${th}" alt=""><span>${guide.title}</span></span></h1><p class="description">${guide.intro}</p>
     </div>${heroAction}`;
+  if (guideArt) {
+    guideArt.classList.add('guide-art');
+    guideArt.setAttribute('aria-hidden','true');
+    $('#intro').append(guideArt);
+  }
   watchArt($('#intro'));
   $('#main').className = 'wrap layout';
   $('#main').innerHTML = `
@@ -683,21 +692,29 @@
     e.target.value = '';
   });
   const anchors = shortList.map(([, , id]) => '#' + id);
+  const chapters = anchors.map(id => $(id));
   const questions = [...document.querySelectorAll('.question[id]')];
   const currentQuestion = () => questions.find(item => '#' + item.id === location.hash);
   function activeSection() {
     const issue = currentQuestion();
     if (issue?.open && !issue.hidden) return location.hash;
     if (window.scrollY <= 120) return anchors.includes(location.hash) ? location.hash : '';
-    const scrollPoint = innerHeight * 0.40;
-    return anchors.find(hash => {
-      const rect = $(hash).getBoundingClientRect();
-      return rect.top < scrollPoint && rect.bottom > 0;
-    }) || (anchors.includes(location.hash) ? location.hash : '');
+    return visibleChapter() || (anchors.includes(location.hash) ? location.hash : '');
+  }
+  // Use one reading position for the navigation, the step badge and language changes.
+  function visibleChapter() {
+    const visible = chapters.filter(section => !section.hidden);
+    if (!visible.length) return '';
+    const point = Math.min(innerHeight * .36, 280);
+    const atEnd = window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = atEnd ? visible.at(-1) : visible.filter(section => section.getBoundingClientRect().top <= point).at(-1);
+    return '#' + (current || visible[0]).id;
   }
   function highlightStep(hash) {
     for (const anchor of document.querySelectorAll('aside nav a')) {
-      if (anchor.hash === hash) anchor.setAttribute('aria-current', 'location');
+      const current = anchor.hash === hash;
+      document.getElementById(anchor.hash.slice(1))?.classList.toggle('current',current);
+      if (current) anchor.setAttribute('aria-current', 'location');
       else anchor.removeAttribute('aria-current');
     }
   }
@@ -705,7 +722,7 @@
     const issue = currentQuestion();
     const hash = issue ? '#' + issue.closest('.step').id : anchors.includes(location.hash) ? location.hash : '';
     $('#language').href = languageLink + (issue ? location.hash : hash);
-    highlightStep(hash);
+    highlightStep(hash || visibleChapter());
   }
   function revealSection() {
     const issue = currentQuestion();
@@ -760,7 +777,7 @@
       $('#results').textContent = total + (total === 1 ? ' question' : ' questions');
       $('#no-results').hidden = total > 0;
       $('.shortcuts').hidden = words.length > 0;
-      if (words.length) highlightStep('');
+      highlightStep(visibleChapter());
     }
     resetFilter = () => {
       input.value = '';
@@ -833,15 +850,10 @@
   revealSection();
   window.addEventListener('hashchange', revealSection);
   // Follow the visible chapter without adding entries to browser history.
-  const chapters = anchors.map(id => $(id));
   let ticking = false;
   function followProgress() {
     ticking = false;
-    const point = Math.min(innerHeight * .36, 280);
-    const visible = chapters.filter(section => !section.hidden);
-    const seen = visible.filter(section => section.getBoundingClientRect().top <= point);
-    const current = seen.at(-1) || visible[0];
-    const hash = current ? '#' + current.id : '';
+    const hash = visibleChapter();
     const active = document.querySelector('aside nav [aria-current]');
     if ((active?.hash || '') !== hash) highlightStep(hash);
   }
@@ -849,7 +861,7 @@
     if (!ticking) requestAnimationFrame(followProgress);
     ticking = true;
   }, {passive:true});
-  if (!location.hash) followProgress();
+  window.addEventListener('resize', followProgress, {passive:true});
   $('#language').addEventListener('click', () => {
     $('#language').href = languageLink + activeSection();
   });
