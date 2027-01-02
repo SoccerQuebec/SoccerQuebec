@@ -77,15 +77,15 @@ An authorized club official submits the [member’s statement form (French)](htt
 - Step 6 uses Spordle ID screens with personal details hidden. See Spordle’s [player and staff instructions](https://spordle.atlassian.net/wiki/spaces/SIDEN/pages/2762753553/Rostering%2BTeams%2Bplayers%2Band%2Bstaff). The separate Spordle Play lineup video remains an illustrated example.
 - Logos des plateformes / Platform logos · [Spordle ID](https://id.soccer.spordle.com/) · [Sports AI](https://www.sportsai.ca/)
 - Photos de la saison 2026 / 2026 season photography · [LS PRO](https://www.instagram.com/lspro.qc/).
-- Les titres principaux sont des compositions fixes en Industry Black. Le texte courant utilise Industry si la famille est installée, puis Poppins.
-- Main headings use fixed Industry Black artwork. Body copy uses a local installation of Industry with Poppins as the fallback.
+- Les titres principaux, les cartes des guides, les étapes et les titres vidéo utilisent Industry. Si la police manque, le site charge les compositions graphiques de la page. Les paragraphes utilisent Industry si elle est installée, puis Poppins.
+- The main titles, guide cards, steps and video headings use Industry. Devices missing a weight load the finished title artwork for the current page. Body text uses installed Industry with Poppins as the fallback.
 - Les polices Poppins et Saira Condensed sont fournies avec leurs licences SIL Open Font License dans `assets/fonts/`.
 
 ## Maintenance
 
 The home page uses ten local WebP photos in `assets/season`. Match their order to the crop positions in `setupPhotos` in `app.js`. Check phone and desktop crops after any replacement. Remove metadata and keep the players’ faces clear of the title, logo and controls. The slideshow starts paused when visitors prefer reduced motion or request reduced data usage in supported browsers. Search runs locally.
 
-Keep the text in each heading synchronized with its finished artwork in `assets/titles`. These labels are available as text for screen readers and printing. To serve Industry body copy to all devices, use an approved web project or webfont kit. Keep desktop fonts out of the public repository.
+Keep the headline text in sync with `assets/titles`. Each `headings-*.svg` stores finished, full-length labels in one or more layouts for a page. The text and weight must match the original label. Updated wording without matching artwork stays visible in HTML. In print and high-contrast mode, the browser uses the original text. To serve Industry body copy to all devices, use an approved web project or webfont kit. Keep desktop fonts out of the public repository.
 
 The document links are in the homepage section with the ID `documents` in `index.html`. Use links to the approved files only. Check access in a signed-out browser and keep the notice in both languages accurate. When the 2027 rules are released, replace the non-interactive “À venir” item with the final link.
 

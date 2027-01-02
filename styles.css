@@ -1,10 +1,10 @@
 /* LS PRO · 2027. Use the installed family by its full and PostScript names.
    The public distribution includes the fixed headline artwork, no desktop font files. */
-@font-face { font-family:Industry; src:local("Industry Book"),local("Industry-Book"); font-weight:400; font-display:swap }
-@font-face { font-family:Industry; src:local("Industry Medium"),local("Industry-Medium"); font-weight:500; font-display:swap }
-@font-face { font-family:Industry; src:local("Industry Demi"),local("Industry-Demi"); font-weight:600; font-display:swap }
-@font-face { font-family:Industry; src:local("Industry Bold"),local("Industry-Bold"); font-weight:700; font-display:swap }
-@font-face { font-family:Industry; src:local("Industry Black"),local("Industry-Black"); font-weight:800; font-display:swap }
+@font-face { font-family:"LS PRO Industry"; src:local("Industry Book"),local("Industry-Book"); font-weight:400; font-display:swap }
+@font-face { font-family:"LS PRO Industry"; src:local("Industry Medium"),local("Industry-Medium"); font-weight:500; font-display:swap }
+@font-face { font-family:"LS PRO Industry"; src:local("Industry Demi"),local("Industry-Demi"); font-weight:600; font-display:swap }
+@font-face { font-family:"LS PRO Industry"; src:local("Industry Bold"),local("Industry-Bold"); font-weight:700; font-display:swap }
+@font-face { font-family:"LS PRO Industry"; src:local("Industry Black"),local("Industry-Black"); font-weight:800; font-display:swap }
 @font-face { font-family:Poppins; src:url("assets/fonts/poppins/Poppins-Regular.ttf") format("truetype"); font-weight:400; font-display:swap }
 @font-face { font-family:Poppins; src:url("assets/fonts/poppins/Poppins-Bold.ttf") format("truetype"); font-weight:700; font-display:swap }
 :root {
@@ -12,7 +12,7 @@
   --blue:#2a55b0; --paper:#eef2fa; --ink:#1b1f3b; --lavender:#c9d3f2; --cream:#fbf6ec;
   --muted:color-mix(in srgb,var(--navy) 70%,white);
   --line:rgb(20 26 85 / 13%); --white-line:rgb(255 255 255 / 22%);
-  --font:Industry,Poppins,Arial,sans-serif;
+  --font:"LS PRO Industry",Industry,Poppins,Arial,sans-serif;
   --caption:.8125rem; --small:.875rem; --text:1rem; --lead:1.125rem;
   --h3:1.25rem; --h2:1.5rem; --section:2rem;
   --u:.5rem; --s2:1rem; --s3:1.5rem; --s4:2rem; --s5:2.5rem; --s6:3rem;
@@ -193,7 +193,7 @@ footer a:hover { text-decoration:underline }
 .featured .cover { padding:var(--s4) calc(var(--pad) - var(--u)); min-height:168px }
 .featured .cover > div { z-index:1; max-width:69% }
 .cover h3 { font-weight:700; font-size:var(--h2); line-height:1.2; text-wrap:pretty }
-.cover h3 > span[lang=en],.approval-card h3 > span { color:var(--muted); font-size:var(--text); font-weight:500; display:block; letter-spacing:0; margin-top:4px }
+.cover h3 > span[lang=en],.approval-card h3 > span:not(.title-layout) { color:var(--muted); font-size:var(--text); font-weight:500; display:block; letter-spacing:0; margin-top:4px }
 .approval-card .cover h3 span[lang=en] { font-size:var(--caption) }
 .cover > svg { width:32px; height:32px; color:var(--blue) }
 .cover p { color:var(--lavender); font-size:var(--text); margin-top:var(--u); font-weight:500; line-height:1.5; text-align:start }
@@ -243,8 +243,8 @@ footer a:hover { text-decoration:underline }
 .home-rule p[lang=en] { color:var(--muted); font-size:var(--small) }
 .home-rule b { font-weight:600 }
 .brief-group { grid-template-columns:repeat(3,minmax(0,1fr)) }
-.discipline-card .entry div > span { display:block; margin-top:4px; font-size:var(--small); font-weight:400; color:var(--muted) }
-.discipline-card .entry[lang=en] div > span { font-size:var(--caption) }
+.discipline-card .entry div > span:not(.title-layout) { display:block; margin-top:4px; font-size:var(--small); font-weight:400; color:var(--muted) }
+.discipline-card .entry[lang=en] div > span:not(.title-layout) { font-size:var(--caption) }
 #faq:target { box-shadow:inset 0 0 0 2px var(--blue),var(--depth) }
 .league-mark { display:grid; grid-template-rows:1fr; place-items:center; min-height:200px; background:radial-gradient(ellipse 85% 75% at 50% 38%,white 55%,var(--paper)); box-shadow:var(--frame),var(--depth) }
 .league-mark img { position:absolute; width:60%; height:68%; min-height:88px; object-fit:contain }
@@ -302,7 +302,7 @@ input::placeholder { color:var(--muted); opacity:1 }
 #find-list .entry + .entry { margin-top:4px; font-size:var(--small) }
 #find-list .entry::before { content:none }
 #find-list .entry > span { background:white }
-#find-list .entry div > span { display:block; font-size:.875em }
+#find-list .entry div > span:not(.title-layout) { display:block; font-size:.875em }
 #find-list a:hover,#find-list a:focus-visible { background:var(--lavender) }
 #find-list .file-label { font-size:var(--text) }
 .result-file { gap:var(--u) }
@@ -448,16 +448,16 @@ dialog.original.portrait.magnified .large-shot svg { width:min(200%,816px) }
 }
 .play-movie strong { color:white; font-weight:800; line-height:1.16; font-size:clamp(1rem,6cqi,3rem); text-wrap:balance; letter-spacing:-.025em }
 .play-movie strong small { display:block; color:var(--gold); font-size:clamp(.625rem,2.8cqi,.875rem); font-weight:700; text-transform:uppercase; letter-spacing:.12em; margin-bottom:var(--u) }
-.play-movie span { display:inline-flex; align-items:center; gap:var(--u); min-height:48px; padding:var(--u) var(--s3) var(--u) var(--s2); font-size:var(--text); border-radius:var(--pill); font-weight:600; color:white; background:rgb(255 255 255 / 12%); box-shadow:var(--glass-edge) }
+.play-movie > span { display:inline-flex; align-items:center; gap:var(--u); min-height:48px; padding:var(--u) var(--s3) var(--u) var(--s2); font-size:var(--text); border-radius:var(--pill); font-weight:600; color:white; background:rgb(255 255 255 / 12%); box-shadow:var(--glass-edge) }
 .play-movie svg { color:var(--gold); fill:currentColor }
-.play-movie span small { padding-left:var(--s2); margin-left:var(--u); border-left:1px solid var(--white-line); font-size:var(--small); font-weight:400 }
-.play-movie:hover span,.play-movie:focus-visible span { background:var(--blue) }
+.play-movie > span small { padding-left:var(--s2); margin-left:var(--u); border-left:1px solid var(--white-line); font-size:var(--small); font-weight:400 }
+.play-movie:hover > span,.play-movie:focus-visible > span { background:var(--blue) }
 @container (width < 400px) {
   .play-movie { padding:var(--u); gap:var(--u) }
   .play-movie strong small { margin-bottom:4px }
-  .play-movie span { min-height:36px; font-size:var(--small); padding:4px var(--s2) 4px var(--u) }
+  .play-movie > span { min-height:36px; font-size:var(--small); padding:4px var(--s2) 4px var(--u) }
   .play-movie svg { width:20px; height:20px }
-  .play-movie span small { margin:0; padding-left:var(--u); font-size:var(--caption) }
+  .play-movie > span small { margin:0; padding-left:var(--u); font-size:var(--caption) }
 }
 .movie figcaption { flex-flow:row wrap; gap:0 var(--s2); min-height:48px; margin-top:4px }
 .movie figcaption b { font-size:var(--text) }
@@ -666,7 +666,7 @@ summary:hover { text-decoration:underline; text-underline-offset:.2em }
   .brief .entry { gap:var(--s2) }
   .cover { min-height:88px }
   .cover h3 { font-size:var(--h2) }
-  .cover h3 > span[lang=en],.approval-card h3 > span { font-size:var(--small) }
+  .cover h3 > span[lang=en],.approval-card h3 > span:not(.title-layout) { font-size:var(--small) }
   .cover p { font-size:var(--small) }
   .entry,.entry > div,.featured .entry { min-height:64px }
   .entry > div { padding-block:12px }
@@ -769,6 +769,56 @@ summary:hover { text-decoration:underline; text-underline-offset:.2em }
   .art img,.scene { display:none }
   .art:not(.plain) > span { position:static; clip-path:none; width:auto; height:auto; white-space:normal; margin:0 }
   a,button,.choice,.step,.file-link,aside { outline:1px solid currentColor }
+}
+
+/* Finished bilingual title artwork when a visitor cannot use local Industry.
+   Names and instructions are always HTML. Text stays visible if an asset fails. */
+.title-layout, .title-text { font:inherit; color:inherit; letter-spacing:inherit }
+.title-layout > svg { display:none; pointer-events:none; flex-shrink:1; max-width:100%; height:auto }
+@media screen and (forced-colors:none) {
+  .title-layout.composed {
+    display:inline-block; position:relative; vertical-align:middle; max-width:100%;
+    line-height:0; margin:0; text-align:inherit;
+  }
+  .title-layout.composed > svg { display:block; width:auto; max-width:100%; height:auto }
+  .title-layout.composed > .title-text {
+    position:absolute; inset:0; display:block; overflow:hidden;
+    line-height:1.18; color:transparent; text-shadow:none;
+  }
+  .title-text::selection { background:rgb(95 141 244 / 35%); color:transparent }
+  .step-heading h2, .file-label, .cover h3, .finder-trigger > span, .play-movie strong { min-width:0 }
+  .play-movie strong { width:100%; max-width:100% }
+  .file-label > span:first-child { display:block }
+  .cover h3 .title-layout, .play-movie strong .title-layout { text-wrap:normal }
+  .cover h3 .title-layout svg, .file-label .title-layout svg,
+  .finder-trigger .title-layout svg, .play-movie .title-layout svg { height:auto; color:inherit; fill:currentColor }
+  .deadline .title-layout.composed { vertical-align:top }
+  .file-label .title-layout.composed,.choice .entry .title-layout.composed { align-self:flex-start }
+}
+/* Allow for a larger browser text setting on a narrow screen. */
+@media screen and (max-width:640px) {
+  body:not(.reading) .hero { container-type:inline-size }
+  .year { flex-wrap:wrap; white-space:nowrap }
+  @container (width < 15rem) {
+    .year { gap:6px; letter-spacing:.07em }
+    .year::before { display:none }
+  }
+}
+@container (width < 14rem) {
+  .play-movie { padding:8px; gap:8px }
+  .play-movie strong small { display:none }
+  .play-movie > span {
+    flex:none; max-width:100%; justify-content:center; gap:6px;
+    line-height:1.25; padding:6px 10px;
+  }
+  .play-movie > span small { margin:0; padding-left:6px; white-space:nowrap }
+}
+@container (width < 11.5rem) {
+  /* The permanent caption and accessible button name retain the full clip title. */
+  .play-movie > strong { display:none }
+  .play-movie > span { flex-direction:column; gap:4px; border-radius:16px; width:100%; padding:8px }
+  .play-movie > span small { border:0; padding:0 }
+  .play-movie > span > svg { display:none }
 }
 
 /* Letter handouts show text equivalents and preserve the instructional figures. */

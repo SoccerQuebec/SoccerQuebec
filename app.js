@@ -2,6 +2,109 @@
   'use strict';
   const params = new URLSearchParams(location.search);
 
+  // Text is the source of truth. Where Industry isn't installed, use the finished
+  // heading composition for this page only. Body copy and controls stay live text.
+  async function useIndustryTitles(page) {
+    if (!document.fonts || !window.ResizeObserver || !window.fetch) return;
+    const home = page === 'home';
+    const weights = home ? [400,500,600,700] : [700,800];
+    const present = new Set();
+    await Promise.all(weights.map(async weight => {
+      try {
+        const faces = await document.fonts.load(weight + ' 1em "LS PRO Industry"', 'Équipe');
+        if (faces.some(face => face.status === 'loaded')) present.add(weight);
+      } catch { /* Local fonts can be missing or disabled. */ }
+    }));
+    if (weights.every(w => present.has(w))) return;
+    const response = await fetch('assets/titles/headings-' + page + '.svg?v=2027.19', {mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer'});
+    if (!response.ok) return;
+    const data = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+    const titles = new Map();
+    const key = (weight, text) => weight + '/' + text.trim().replace(/\s+/g, ' ');
+    for (const group of data.querySelectorAll('defs > g')) {
+      const name = group.querySelector('title')?.textContent;
+      const path = group.querySelector('path')?.getAttribute('d');
+      const width = Number(group.dataset.width);
+      const height = Number(group.dataset.height);
+      if (!name || !path || !(width > 0 && height > 0)) continue;
+      const id = key(group.dataset.weight, name);
+      const options = titles.get(id) || [];
+      options.push({width:width / 1000, height:height / 1000, path, offset:group.querySelector('path').getAttribute('transform')});
+      titles.set(id,options);
+    }
+    if (!titles.size) return;
+    const selector = home
+      ? '.cover h3, .cover h3 span, .cover p, .directory-title > [lang=en], .choice .entry > div, .library-files .file-label > span, .finder-trigger span'
+      : '.step-heading h2, .optional h2, #rule-title, #help-label, #help-contact, .deadline strong, .play-movie strong';
+    const ns = 'http://www.w3.org/2000/svg';
+    const records = [];
+    for (const host of document.querySelectorAll(selector)) {
+      const weight = Number(getComputedStyle(host).fontWeight);
+      if (present.has(weight)) continue;
+      for (const text of [...host.childNodes]) {
+        if (text.nodeType !== Node.TEXT_NODE || !text.textContent.trim()) continue;
+        const name = text.textContent.trim();
+        const layouts = titles.get(key(weight,name));
+        if (!layouts) continue;
+        const box = document.createElement('span');
+        const copy = document.createElement('span');
+        box.className = 'title-layout';
+        copy.className = 'title-text';
+        copy.textContent = name;
+        const artwork = document.createElementNS(ns, 'svg');
+        const outline = document.createElementNS(ns, 'path');
+        artwork.setAttribute('aria-hidden','true');
+        artwork.setAttribute('focusable','false');
+        artwork.setAttribute('fill','currentColor');
+        artwork.append(outline);
+        box.append(copy,artwork);
+        const before = text.textContent.match(/^\s*/)[0];
+        const after = text.textContent.match(/\s*$/)[0];
+        text.replaceWith(before,box,after);
+        // Measure independent containers, never a title that sizes itself to its text.
+        const fluid = host.matches('.step-heading h2, .optional h2, #rule-title, .entry > div, .file-label > span, .finder-trigger span, .cover p, .play-movie strong');
+        records.push({box,copy,artwork,outline,name,layouts,host,fluid});
+      }
+    }
+    if (!records.length) return;
+    function fit() {
+      const selections = records.map(({host,fluid,layouts,name,copy}) => {
+        if (name !== copy.textContent) return null;
+        const em = parseFloat(getComputedStyle(host).fontSize);
+        const space = fluid ? host.getBoundingClientRect().width / em : Infinity;
+        return layouts.find(l => l.width <= space + .01) ||
+          layouts.find(l => l.width * .93 <= space) || null;
+      });
+      records.forEach((record,index) => {
+        const next = selections[index];
+        if (record.current === next) return;
+        record.current = next;
+        const {box,artwork,outline} = record;
+        box.classList.toggle('composed',!!next);
+        if (!next) return;
+        artwork.setAttribute('viewBox','0 0 ' + Math.round(next.width * 1000) + ' ' + Math.round(next.height * 1000));
+        artwork.setAttribute('width',next.width+'em');
+        artwork.setAttribute('height',next.height+'em');
+        outline.setAttribute('d',next.path);
+        outline.setAttribute('transform',next.offset);
+      });
+    }
+    fit();
+    let frame;
+    function update() {
+      if (!frame) frame = requestAnimationFrame(() => { frame = null; fit(); });
+    }
+    const sizing = new ResizeObserver(update);
+    const translation = new MutationObserver(update);
+    for (const {host,copy,fluid} of records) {
+      if (fluid) sizing.observe(host);
+      translation.observe(copy,{subtree:true,characterData:true,childList:true});
+    }
+    window.addEventListener('resize',update,{passive:true});
+    document.fonts.ready.then(update);
+  }
+
+
   function watchArt(root) {
     for (const img of root.querySelectorAll('.art img')) {
       const restore = () => img.parentElement.classList.add('plain');
@@ -13,6 +116,7 @@
     watchArt(document);
     setupFinder();
     setupPhotos();
+    useIndustryTitles('home').catch(() => {});
   }
 
   function setupPhotos() {
@@ -509,6 +613,8 @@
     <button type="button" id="zoom" aria-pressed="false">Zoom +</button>
     <button type="button" id="close">${ui.close} ×</button></div><div class="large-shot"></div></dialog>`;
   $('#footer').innerHTML = `<a href="./#guides">${ui.home}</a><strong>LS PRO · Soccer Québec</strong><a href="#top">${ui.top} ↑</a>`;
+
+  useIndustryTitles(guide.id + '-' + lang).catch(() => {});
 
   // The same checklist works in either language. Separate scopes keep Cup and league progress independent.
   const key = 'lspro:2027:v1:' + (registration ? 'spordle:' + competition : guide.id);
